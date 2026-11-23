@@ -201,6 +201,39 @@ button { cursor: pointer; }
 .leak-audit-tray { margin-top: 14px; background: var(--slate-50); border: 1.5px solid var(--slate-300); border-radius: 14px; padding: 12px 14px; }
 .leak-head { font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
 .leak-head small { color: var(--text-muted); font-size: 10px; }
+.disc-note { margin-top: 10px; font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); background: var(--blue-50); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.legacy-box { margin-top: 14px; background: var(--slate-50); border: 1.5px solid var(--slate-300); border-radius: 14px; padding: 12px 14px; }
+.legacy-box label small { font-weight: 600; text-transform: none; color: var(--text-muted); }
+.legacy-note { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.legacy-note p { margin: 0 0 6px; }
+.legacy-note p:last-child { margin-bottom: 0; }
+.legacy-note .btn { margin-top: 4px; }
+.legacy-history { margin-top: 10px; border-top: 1px solid var(--slate-300); padding-top: 4px; }
+.legacy-history summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--att-blue); min-height: 36px; display: flex; align-items: center; }
+.legacy-tl { list-style: none; margin: 4px 0 0; padding: 0; }
+.legacy-tl li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid #E2E8F0; font-size: 12px; line-height: 1.4; }
+.legacy-tl li:last-child { border-bottom: 0; }
+.legacy-tl b { color: var(--text-primary); }
+.legacy-tl .lt-now b { color: var(--emerald); }
+/* plan detail sections inside the current-plan note */
+.legacy-note .lp-sum { font-weight: 600; color: var(--text-primary); }
+.lp-sec { margin: 6px 0; background: #fff; border: 1px solid var(--slate-300); border-radius: 10px; }
+.lp-sec summary { cursor: pointer; padding: 6px 10px; min-height: 36px; display: flex; align-items: center; font-size: 12px; font-weight: 700; color: var(--att-blue); }
+.lp-sec > :not(summary) { margin-left: 10px; margin-right: 10px; }
+.lp-sec > :last-child { margin-bottom: 8px; }
+.lp-sec .lp-p { margin-top: 6px; margin-bottom: 8px; }
+.lp-sec ul { margin-top: 0; margin-bottom: 8px; padding-left: 18px; }
+.lp-sec li { margin: 0 0 3px; }
+.lp-tbl { width: calc(100% - 20px); border-collapse: collapse; font-size: 12px; }
+.lp-tbl th, .lp-tbl td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #E2E8F0; vertical-align: top; font-weight: 400; }
+.lp-tbl tbody th { font-weight: 600; color: var(--text-primary); }
+.lp-tbl thead th { font-weight: 700; color: var(--text-muted); }
+.lp-scroll { max-height: 280px; overflow: auto; margin-right: 10px; border-bottom: 1px solid #E2E8F0; }
+.lp-scroll .lp-tbl { width: 100%; }
+.legacy-src { margin-top: 8px; font-size: 11px; color: var(--text-muted); line-height: 1.55; }
+.legacy-src a, .legacy-srcs a { color: var(--att-blue); }
+.legacy-srcs { font-size: 11px; color: var(--text-muted); }
+@media (max-width: 480px) { .legacy-tl li { grid-template-columns: 70px 1fr; gap: 8px; } }
 .audit-item { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
 .audit-left { display: flex; align-items: center; gap: 6px; }
 .audit-left input { width: 15px; height: 15px; accent-color: var(--red); }
@@ -624,6 +657,22 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
       </div>
     </div>
 
+    <p class="disc-note rep-only cons-only" id="disc-note" hidden></p>
+
+    <!-- CUSTOMER'S CURRENT (POSSIBLY RETIRED) PLAN: REP ONLY, CONSUMER ONLY -->
+    <div class="legacy-box rep-only cons-only" id="legacy-box">
+      <div class="control-group">
+        <label for="curr-legacy">Customer's current plan <small>(optional, for your reference)</small></label>
+        <select id="curr-legacy" data-change="legacy-plan"></select>
+      </div>
+      <div class="legacy-note" id="legacy-note" aria-live="polite" hidden></div>
+      <details class="legacy-history">
+        <summary>Plan history: every retired plan back to 2016</summary>
+        <ol class="legacy-tl" id="legacy-timeline"></ol>
+        <p class="legacy-src">Source: AT&amp;T support, <a href="https://www.att.com/support/article/wireless/KM1119192/" target="_blank" rel="noopener noreferrer">retired plans</a>, <a href="https://www.att.com/support/article/wireless/000118790/" target="_blank" rel="noopener noreferrer">unlimited plan changes</a>, <a href="https://www.att.com/support/article/wireless/000118791" target="_blank" rel="noopener noreferrer">Mobile Share changes</a>, <a href="https://www.att.com/support/article/wireless/000123504/" target="_blank" rel="noopener noreferrer">plan change to 2.0</a>. Prices and features are from AT&amp;T&rsquo;s plan pages as of Nov 2026 and include the April 2026 increase where it applied. Open a plan above for its prices, access charges and features.</p>
+      </details>
+    </div>
+
     <!-- LEAK AUDIT (REP ONLY) -->
     <div class="leak-audit-tray rep-only">
       <div class="leak-head">
@@ -976,6 +1025,275 @@ const CONSUMER_RATES = {
   9:  { prem: 40, ext: 35, val: 30.99, fanPrem: 35, noApPrem: 50,  noApExt: 45, noApVal: 40.99 },
   10: { prem: 40, ext: 35, val: 30.99, fanPrem: 35, noApPrem: 50,  noApExt: 45, noApVal: 40.99 }
 };
+/* ---- Plan history: AT&T consumer plans, newest first ----
+   Prices, access charges and features come from AT&T's own plan pages as read in Nov 2026, so every "Now" price already includes the
+   April 24, 2026 increase where it applied (see PLAN_NOTES.inc). "Was" is the price before that increase.
+   tier: closest current plan by name / tier rank (0 Value 2.0, 1 Extra 2.0, 2 Premium 2.0, -1 none). That is a guide for the rep, not an AT&T migration rule.
+   inc: which 2026 price-change rule covers the plan: 'unl' retired unlimited, 'ms' Mobile Share, 'msf' Mobile Share Flex (excluded), 'uyw' Unlimited Your Way (Starter / Extra / Premium),
+   'no' not part of the increase, 'fnf' FirstNet and Family (not stated). */
+const PLAN_GROUPS = {
+  now:    { label: 'Current lineup (2.0)', when: 'Now' },
+  fn:     { label: 'FirstNet 2.0 (since May 28, 2026)', when: 'Since May 28, 2026' },
+  moving: { label: 'Moving to 2.0 now', when: 'Being retired' },
+  r2026:  { label: 'Retired May 2026 (older FirstNet plans)', when: 'May 2026' },
+  r2024:  { label: 'Retired 2024', when: '' },
+  r2022:  { label: 'Retired June 2022', when: 'Jun 2022' },
+  r2018:  { label: 'Retired 2018 to 2020', when: '' },
+  r2016:  { label: 'Retired 2016 to 2017', when: '' },
+  other:  { label: 'Other plans on file', when: 'No date listed' }
+};
+const PLAN_HISTORY = [
+  { id: 'cur_val', g: 'now',    n: 'AT&T Value 2.0',   tier: 0 },
+  { id: 'cur_ext', g: 'now',    n: 'AT&T Extra 2.0',   tier: 1 },
+  { id: 'cur_pre', g: 'now',    n: 'AT&T Premium 2.0', tier: 2 },
+  { id: 'fn_val',  g: 'fn',     n: 'FirstNet Value 2.0',   tier: 0 },
+  { id: 'fn_ext',  g: 'fn',     n: 'FirstNet Extra 2.0',   tier: 1 },
+  { id: 'fn_pre',  g: 'fn',     n: 'FirstNet Premium 2.0', tier: 2 },
+  { id: 'fn_eli',  g: 'fn',     n: 'FirstNet Elite 2.0',   tier: -1 },
+  { id: 'mv_val',  g: 'moving', n: 'AT&T Value',       tier: 0 },
+  { id: 'mv_ext',  g: 'moving', n: 'AT&T Extra',       tier: 1 },
+  { id: 'mv_pre',  g: 'moving', n: 'AT&T Premium',     tier: 2 },
+  { id: 'fnf_pre', g: 'r2026',  n: 'FirstNet and Family Premium (25% off)', ret: 'May 2026', tier: 2, inc: 'fnf' },
+  { id: 'fnf_ext', g: 'r2026',  n: 'FirstNet and Family Extra (25% off)',   ret: 'May 2026', tier: 1, inc: 'fnf' },
+  { id: 'fnf_sta', g: 'r2026',  n: 'FirstNet and Family Starter (25% off)', ret: 'May 2026', tier: 0, inc: 'fnf' },
+  { id: 'fnx26',   g: 'r2026',  n: 'FirstNet Unlimited Extra', ret: 'May 2026', tier: -1 },
+  { id: 'fnu26',   g: 'r2026',  n: 'FirstNet Unlimited',       ret: 'May 2026', tier: -1 },
+  { id: 'vl24',    g: 'r2024',  n: 'Value Plus (VL)',          ret: 'Mar 2024', tier: 0, inc: 'no' },
+  { id: 'pl24',    g: 'r2024',  n: 'Unlimited Premium (PL)',   ret: 'Jan 2024', tier: 2, inc: 'uyw' },
+  { id: 'el24',    g: 'r2024',  n: 'Unlimited Extra (EL)',     ret: 'Jan 2024', tier: 1, inc: 'uyw' },
+  { id: 'sl24',    g: 'r2024',  n: 'Unlimited Starter (SL)',   ret: 'Jan 2024', tier: 0, inc: 'uyw' },
+  { id: 'eli22',   g: 'r2022',  n: 'Unlimited Elite',   ret: 'Jun 2022', tier: 2, inc: 'no' },
+  { id: 'msp20',   g: 'r2018',  n: 'Mobile Share Plus',           ret: 'Sep 2020', tier: -1, inc: 'ms' },
+  { id: 'ump19',   g: 'r2018',  n: 'Unlimited &More Premium',     ret: 'Nov 2019', tier: -1, inc: 'unl' },
+  { id: 'um19',    g: 'r2018',  n: 'Unlimited &More',             ret: 'Nov 2019', tier: -1, inc: 'unl' },
+  { id: 'msf18',   g: 'r2018',  n: 'Mobile Share Flex',           ret: 'Oct 2018', tier: -1, inc: 'msf' },
+  { id: 'uce18',   g: 'r2018',  n: 'Unlimited Choice Enhanced',   ret: 'Jun 2018', tier: -1, inc: 'unl' },
+  { id: 'upe18',   g: 'r2018',  n: 'Unlimited Plus Enhanced',     ret: 'Jun 2018', tier: -1, inc: 'unl' },
+  { id: 'uc2',     g: 'r2018',  n: 'Unlimited Choice II',         ret: 'Feb 2018', tier: -1, inc: 'unl' },
+  { id: 'uc18',    g: 'r2018',  n: 'Unlimited Choice',            ret: 'Feb 2018', tier: -1, inc: 'unl' },
+  { id: 'up18',    g: 'r2018',  n: 'Unlimited Plus',              ret: 'Feb 2018', tier: -1, inc: 'unl' },
+  { id: 'msa18',   g: 'r2018',  n: 'Mobile Share Advantage',      ret: 'Jan 2018', tier: -1, inc: 'ms' },
+  { id: 'u17',     g: 'r2016',  n: 'AT&T Unlimited (2017, no TV required)', ret: 'Mar 2017', tier: -1, inc: 'unl' },
+  { id: 'msv16',   g: 'r2016',  n: 'Mobile Share Value',          ret: 'Aug 2016', tier: -1, inc: 'ms' },
+  { id: 'g4',      g: 'other',  n: 'AT&T 4GB (single line)',      tier: -1 }
+];
+const PLAN_BY_ID = {};
+PLAN_HISTORY.forEach((p) => { PLAN_BY_ID[p.id] = p; });
+// Ids saved in older quotes: the Jan 2024 plans were first listed under their old names, and the Mar 2026 plans were a duplicate of the same plans.
+const PLAN_ALIAS = { pre24: 'pl24', ext24: 'el24', sta24: 'sl24', vp24: 'vl24', pl26: 'pl24', el26: 'el24', sl26: 'sl24', vl26: 'vl24' };
+const PLAN_TIER_NAMES = ['Value 2.0', 'Extra 2.0', 'Premium 2.0'];
+
+const planUsd = (n) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+// Rows for a per-line price list, merging neighbours with the same price ("5 to 10 lines"). plus = the last row is "N+ lines".
+function plRows(pl, plus) {
+  const rows = [];
+  let i = 0;
+  while (i < pl.length) {
+    let j = i;
+    while (j + 1 < pl.length && pl[j + 1] === pl[i]) j++;
+    const a = i + 1, b = j + 1, last = j === pl.length - 1;
+    rows.push([a === b ? (a === 1 ? '1 line' : a + ' lines') : (last && plus ? a + '+ lines' : a + ' to ' + b + ' lines'), planUsd(pl[i])]);
+    i = j + 1;
+  }
+  return rows;
+}
+const PL_COLS = ['Lines on the account', 'Each line a month'];
+
+/* Plan details. sections: k = what the chat assistant looks for (price, access, feat, disc, rep), h = heading, then rows (a table, cols = column names),
+   items (bullets) or p (a sentence). pl = price per line by line count (pl[0] is 1 line); plus = the last price covers that many lines or more.
+   rep = notes for the rep only. Nothing here is shown in Customer View. */
+const FN_BASE = ['First Priority: always-on priority and preemption on the FirstNet network', 'AT&T ActiveArmor', 'Unlimited talk, text and data in the U.S., Canada, Mexico, Puerto Rico and territories', 'Unlimited texting from the U.S. to 200+ countries'];
+const FN_DEVICES = { k: 'access', h: 'Connected devices (all FirstNet 2.0 plans)', rows: [
+  ['Smartwatch 2.0', '$8.79: unlimited talk, text and data access'],
+  ['Tablet 2.0', '$16.79: unlimited data, 5G, hotspot for 5 devices'],
+  ['Mobile Hotspot 2.0', '$43: unlimited data that cannot be slowed down based on usage, 5G, hotspot for 5 devices']] };
+const FN_REP = 'This equals the consumer 2.0 price less the military / first responder discount (Premium 20%, Extra 15%, Value 10%). AT&T’s page shows one price for 4 or more lines.';
+const UYW_ACCESS = { k: 'access', h: 'Non-phone devices (no AutoPay discount, not part of the April 2026 increase)', rows: [
+  ['Connected car', '$20'], ['Camera', '$20.99'], ['Tablet', '$20.99 (30GB hotspot)'], ['Wearable', '$10.99'],
+  ['MiFi or laptop', '15GB $25.99, 50GB $65, 100GB $100']] };
+const UYW_DISC = ['AutoPay and paperless billing: $10 off each phone line with a bank account or Citi card, $5 with a debit card, none with a credit card',
+  'AT&T’s page lists 25% off for Teachers and Military on top of AutoPay. The current military / first responder rates on the 2.0 plans are 20%, 15% and 10%, so confirm what this account gets.'];
+const COMBINE = 'Unlimited Your Way, AT&T 4GB and retired plans cannot be combined on the same group. Check this before quoting an added line.';
+const AP_NOTE = 'AutoPay amount: AT&T’s price table shows a $10 gap between with and without AutoPay, but its Discounts section says $10 with 2 or more phones and $5 with 1 phone. Check the bill.';
+const PL_PRICES = { pl: [90.99, 80.99, 65.99, 55.99, 50.99, 45.99, 45.99, 45.99, 45.99, 45.99],
+  el: [80.99, 70.99, 55.99, 45.99, 40.99, 40.99, 40.99, 40.99, 40.99, 40.99],
+  sl: [70.99, 65.99, 50.99, 40.99, 35.99, 35.99, 35.99, 35.99, 35.99, 35.99] };
+const UYW_PRICE_NOTE = 'With AutoPay and paperless billing. The price per line steps down as lines are added and can change if lines are cancelled.';
+const UYW_SUM = ' Stopped selling Jan 12, 2024. The same plan was renamed in place (SL, EL, PL) on Mar 19, 2024, which added $0.99 a line.';
+
+const PLAN_INFO = {
+  fn_val: { sum: 'FirstNet plan for first responders and their families. Prices include AutoPay and paperless billing.', pl: [45, 40.5, 31.5, 27], plus: true,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([45, 40.5, 31.5, 27], true), open: true, p: 'Includes the AutoPay and paperless billing discount.' },
+      { k: 'feat', h: 'What it includes', items: FN_BASE }, FN_DEVICES], rep: [FN_REP] },
+  fn_ext: { sum: 'FirstNet plan with unlimited hotspot. Prices include AutoPay and paperless billing.', pl: [59.5, 51, 42.5, 34], plus: true,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([59.5, 51, 42.5, 34], true), open: true, p: 'Includes the AutoPay and paperless billing discount.' },
+      { k: 'feat', h: 'What it includes', items: FN_BASE.concat(['Unlimited mobile hotspot']) }, FN_DEVICES], rep: [FN_REP] },
+  fn_pre: { sum: 'FirstNet top consumer plan with Latin America and discounted tablets and wearables. Prices include AutoPay and paperless billing.', pl: [72, 64, 52, 40], plus: true,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([72, 64, 52, 40], true), open: true, p: 'Includes the AutoPay and paperless billing discount.' },
+      { k: 'feat', h: 'What it includes', items: ['First Priority: always-on priority and preemption on the FirstNet network', 'AT&T ActiveArmor for 24/7 security', 'Unlimited mobile hotspot', 'Unlimited talk, text and data in 20 Latin American countries', 'Unlimited talk, text and data in the U.S., Canada, Mexico, Puerto Rico and territories', '50% off a tablet or wearable per line', 'Unlimited texting from the U.S. to 200+ countries'] }, FN_DEVICES], rep: [FN_REP] },
+  fn_eli: { sum: 'FirstNet Elite plan. Prices include AutoPay and paperless billing.', pl: [100, 90, 75, 65], plus: true,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([100, 90, 75, 65], true), open: true, p: 'Includes the AutoPay and paperless billing discount.' },
+      { k: 'feat', h: 'What it includes', items: FN_BASE.concat(['Unlimited talk, text and data in 20 Latin American countries']) }, FN_DEVICES],
+    rep: ['The feature list on the page was cut off, so other Elite 2.0 features are not entered here. Elite 2.0 is not on the quote cards, so quote it in AT&T’s system.', 'AT&T’s page shows one price for 4 or more lines.'] },
+
+  fnf_pre: { sum: 'The Premium plan with the FirstNet and Family 25% discount, as listed before May 28, 2026. List price $95.99 before AutoPay and the discount.', pl: [64.49, 56.99, 45.74],
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([64.49, 56.99, 45.74]), open: true, p: 'After AutoPay and the 25% discount. The page does not list 4 lines.' },
+      { k: 'feat', h: 'What it includes', items: ['Unlimited data', 'Hotspot 60GB', 'Mexico, Canada and Latin America'] },
+      { k: 'disc', h: 'Discount', items: ['25% off the AutoPay and paperless price (for example $85.99 × 0.75 = $64.49 for 1 line)'] }],
+    rep: ['These are the rates AT&T listed before May 28, 2026, at the plan prices from before the April 2026 increase. The FirstNet 2.0 plans replaced them on May 28, 2026.'] },
+  fnf_ext: { sum: 'The Extra plan with the FirstNet and Family 25% discount, as listed before May 28, 2026. List price $85.99 before AutoPay and the discount.', pl: [56.99, 49.49, 38.24],
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([56.99, 49.49, 38.24]), open: true, p: 'After AutoPay and the 25% discount. The page does not list 4 lines.' },
+      { k: 'feat', h: 'What it includes', items: ['75GB of high-speed data', 'Hotspot 30GB', 'Mexico and Canada'] },
+      { k: 'disc', h: 'Discount', items: ['25% off the AutoPay and paperless price'] }],
+    rep: ['These are the rates AT&T listed before May 28, 2026, at the plan prices from before the April 2026 increase. The FirstNet 2.0 plans replaced them on May 28, 2026.'] },
+  fnf_sta: { sum: 'The Starter plan with the FirstNet and Family 25% discount, as listed before May 28, 2026. List price $75.99 before AutoPay and the discount.', pl: [49.49, 45.74, 34.49],
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([49.49, 45.74, 34.49]), open: true, p: 'After AutoPay and the 25% discount. The page does not list 4 lines.' },
+      { k: 'feat', h: 'What it includes', items: ['Hotspot 5GB', 'Mexico and Canada'] },
+      { k: 'disc', h: 'Discount', items: ['25% off the AutoPay and paperless price'] }],
+    rep: ['These are the rates AT&T listed before May 28, 2026, at the plan prices from before the April 2026 increase. The FirstNet 2.0 plans replaced them on May 28, 2026.'] },
+  fnx26: { sum: 'FirstNet plan with a flat price and unlimited hotspot, as listed before May 28, 2026.', pl: [47.99], plus: true,
+    sections: [{ k: 'price', h: 'Price per line a month', rows: [['Every line', '$47.99']], open: true, p: 'One flat price: no line-level pricing and no discounts.' },
+      { k: 'feat', h: 'What it includes', items: ['Unlimited high-speed data', 'Unlimited hotspot', 'Mexico and Canada'] }] },
+  fnu26: { sum: 'FirstNet plan with a flat price, as listed before May 28, 2026.', pl: [42.99], plus: true,
+    sections: [{ k: 'price', h: 'Price per line a month', rows: [['Every line', '$42.99']], open: true, p: 'One flat price: no line-level pricing and no discounts.' },
+      { k: 'feat', h: 'What it includes', items: ['Unlimited high-speed data', 'No mobile hotspot', 'Mexico and Canada'] }] },
+
+  vl24: { sum: 'Value Plus was one phone only at $50 a month. On Mar 19, 2024 it became Value Plus VL, which added $0.99 a line and allows up to 10 lines.', pl: [50.99],
+    sections: [{ k: 'price', h: 'Price a month', cols: ['Lines on the account', 'With AutoPay and paperless', 'Without'], rows: [['1 line', '$50.99', '$60.99']], open: true, p: 'Value Plus before the rename was $50 and $60. AT&T 4GB is $50 and $60.' },
+      { k: 'feat', h: 'What it includes', items: ['5G, Mexico and Canada roaming, texting to 200+ countries', 'No hotspot', 'SD video streaming', 'Up to 10 phone, tablet and wearable lines, with a phone required (the original Value Plus allowed 1 phone only)', '$35 activation fee'] },
+      { k: 'disc', h: 'Discounts and promotions', items: ['Not eligible for most promotions and discounts, including Signature, Appreciation and Premium Trade-In', 'Tablets and wearables on VL can get the tablet and wearable promotions'] }],
+    rep: ['A customer moving to Value Plus loses future credits if they have a device on installment or a promo credit that requires an unlimited plan (Starter, Extra or Premium).', 'Multi-line VL prices and VL tablet and wearable prices were not on the page, so check the bill.'] },
+  pl24: { sum: 'Per-line unlimited plan, sold as Unlimited Premium and now named PL.' + UYW_SUM, pl: PL_PRICES.pl,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows(PL_PRICES.pl), open: true, p: UYW_PRICE_NOTE },
+      { k: 'feat', h: 'What it includes', items: ['Unlimited premium data', '4K UHD video', 'Hotspot 70GB (was 60GB before the April 2026 increase)', 'Latin America: 20 countries, including the Dominican Republic'] },
+      UYW_ACCESS, { k: 'disc', h: 'Discounts', items: UYW_DISC.concat(['Signature: $10 a line']) }],
+    rep: ['Tiered per-line pricing can change when lines are cancelled.'] },
+  el24: { sum: 'Per-line unlimited plan, sold as Unlimited Extra and now named EL.' + UYW_SUM, pl: PL_PRICES.el,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows(PL_PRICES.el), open: true, p: UYW_PRICE_NOTE },
+      { k: 'feat', h: 'What it includes', items: ['75GB of high-speed data', 'Hotspot 40GB (was 30GB before the April 2026 increase; the rename also doubled it)', 'Latin America roaming is on Premium only'] },
+      UYW_ACCESS, { k: 'disc', h: 'Discounts', items: UYW_DISC }],
+    rep: ['Tiered per-line pricing can change when lines are cancelled.'] },
+  sl24: { sum: 'Per-line unlimited plan, sold as Unlimited Starter and now named SL.' + UYW_SUM, pl: PL_PRICES.sl,
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows(PL_PRICES.sl), open: true, p: UYW_PRICE_NOTE },
+      { k: 'feat', h: 'What it includes', items: ['Hotspot 15GB (was 5GB before the April 2026 increase)', 'Latin America roaming is on Premium only'] },
+      UYW_ACCESS, { k: 'disc', h: 'Discounts', items: UYW_DISC }],
+    rep: ['Tiered per-line pricing can change when lines are cancelled.'] },
+
+  eli22: { sum: 'Per-line unlimited plan with HBO Max. Retired Jun 6, 2022. Accounts moved to line-level pricing in Jan 2022.', pl: [92.5, 82.5, 67.5, 57.5, 52.5],
+    sections: [{ k: 'price', h: 'Price per line a month', cols: PL_COLS, rows: plRows([92.5, 82.5, 67.5, 57.5, 52.5]), open: true, p: 'With AutoPay and paperless billing. The page lists 1 to 5 lines.' },
+      { k: 'feat', h: 'What it includes', items: ['Hotspot 40GB (50GB from Nov 1, 2024)', '5G, AT&T ActiveArmor, 4K UHD video and HBO Max', 'Unlimited in 20 Latin American countries (since May 3, 2022), plus Mexico and Canada'] },
+      { k: 'access', h: 'Add-on devices', rows: [['Tablet', '$20'], ['Watch', '$10'], ['Car', '$20']] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay and paperless billing: $10 off each phone line with a bank account or Citi card, $5 with a debit card, none with a credit card', 'AT&T’s page lists 25% off for Teachers, Nurses and Physicians, Military and First Responders, on top of AutoPay. The current military / first responder rates on the 2.0 plans are 20%, 15% and 10%, so confirm what this account gets.', 'Signature: up to $10 a line'] }],
+    rep: ['The page does not say whether these prices include the $5 a line AT&T added on Nov 1, 2024. Check the bill.', COMBINE] },
+
+  msp20: { sum: 'Shared data in two sizes, with an access charge for each device. Up to 10 lines.',
+    sections: [{ k: 'price', h: 'Monthly price (shared data)', cols: ['Plan', 'Now', 'Was'], rows: [['3GB, single line', '$56', '$51'], ['3GB, 2 to 10 lines', '$76', '$71'], ['9GB, single line', '$82', '$72'], ['9GB, 2 to 10 lines', '$112', '$102']], open: true },
+      { k: 'access', h: 'Access charge per device a month', rows: [['Smartphone or basic phone', '$20'], ['Tablet or wearable', '$10'], ['Gaming, locator or connected car', '$10'], ['Laptop, hotspot or camera', '$20'], ['Legacy home phone and internet (WHPI)', '$30 (not on 3GB)']] },
+      { k: 'feat', h: 'What it includes', items: ['Rollover data for one billing period', 'Hotspot for up to 5 devices', 'Roam Mexico, and unlimited calls between the U.S. and Mexico', 'Canada calling is not listed for phones and Roam North America (Canada) is not included', 'Apple wearables (Series 5 and later) get Canada and Mexico calling since Oct 24, 2022'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay credit: $10 a month off a single line, $20 off 2 or more lines (per account). Credit cards are accepted for it.'] }],
+    rep: ['The page lists the AutoPay credit separately from the prices, so check the bill to see whether it is already taken off.'] },
+  ump19: { sum: 'Unlimited with a data plan charge plus a device access charge on each line. Retired Nov 2019 (AT&T’s page lists Nov 20 and Nov 2, 2019 for the two plans).',
+    sections: [{ k: 'price', h: 'Data plan charge a month', cols: ['Account', 'Now', 'Was'], rows: [['Multi-line', '$152', '$132'], ['Single line', '$81', '$71']], open: true, p: 'Plus the device access charge on each line, minus the multi-phone credit and the AutoPay credit.' },
+      { k: 'access', h: 'Device access charge a month', rows: [['Smartphone or basic phone', '$35'], ['Tablet, connected car or camera', '$20'], ['Wearable', '$10']] },
+      { k: 'feat', h: 'What it includes', items: ['100GB of premium data', 'Hotspot 80GB (was 60GB before the April 2026 increase)', 'HD 1080p video with Video Management off', 'HBO Max (only on &More Premium; WatchTV ended Nov 30, 2021)', 'Data-only add-on: 10GB for $20 after a $30 credit', '5G since Jul 8, 2021', 'Apple wearables get Canada and Mexico calling since Oct 24, 2022'] },
+      { k: 'disc', h: 'Discounts and credits', items: ['Multi-phone credit: $15 with 3 phones, $30 with 4 or more', 'AutoPay and paperless billing: $20 off a multi-line account, $10 off a single line (set that expectation with the customer)'] }],
+    rep: ['Worked example, check it against a real bill: 4 phones on &More Premium with AutoPay is $152 + 4 × $35 − $30 − $20 = $242 before taxes.'] },
+  um19: { sum: 'Unlimited with a data plan charge plus a device access charge on each line. Retired Nov 2019 (AT&T’s page lists Nov 20 and Nov 2, 2019 for the two plans).',
+    sections: [{ k: 'price', h: 'Data plan charge a month', cols: ['Account', 'Now', 'Was'], rows: [['Multi-line', '$127', '$107'], ['Single line', '$71', '$61']], open: true, p: 'Plus the device access charge on each line, minus the multi-phone credit and the AutoPay credit.' },
+      { k: 'access', h: 'Device access charge a month', rows: [['Smartphone or basic phone', '$35'], ['Tablet, connected car or camera', '$20'], ['Wearable', '$10']] },
+      { k: 'feat', h: 'What it includes', items: ['75GB of premium data', 'Hotspot 50GB (was 30GB before the April 2026 increase)', '480p video', 'No HBO Max', 'Data-only add-on: 10GB for $50', '5G since Jul 8, 2021', 'Apple wearables get Canada and Mexico calling since Oct 24, 2022'] },
+      { k: 'disc', h: 'Discounts and credits', items: ['Multi-phone credit: $15 with 3 phones, $35 with 4 or more', 'AutoPay and paperless billing: $20 off a multi-line account, $10 off a single line (set that expectation with the customer)'] }],
+    rep: ['AT&T’s plan text leaves out the &More hotspot allowance; the price-change table shows 30GB going to 50GB.'] },
+  msf18: { sum: 'Shared data in four sizes with an access charge for each device. Sold Jan 12 to Oct 8, 2018. Up to 10 lines.',
+    sections: [{ k: 'price', h: 'Monthly price (shared data)', cols: ['Shared data', 'Monthly price'], rows: [['1GB', '$46'], ['5GB', '$71'], ['10GB', '$107'], ['20GB', '$132']], open: true, p: 'Before the $10 a month per account AutoPay credit. Mobile Share Flex was not part of the April 2026 increase.' },
+      { k: 'access', h: 'Access charge per device a month', rows: [['Smartphone, 2GB to 20GB plans', '$25 after discount, $45 with a 2-year commitment'], ['Smartphone, 30GB to 120GB plans', '$20 after discount, $40 with a 2-year commitment'], ['Basic phone', '$25'], ['Connected device or wearable', '$10'], ['Laptop, hotspot or netbook', '$20'], ['Legacy home phone (WHP)', '$20'], ['Legacy home phone and internet (WHPI)', '$30 (not on 2GB or 5GB)']] },
+      { k: 'feat', h: 'What it includes', items: ['Calls to Mexico and Canada included on 10GB and larger plans'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay credit: $10 a month per account'] }],
+    rep: ['The page does not list an access charge for the 1GB plan.'] },
+  upe18: { sum: 'Unlimited with a data plan charge plus a phone access charge. Retired Jun 27, 2018.',
+    sections: [{ k: 'price', h: 'Data plan a month', cols: ['Account', 'Now', 'Was'], rows: [['Single line', '$86', '$76'], ['Multi-line', '$162', '$142']], open: true, p: 'Plus the phone access charge on each voice line, minus the multi-phone discount.' },
+      { k: 'access', h: 'Access charge', rows: [['Phone access, per voice line', '$30'], ['Multi-phone discount', '$10 off with 3 lines, $20 off with 4 or more']] },
+      { k: 'feat', h: 'What it includes', items: ['100GB of premium data', 'Hotspot 80GB (was 60GB before the April 2026 increase)', '5G since Jul 8, 2021', 'Data-only add-on: 10GB for $20 after a $30 credit'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay and paperless billing: $10 with a bank account or Citi card, $5 with a debit card (price table)', 'Military: 15% off the data plan, spouses included'] }],
+    rep: [AP_NOTE] },
+  uce18: { sum: 'Unlimited with a data plan charge plus a phone access charge. Retired Jun 27, 2018.',
+    sections: [{ k: 'price', h: 'Data plan a month', cols: ['Account', 'Now', 'Was'], rows: [['Single line', '$71', '$61'], ['Multi-line', '$132', '$112']], open: true, p: 'Plus the phone access charge on each voice line, minus the multi-phone discount.' },
+      { k: 'access', h: 'Access charge', rows: [['Phone access, per voice line', '$30'], ['Multi-phone discount', '$10 off with 3 lines, $20 off with 4 or more']] },
+      { k: 'feat', h: 'What it includes', items: ['75GB of premium data', 'Hotspot 50GB (was 30GB before the April 2026 increase)', '5G since Jul 8, 2021'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay and paperless billing: $10 with a bank account or Citi card, $5 with a debit card (price table)', 'Military: 15% off the data plan, spouses included'] }],
+    rep: [AP_NOTE] },
+  uc2: { sum: 'Unlimited plan from the Plus, Choice and Choice II family. Retired Feb 28, 2018.',
+    sections: [{ k: 'price', h: 'Data plan a month', cols: ['Account', 'With AutoPay and paperless', 'Without'], rows: [['Multi-line shared plan', '$137 (was $117)', '$147 (was $127)'], ['Single line', '$66 (was $56)', '$76 (was $66)']], open: true },
+      { k: 'access', h: 'Device charge', rows: [['Per line', '$20'], ['Wearable per line', '$10'], ['MiFi, AWI or hotspot device', '$30 (since Aug 1, 2023)']] },
+      { k: 'feat', h: 'What it includes', items: ['75GB of premium data', 'Hotspot 50GB (was 30GB before the April 2026 increase)', 'SD video', 'No new MiFi, AWI or aircard lines since May 6, 2018'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay and paperless billing: $10 with 2 or more phones, $5 with 1 phone', 'Military: 15% off the data plan charge only, not the device charge', 'HBO Max free (listed on the shared Plus, Choice and Choice II page)'] }],
+    rep: [AP_NOTE] },
+  uc18: { sum: 'Unlimited plan from the Plus, Choice and Choice II family. Retired Feb 28, 2018.',
+    sections: [{ k: 'price', h: 'Data plan a month', cols: ['Account', 'With AutoPay and paperless', 'Without'], rows: [['Multi-line shared plan', '$127 (was $107)', '$137 (was $117)'], ['Single line', '$61 (was $51)', '$71 (was $61)']], open: true },
+      { k: 'access', h: 'Device charge', rows: [['Per line', '$20'], ['Wearable per line', '$10'], ['MiFi, AWI or hotspot device', '$30 (since Aug 1, 2023)']] },
+      { k: 'feat', h: 'What it includes', items: ['75GB of premium data', 'Hotspot 50GB (was 30GB before the April 2026 increase)', 'SD video', 'No new MiFi, AWI or aircard lines since May 6, 2018'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay and paperless billing: $10 with 2 or more phones, $5 with 1 phone', 'Military: 15% off the data plan charge only, not the device charge', 'HBO Max free (listed on the shared Plus, Choice and Choice II page)'] }],
+    rep: [AP_NOTE] },
+  up18: { sum: 'Top plan of the Plus, Choice and Choice II family. Retired Feb 28, 2018.',
+    sections: [{ k: 'price', h: 'Data plan a month', cols: ['Account', 'With AutoPay and paperless', 'Without'], rows: [['Multi-line shared plan', '$157 (was $137)', '$167 (was $147)'], ['Single line', '$91 (was $81)', '$101 (was $91)']], open: true },
+      { k: 'access', h: 'Device charge', rows: [['Per line', '$20'], ['Wearable per line', '$10'], ['MiFi, AWI or hotspot device', '$30 (since Aug 1, 2023)']] },
+      { k: 'feat', h: 'What it includes', items: ['100GB of premium data', 'Hotspot 80GB (was 60GB before the April 2026 increase)', 'HD video with Stream Saver off', 'No new MiFi, AWI or aircard lines since May 6, 2018'] },
+      { k: 'disc', h: 'Discounts', items: ['AutoPay and paperless billing: $10 with 2 or more phones, $5 with 1 phone', 'Military: 15% off the data plan charge only, not the device charge', 'HBO Max free (listed on the shared Plus, Choice and Choice II page)'] }],
+    rep: [AP_NOTE] },
+  msa18: { sum: 'Shared data by size with an access charge for each device. Sold Aug 21, 2016 to Jan 11, 2018 for 1 to 25GB, and Aug 21, 2016 to Jun 6, 2017 for 30 to 100GB. Up to 10 lines.',
+    sections: [{ k: 'price', h: 'Monthly price by data size (consumer)', cols: ['Shared data', 'Now', 'Was'], rows: [
+        ['1GB', '$46', '$41'], ['2GB', '$51', '$46'], ['3GB', '$56', '$51'], ['4GB', '$56', '$51'], ['6GB', '$92', '$82'], ['10GB', '$112', '$102'], ['12GB', '$97', '$87'],
+        ['16GB', '$122', '$112'], ['20GB', '$122', '$112'], ['25GB', '$142', '$132'], ['30GB', '$167', '$157'], ['32GB', '$132', '$122'], ['40GB', '$212', '$202'],
+        ['Plus 40GB', '$132', '$122'], ['50GB', '$257', '$247'], ['60GB', '$302', '$292'], ['Plus 65GB', '$152', '$142'], ['70GB', '$222', '$212'], ['80GB', '$392', '$382'],
+        ['90GB', '$312', '$302'], ['100GB', '$482', '$472'], ['110GB', '$402', '$392'], ['130GB', '$492', '$482']] },
+      { k: 'access', h: 'Access charge per device a month', rows: [['Smartphone (consumer)', '$20 on an installment plan, BYOD or month-to-month (the bill shows $40 less a $20 credit); $40 on a 2-year commitment'], ['Basic phone', '$20'], ['Connected device or wearable', '$10'], ['Laptop, hotspot or netbook', '$20'], ['Legacy home phone (WHP)', '$20'], ['Legacy home phone and internet (WHPI)', '$30 (not on 2GB or 5GB)']] },
+      { k: 'feat', h: 'What it includes', items: ['Sharable data, rollover data and mobile hotspot', 'Unlimited talk and standard text on phones in the U.S.', 'No overage charges. After the allowance (plan, rollover and promo data) speeds drop to 128kbps on all lines for the rest of the bill cycle.', 'Roam Mexico on 10GB and higher, and unlimited calls from the U.S. to Mexico and Canada on 10GB and higher', 'Roam North America (Canada) is not included, and there is no 5G access', 'Apple wearables (Series 5 and later) get Canada and Mexico calling since Oct 24, 2022'] }],
+    rep: ['Some sizes are out of price order (for example 12GB is cheaper than 10GB), which may mean more than one version of the plan. The page does not explain the difference.'] },
+  u17: { sum: 'The 2017 AT&T Unlimited plan that did not require TV (“Double Play”). A shared plan plus a charge per device.',
+    sections: [{ k: 'price', h: 'Shared plan a month', cols: ['Plan', 'Now', 'Was'], rows: [['Shared plan', '$106', '$86']], open: true },
+      { k: 'access', h: 'Device charge a month', rows: [['Smartphone, tablet or connected car', '$40'], ['Basic phone', '$25'], ['Wearable', '$10']] },
+      { k: 'feat', h: 'What it includes', items: ['100GB of premium data', 'Hotspot 80GB (was 60GB before the April 2026 increase)', 'The 4th smartphone is free through a $40 credit'] }],
+    rep: [] },
+  msv16: { sum: 'Shared data by size with an access charge for each device. Several sizes list two prices, probably different versions of the plan. Retired Aug 2016.',
+    sections: [{ k: 'price', h: 'Monthly price by data size', cols: ['Shared data', 'Now', 'Was'], rows: [
+        ['300MB', '$52', '$47'], ['600MB', '$41', '$36'], ['1GB', '$57', '$52'], ['2GB', '$71', '$66'], ['3GB', '$56', '$51'], ['3GB (2nd price)', '$67', '$62'],
+        ['4GB', '$61', '$56'], ['4GB (2nd price)', '$86', '$81'], ['5GB', '$77', '$72'], ['6GB', '$102', '$92'], ['6GB (2nd price)', '$112', '$102'], ['7GB', '$107', '$97'],
+        ['8GB', '$122', '$112'], ['9GB', '$107', '$97'], ['9GB (2nd price)', '$117', '$107'], ['10GB', '$122', '$112'], ['12GB', '$117', '$107'], ['14GB', '$112', '$102'],
+        ['15GB', '$174', '$164'], ['16GB', '$127', '$117'], ['20GB', '$182', '$172'], ['24GB', '$112', '$102'], ['25GB', '$207', '$197'], ['30GB', '$162', '$152'],
+        ['30GB (2nd price)', '$257', '$247'], ['35GB', '$172', '$162'], ['40GB', '$182', '$172'], ['40GB (2nd price)', '$332', '$322'], ['45GB', '$172', '$162'],
+        ['50GB', '$407', '$397'], ['55GB', '$192', '$182'], ['60GB', '$257', '$247'], ['60GB (2nd price)', '$267', '$257'], ['70GB', '$342', '$332'], ['75GB', '$267', '$257'],
+        ['80GB', '$417', '$407'], ['80GB (2nd price)', '$332', '$322'], ['100GB', '$454', '$444'], ['100GB (2nd price)', '$407', '$397'], ['120GB', '$574', '$564'],
+        ['200GB', '$794', '$784'], ['200GB (2nd price)', '$859', '$849'], ['400GB', '$1694', '$1684']] },
+      { k: 'access', h: 'Access charge per smartphone a month', rows: [['600MB to 20GB plans', '$25 on an installment plan, full retail or BYOD (the bill shows $40 less a $15 credit)'], ['30GB to 80GB plans', '$15 on an installment plan, full retail or BYOD (the bill shows $40 less a $25 credit)']] }],
+    rep: ['Access charges for tablets and other devices on this plan are not entered here. Check the plan page.', 'The price table jumps from 10GB to 12GB.'] },
+  g4: { sum: 'Single-line plan with 4GB of data. Not on the retired-plan timeline because AT&T’s page gives no date.',
+    sections: [{ k: 'price', h: 'Price a month', cols: ['Plan', 'Price'], rows: [['With AutoPay and paperless billing', '$50'], ['Without', '$60']], open: true },
+      { k: 'feat', h: 'What it includes', items: ['4GB of data. Extra data is $10 for each 2GB with no slowdown.', 'Hotspot up to 4GB', '4G LTE only, no 5G'] },
+      { k: 'disc', h: 'Discounts', items: ['Signature and Appreciation discounts are allowed'] }],
+    rep: ['Single line only.', COMBINE] }
+};
+
+const PLAN_NOTES = {
+  keep: 'The customer can keep a retired plan, add lines and upgrade, but changing the plan or the data allowance means choosing a current plan (there is no going back). Rollover Data expires when the plan changes.',
+  fn: 'On the current FirstNet lineup (from May 28, 2026). Prices include AutoPay and paperless billing.',
+  nodata: 'No plan details are entered for this plan yet, so enter what the bill shows in Current Plan Total.',
+  price: 'These are the prices AT&T’s plan pages list now. Taxes, fees and promotions are not included, so enter what the bill shows in Current Plan Total.',
+  inc: {
+    unl: 'Part of AT&T’s 2026 increase for retired unlimited plans: +$10 a month on a single line and +$20 a month on a multi-line account (an account total, not per line), plus 20GB more hotspot. It started on the April 24, 2026 bill. Accounts that had been left out because they were under nine months old began Aug 5, 2026. The “Now” prices include it.',
+    ms: 'Part of AT&T’s 2026 increase for retired Mobile Share plans: +$5 a month per account under 6GB, +$10 a month per account at 6GB or more. It started on the April 24, 2026 bill. Accounts that had been left out because they were under nine months old began Aug 5, 2026. The “Now” prices include it.',
+    msf: 'Mobile Share Flex was left out of the April 2026 increase.',
+    uyw: 'Part of AT&T’s 2026 increase: +$5 a month per line, plus 10GB more hotspot (Starter 5 to 15GB, Extra 30 to 40GB, Premium 60 to 70GB). It started on the April 24, 2026 bill. Accounts that had been left out because they were under nine months old began Aug 5, 2026. The prices above include it.',
+    no: 'Not part of the April 2026 increase.',
+    fnf: 'The page does not say whether FirstNet and Family lines were part of the April 2026 increase, and these are the rates it listed before May 28, 2026.'
+  },
+  moving: 'AT&T is retiring this plan and moving the account to the 2.0 version within three bill periods (notice updated Sep 30, 2026). The monthly price may increase by up to 15%. The notice does not say how these names relate to Premium PL, Extra EL and Value Plus VL, so check the plan name on the bill.',
+  now: 'Already on the current lineup. Use the plan cards below.'
+};
+
+/* Military / Veteran / First responder (FirstNet) discount on the consumer plans: 20% off Premium 2.0, 15% off Extra 2.0, 10% off Value 2.0.
+   Source: AT&T first responder, retired responder and military pages (att.com/offers/discount-program/first-responders/, /retired-responders/, att.com/military/), Nov 2026.
+   Cross-check: AT&T's FirstNet page lists 4-line prices of $35 / $29 / $22 = (50 x 0.80, 40 x 0.85, 30 x 0.90) less the extra $5/mo that new lines on a 4+ line account get for 12 months. */
+const APPREC_OFF = { prem: 0.20, extra: 0.15, val: 0.10 };
 /* ---- AT&T Business Unlimited 3.0 ("Unlimited Your Way for Business"), pricing as of Nov 2026 ----
    Source: AT&T Business brochure att-business-uyw3.pdf (business.att.com).
    Monthly price per PHONE line. Columns = total lines on the account: 1, 2, 3, 4-24, 25-50.
@@ -1331,6 +1649,89 @@ function renderSteppers() {
     </div>`;
   }).join('');
 }
+/* ---- Customer's current plan picker + plan history (consumer, rep only) ---- */
+function buildLegacyPicker() {
+  const sel = $('curr-legacy');
+  if (!sel) return;
+  let html = '<option value="">Not set</option>';
+  Object.keys(PLAN_GROUPS).forEach((g) => {
+    html += '<optgroup label="' + esc(PLAN_GROUPS[g].label) + '">';
+    PLAN_HISTORY.filter((p) => p.g === g).forEach((p) => { html += '<option value="' + esc(p.id) + '">' + esc(p.n + (p.ret ? ' (retired ' + p.ret + ')' : (g === 'moving' ? ' (moving to 2.0)' : ''))) + '</option>'; });
+    html += '</optgroup>';
+  });
+  sel.innerHTML = html;
+
+  $('legacy-timeline').innerHTML = planTimeline().map((r) => '<li class="' + (r.g === 'now' || r.g === 'fn' ? 'lt-now' : '') + '"><b>' + esc(r.w) + '</b><span>' + esc(r.names) + '</span></li>').join('');
+}
+// The backlog: one row per retirement month, newest first.
+function planTimeline() {
+  const rows = [];
+  Object.keys(PLAN_GROUPS).forEach((g) => {
+    const plans = PLAN_HISTORY.filter((p) => p.g === g);
+    const months = [];
+    plans.forEach((p) => { const w = p.ret || PLAN_GROUPS[g].when; if (months.indexOf(w) === -1) months.push(w); });
+    months.forEach((w) => rows.push({ g, w, names: plans.filter((p) => (p.ret || PLAN_GROUPS[g].when) === w).map((p) => p.n).join(', ') }));
+  });
+  return rows;
+}
+// Price per line for n lines on a plan that prices by line, or null when AT&T's page does not list that line count.
+function planLinePrice(id, n) {
+  const info = PLAN_INFO[id];
+  if (!info || !info.pl || !(n >= 1)) return null;
+  if (n <= info.pl.length) return info.pl[n - 1];
+  return info.plus ? info.pl[info.pl.length - 1] : null;
+}
+function planSecHTML(sec) {
+  let b = '';
+  if (sec.rows) {
+    const t = '<table class="lp-tbl">' + (sec.cols ? '<thead><tr>' + sec.cols.map((c) => '<th scope="col">' + esc(c) + '</th>').join('') + '</tr></thead>' : '')
+      + '<tbody>' + sec.rows.map((r) => '<tr>' + r.map((c, i) => (i === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>')).join('') + '</tr>').join('') + '</tbody></table>';
+    b += sec.rows.length > 12 ? '<div class="lp-scroll" tabindex="0" role="region" aria-label="' + esc(sec.h) + '">' + t + '</div>' : t;
+  }
+  if (sec.items) b += '<ul>' + sec.items.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+  if (sec.p) b += '<p class="lp-p">' + esc(sec.p) + '</p>';
+  return '<details class="lp-sec"' + (sec.open ? ' open' : '') + '><summary>' + esc(sec.h) + '</summary>' + b + '</details>';
+}
+function legacyNoteHTML(p) {
+  const para = (t) => '<p>' + esc(t) + '</p>';
+  if (!p) return '';
+  if (p.g === 'now') return para(PLAN_NOTES.now);
+  const info = PLAN_INFO[p.id];
+  let h = '';
+  if (p.g === 'moving') h += para(PLAN_NOTES.moving);
+  else if (p.g === 'fn') h += para(PLAN_NOTES.fn);
+  else if (p.ret) h += para('Retired ' + p.ret + '. ' + PLAN_NOTES.keep);
+  else h += para(PLAN_NOTES.keep);
+  if (info) {
+    h += '<p class="lp-sum">' + esc(info.sum) + '</p>';
+    h += info.sections.map(planSecHTML).join('');
+    if (PLAN_NOTES.inc[p.inc]) h += para(PLAN_NOTES.inc[p.inc]);
+    (info.rep || []).forEach((r) => { h += para(r); });
+    if (p.g !== 'fn') h += para(PLAN_NOTES.price);
+  } else if (p.g !== 'moving') h += para(PLAN_NOTES.nodata);
+  if (p.tier >= 0) h += para('Closest current plan by name: ' + PLAN_TIER_NAMES[p.tier] + '. That is a guide, not an AT&T rule.');
+  else if (p.g !== 'moving') h += para('No direct equivalent on today’s lineup. Quote from the cards below.');
+  if (info) h += '<p class="legacy-srcs">Ask the assistant about this plan, like “what does their plan include”.</p>';
+  if (p.tier >= 0) h += '<button type="button" class="btn btn-blue" data-action="legacy-quote" data-idx="' + p.tier + '">Quote on ' + esc(PLAN_TIER_NAMES[p.tier]) + '</button>';
+  return h;
+}
+function syncLegacyNote() {
+  const sel = $('curr-legacy'), box = $('legacy-note');
+  if (!sel || !box) return;
+  const p = PLAN_BY_ID[sel.value];
+  const html = legacyNoteHTML(p);
+  box.innerHTML = html;
+  box.hidden = !html;
+}
+function syncDiscNote(disc) {
+  const el = $('disc-note');
+  if (!el) return;
+  const on = S.segment !== 'business' && disc === 'apprec_mil';
+  const txt = on ? 'Military / Veteran / First Responder: ' + Math.round(APPREC_OFF.prem * 100) + '% off Premium 2.0, ' + Math.round(APPREC_OFF.extra * 100) + '% off Extra 2.0, ' + Math.round(APPREC_OFF.val * 100) + '% off Value 2.0, applied to each line in this quote. AT&T also gives new lines on a 4+ line account $5 a month off for 12 months (not included here), and credits can take up to three bills to start. Confirm eligibility on the account.' : '';
+  if (el.textContent !== txt) el.textContent = txt;
+  el.hidden = !on;
+}
+
 function syncSegmentUI() {
   const isBiz = S.segment === 'business';
   document.body.classList.toggle('seg-business', isBiz);
@@ -1344,7 +1745,7 @@ function syncSegmentUI() {
        <option value="biz_fn">FirstNet Agency-Paid Primary (25% Off)</option>`
     : `<option value="none">Standard Consumer (No FAN)</option>
        <option value="fan_corp">Corporate Employer FAN ($10/L off)</option>
-       <option value="apprec_mil">Military / Veteran / FirstNet (25% Off)</option>
+       <option value="apprec_mil">Military / Veteran / First Responder (20/15/10% Off)</option>
        <option value="fiber">AT&amp;T Fiber Convergence (20% Off)</option>`;
   setSelect('curr-discount', curDisc);
 
@@ -1366,6 +1767,7 @@ function syncSegmentUI() {
   if (!isBiz) S.planIndex = (n === 1) ? 0 : 1;
   if ($('check-hotspot').checked) routeHotspot();
   $('plan-cards-container').classList.toggle('cols-4', isBiz);
+  if (isBiz && $('curr-legacy')) { $('curr-legacy').value = ''; syncLegacyNote(); }
 }
 function syncSegmentButtons() {
   document.querySelectorAll('.seg-btn').forEach((b) => {
@@ -1417,7 +1819,7 @@ function lineRates(lines, ap, disc, commit) {
   if (ap === 'ap0') { prem = t.noApPrem; extra = t.noApExt; val = t.noApVal; }
   else if (ap === 'ap5') { prem += 5; extra += 5; val += 5; }
   if (disc === 'fan_corp') prem = (ap === 'ap0') ? t.noApExt : (t.fanPrem + (ap === 'ap5' ? 5 : 0));
-  else if (disc === 'apprec_mil') { prem = round2(prem * 0.75); extra = round2(extra * 0.75); val = round2(val * 0.75); }
+  else if (disc === 'apprec_mil') { prem = round2(prem * (1 - APPREC_OFF.prem)); extra = round2(extra * (1 - APPREC_OFF.extra)); val = round2(val * (1 - APPREC_OFF.val)); }
   return { prem, extra, val };
 }
 
@@ -1536,6 +1938,7 @@ function runCalc() {
 
   // Per-line rates: AT&T Business 3.0 price list for Business, the original tables for Consumer
   const disc = $('curr-discount').value || 'none';
+  syncDiscNote(disc);
   const ap = $('curr-autopay').value;
   const commit = isBiz && $('check-commit').checked;
   const rate = lineRates(totalLines, ap, disc, commit);
@@ -1778,7 +2181,8 @@ function snapshot() {
     tab: S.tablet,
     watch: S.watch,
     aip: S.aip,
-    prot: S.prot
+    prot: S.prot,
+    cp: $('curr-legacy') ? $('curr-legacy').value : ''
   };
 }
 function saveNow() {
@@ -1863,6 +2267,7 @@ function restoreState() {
   if (Number.isFinite(aip) && aip >= 0 && aip <= 10000) S.aip = aip;
   if (s.prot && typeof s.prot === 'object') { S.prot = { pa1: bool(s.prot.pa1), pa4: bool(s.prot.pa4), htp: bool(s.prot.htp) }; }
   syncProtTiles();
+  if (S.segment !== 'business' && typeof s.cp === 'string' && PLAN_BY_ID[PLAN_ALIAS[s.cp] || s.cp]) { setSelect('curr-legacy', PLAN_ALIAS[s.cp] || s.cp); syncLegacyNote(); }
 
   // Don't leave a stale #q= in the address bar: a refresh would discard later edits.
   if (fromHash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { /* ignore */ } }
@@ -1899,6 +2304,7 @@ const actions = {
   'remove-hw': (el) => removeHardware(el.dataset.hw),
   'change-count': (el) => changeCount(el.dataset.type, Number(el.dataset.delta)),
   'select-plan': (el) => selectPlan(Number(el.dataset.idx)),
+  'legacy-quote': (el) => { const i = Number(el.dataset.idx); if (i >= 0 && i <= 2) { selectPlan(i); toast('Quoting on ' + PLAN_TIER_NAMES[i]); } },
   'toggle-opps': () => { S.showAllOpps = !S.showAllOpps; runCalc(); },
   'scroll-steppers': () => scrollTo($('cnt-prem'), 'center'),
   'run-numbers': () => { runCalc(); scrollTo($('sec-wireless-config'), 'start'); },
@@ -1911,6 +2317,7 @@ const changes = {
   'trade-ayac': () => { syncAllTradeLines(); requestCalc(); },
   'trade-line': (el) => { updateTradeBadge(Number(el.dataset.line)); requestCalc(); },
   'set-lines': (el) => setLines(el.value),
+  'legacy-plan': () => { syncLegacyNote(); requestCalc(); },
   'hotspot-toggle': toggleHotspot,
   'hotspot-routing': applyHotspotRouting
 };
@@ -2500,8 +2907,197 @@ function agChange() {
   agDrawChips(list);
 }
 const AG_START_CHIP = { t: 'Ask me the questions', primary: true, cmd: () => { agSay('me', 'Ask me the questions'); agStart(); } };
+/* ---- Questions about any plan, retired or current ("what was Mobile Share Advantage 10GB", "3 lines on Unlimited Extra") ----
+   Answers come from PLAN_INFO, the same data the plan note under the picker shows. Nothing is sent anywhere. */
+const AG_UM = '(?:unlimited ?(?:&|and) ?more|&more|& more)';
+const AG_FNF = '(?:fnf|first ?net (?:and|&) family)';
+// Most specific names first: each match is cut out of the text before the next pattern runs, so "unlimited plus enhanced" is not also "unlimited plus".
+const AG_PLAN_Q = [
+  ['ump19', new RegExp(AG_UM + ' premium\\b')], ['um19', new RegExp(AG_UM + '\\b')],
+  ['uce18', /\b(?:unlimited )?choice enhanced\b/], ['upe18', /\b(?:unlimited )?plus enhanced\b/],
+  ['uc2', /\b(?:unlimited )?choice (?:ii|2)\b/], ['uc18', /\bunlimited choice\b/], ['up18', /\bunlimited plus\b/],
+  ['msa18', /\b(?:mobile share advantage|msa)\b/], ['msp20', /\b(?:mobile share plus|msp)\b/], ['msf18', /\b(?:mobile share flex|msf)\b/], ['msv16', /\b(?:mobile share value|msv)\b/],
+  ['eli22', /\bunlimited elite\b/],
+  ['fnf_pre', new RegExp('\\b' + AG_FNF + ' premium\\b')], ['fnf_ext', new RegExp('\\b' + AG_FNF + ' extra\\b')], ['fnf_sta', new RegExp('\\b' + AG_FNF + ' starter\\b')],
+  ['fn_eli', /\bfirst ?net elite\b/], ['fn_pre', /\bfirst ?net premium\b/], ['fnx26', /\bfirst ?net unlimited extra\b/], ['fnu26', /\bfirst ?net unlimited\b/],
+  ['fn_ext', /\bfirst ?net extra\b/], ['fn_val', /\bfirst ?net value\b/],
+  ['pl24', /\b(?:unlimited premium|premium pl)\b(?! ?[23]\b)/], ['el24', /\b(?:unlimited extra|extra el)\b(?! ?[23]\b)/], ['sl24', /\b(?:unlimited starter|starter sl|starter)\b/],
+  ['vl24', /\bvalue plus\b(?! ?[23]\b)|\bvl\b/],
+  ['u17', /\b(?:2017 unlimited|unlimited 2017|double play)\b/],
+  ['g4', /\b(?:at&t|att) ?4 ?gb\b|\b4 ?gb plan\b/]
+];
+// A family name with no specific plan: ask which one.
+const AG_PLAN_FAM = [
+  [/\bmobile share\b/, ['msv16', 'msa18', 'msp20', 'msf18'], 'Which Mobile Share plan?'],
+  [/\bfirst ?net\b|\bfnf\b/, ['fn_val', 'fn_ext', 'fn_pre', 'fn_eli', 'fnf_sta', 'fnf_ext', 'fnf_pre', 'fnu26', 'fnx26'], 'Which FirstNet plan?']
+];
+const AG_PLAN_LIST = /\b(?:retired|old|legacy|previous|past|discontinued) plans?\b|\bplan history\b|\bbacklog\b/;
+const AG_PLAN_CUE = /^(?:what|whats|how|when|which|where|who|why|does|did|do|is|are|was|were|can|could|tell|show|explain|give|list|info|details?|price|prices|pricing|cost|costs|compare|describe|walk|remind)\b|\b(?:how much|tell me|info on|information on|details on|difference between)\b/;
+// Topic words, most specific first; the topic with the most hits wins and ties go to the earlier one.
+const AG_PLAN_TOPICS = [
+  ['access', /\b(?:access|device (?:charge|fee|price)s?|per device|connected|wearables?|watch|tablets?|ipad|mifi|laptop)\b/g],
+  ['disc', /\b(?:discounts?|auto ?pay|paperless|military|veterans?|first responders?|teachers?|nurses?|signature|credits?|promos?|promotions?)\b/g],
+  ['incr', /\b(?:increase|increased|went up|raised|price hike|hike|april|august)\b/g],
+  ['retire', /\b(?:retired?|discontinued|ended|replaced?|still sold|still available|available|launched|sold)\b/g],
+  ['rep', /\b(?:add (?:a )?lines?|move back|go back|switch|upgrade|combine|cancel)\b/g],
+  ['feat', /\b(?:includes?|included|features?|hotspot|premium data|5g|video|hbo|mexico|canada|roam\w*|international|speeds?|throttl\w*|overage|rollover|streaming|4k|limit|max)\b/g],
+  ['price', /\b(?:price|prices|pricing|cost|costs|how much|rates?|per line)\b/g]
+];
+const AG_TOPIC_LABEL = { price: 'Prices', access: 'Access charges', feat: 'What it includes', disc: 'Discounts', incr: '2026 increase', rep: 'Good to know', retire: 'When retired' };
+function agPlanFind(t) {
+  let s = ' ' + t + ' ';
+  const out = [];
+  AG_PLAN_Q.forEach((x) => {
+    const m = x[1].exec(s);
+    if (m && out.indexOf(x[0]) === -1) { out.push(x[0]); s = s.slice(0, m.index) + ' '.repeat(m[0].length) + s.slice(m.index + m[0].length); }
+  });
+  return out.slice(0, 3);
+}
+function agPlanTopic(t) {
+  let best = null, n = 0;
+  AG_PLAN_TOPICS.forEach((x) => { const c = (t.match(x[1]) || []).length; if (c > n) { n = c; best = x[0]; } });
+  return best;
+}
+function agPlanLines(t) {
+  const m = t.match(new RegExp('\\b(\\d{1,2}|' + AG_NW + ') (?:phone |voice )?lines?\\b'));
+  const n = m ? agNum(m[1]) : null;
+  return n >= 1 && n <= 10 ? n : null;
+}
+const agPlanSizes = (t) => (t.match(/\b\d{1,3} ?(?:gb|mb)\b/g) || []).map((x) => x.replace(/ /g, ''));
+const planSizeHit = (label, sz) => new RegExp('(?:^|[^0-9])' + sz + '(?![a-z0-9])', 'i').test(label);
+function planSecLines(sec, sizes) {
+  const cols = sec.cols || [];
+  let rows = sec.rows || [];
+  if (sizes && sizes.length) { const hit = rows.filter((r) => sizes.some((z) => planSizeHit(r[0], z))); if (hit.length) rows = hit; }
+  const fmt = (r) => {
+    if (r.length === 3 && cols[2] === 'Was') return r[0] + ': ' + r[1] + ' (was ' + r[2] + ')';
+    if (r.length === 3) return r[0] + ': ' + (cols[1] || '') + ' ' + r[1] + '; ' + String(cols[2] || '').toLowerCase() + ' ' + r[2];
+    return r[0] + ': ' + r[1];
+  };
+  let out = rows.map(fmt);
+  if (out.length > 14) { const g = []; for (let i = 0; i < out.length; i += 3) g.push(out.slice(i, i + 3).join('; ')); out = g; }
+  return out.concat(sec.items || [], sec.p ? [sec.p] : []);
+}
+function agBack() {
+  agSay('me', 'Back to the quote');
+  if (AG.finished) agDrawChips(AG.finishChips);
+  else if (AG.cur && SLOT_BY_ID[AG.cur]) agAsk(SLOT_BY_ID[AG.cur]);
+  else agDrawChips([AG_START_CHIP]);
+}
+function agPlanReply(p, topic, ctx, last) {
+  const info = PLAN_INFO[p.id];
+  const head = p.n + (p.ret ? ' (retired ' + p.ret + ')' : '');
+  if (!info) { agSay('bot', head + ': I do not have details for this plan. Enter what the bill shows in Current Plan Total.'); return; }
+  const sec = (k) => info.sections.filter((s) => s.k === k);
+  const hasInc = !!PLAN_NOTES.inc[p.inc];
+  let say = head + '. ', list = [], bill = null;
+  const t = topic || ((ctx.lines || ctx.sizes.length) ? 'price' : 'overview');
+  if (t === 'price') {
+    const n = ctx.lines, per = n ? planLinePrice(p.id, n) : null;
+    if (info.pl && n && per !== null) {
+      const total = Math.round(n * per * 100) / 100;
+      say += n + ' line' + (n > 1 ? 's' : '') + ' at ' + planUsd(per) + ' each is ' + usd(total) + ' a month with AutoPay and paperless billing' + (p.g === 'fn' ? '.' : ', before taxes and any device or add-on charges.');
+      bill = total;
+    } else {
+      if (info.pl && n) list.push('AT&T’s page does not list a price for ' + n + ' lines on this plan.');
+      sec('price').forEach((s) => { say += s.h + '.'; list = list.concat(planSecLines(s, ctx.sizes)); });
+      if (hasInc && /Now/.test(JSON.stringify(sec('price').map((s) => s.cols)))) list.push('“Now” includes the April 2026 increase.');
+    }
+  } else if (t === 'access' || t === 'feat' || t === 'disc') {
+    const ss = sec(t);
+    if (!ss.length) say += 'I do not have ' + AG_TOPIC_LABEL[t].toLowerCase() + ' entered for this plan.';
+    else ss.forEach((s) => { say += s.h + '.'; list = list.concat(planSecLines(s)); });
+  } else if (t === 'incr') {
+    say += hasInc ? PLAN_NOTES.inc[p.inc] : 'AT&T’s pages say nothing about the 2026 increase for this plan, so check the bill.';
+  } else if (t === 'rep') {
+    say += PLAN_NOTES.keep;
+    list = (info.rep || []).slice();
+  } else if (t === 'retire') {
+    say += (p.ret ? 'Retired ' + p.ret + '. ' : '') + info.sum + ' ' + PLAN_NOTES.keep;
+  } else {
+    say += info.sum;
+    const ps = sec('price')[0];
+    if (ps && ps.rows.length <= 8) list = planSecLines(ps);
+    else if (ps) list.push('The price list has ' + ps.rows.length + ' rows. Ask for a size like “10GB” to see its price.');
+    if (hasInc) list.push(PLAN_NOTES.inc[p.inc]);
+  }
+  if (!last) { agSay('bot', say, list); return; }
+  const chips = [];
+  if (bill !== null && S.segment !== 'business') chips.push({ t: 'Use ' + usd(bill) + ' as the current bill', primary: true, cmd: () => {
+    agSay('me', 'Use ' + usd(bill) + ' as the current bill');
+    const msg = SLOT_BY_ID.bill.apply(bill); AG.got.bill = true;
+    agSay('bot', 'Filled in:', [msg], agQuoteLine());
+    agNext();
+  } });
+  [['price', 'Prices'], ['access', 'Access charges'], ['feat', 'What it includes'], ['disc', 'Discounts']].forEach((x) => {
+    if (x[0] !== t && sec(x[0]).length) chips.push({ t: x[1], cmd: () => { agSay('me', x[1]); agPlanReply(p, x[0], { lines: null, sizes: [] }, true); } });
+  });
+  if (t !== 'incr' && hasInc) chips.push({ t: '2026 increase', cmd: () => { agSay('me', '2026 increase'); agPlanReply(p, 'incr', { lines: null, sizes: [] }, true); } });
+  if (t !== 'rep' && info.rep && info.rep.length) chips.push({ t: 'Good to know', cmd: () => { agSay('me', 'Good to know'); agPlanReply(p, 'rep', { lines: null, sizes: [] }, true); } });
+  const sel = $('curr-legacy');
+  if (sel && S.segment !== 'business' && sel.value !== p.id) chips.push({ t: 'Set as their plan', cmd: () => {
+    agSay('me', 'Set as their plan');
+    setSelect('curr-legacy', p.id); syncLegacyNote(); requestCalc(); agFlash(sel);
+    agSay('bot', 'Current plan: ' + head + '.');
+  } });
+  chips.push({ t: 'Back to the quote', cmd: agBack });
+  agSay('bot', say, list);
+  agDrawChips(chips);
+}
+// Returns true when the message was a question about a plan and has been answered.
+function agPlanTalk(t, raw) {
+  if (!(raw.indexOf('?') >= 0 || AG_PLAN_CUE.test(t))) return false;
+  let ids = agPlanFind(t);
+  if (!ids.length) {
+    // "what does their plan include": use the plan set in the picker.
+    const own = $('curr-legacy') ? $('curr-legacy').value : '';
+    if (own && PLAN_INFO[own] && /\b(?:their|his|her|this|that|current) plan\b|\bwhat (?:are )?(?:they|theyre) (?:on|have|paying)\b/.test(t)) ids = [own];
+  }
+  if (!ids.length) {
+    const fam = AG_PLAN_FAM.find((f) => f[0].test(t) && !(/first ?net|fnf/.test(f[0].source) && /\bdiscounts?\b/.test(t)));
+    if (fam) {
+      agSay('bot', fam[2]);
+      agSelect(fam[2], fam[1].map((id) => ({ v: id, t: PLAN_BY_ID[id].n })), (v, label) => { agSay('me', label); agPlanReply(PLAN_BY_ID[v], null, { lines: agPlanLines(t), sizes: agPlanSizes(t) }, true); });
+      return true;
+    }
+    if (AG_PLAN_LIST.test(t)) {
+      const rows = planTimeline().filter((r) => r.g !== 'now' && r.g !== 'moving').map((r) => r.w + ': ' + r.names);
+      agSay('bot', 'I have details on these plans. Name one, like “Mobile Share Advantage 10GB” or “3 lines on Unlimited Extra”.', rows);
+      agDrawChips([{ t: 'Back to the quote', cmd: agBack }]);
+      return true;
+    }
+    return false;
+  }
+  const topic = agPlanTopic(t), ctx = { lines: agPlanLines(t), sizes: agPlanSizes(t) };
+  ids.forEach((id, i) => agPlanReply(PLAN_BY_ID[id], topic, ctx, i === ids.length - 1));
+  return true;
+}
+
+// Retired plan names a rep might type ("they're on Mobile Share Advantage"), longest first. Names that are also words on today's plan cards
+// (Unlimited Extra, Value Plus 2.0) are left to the picker, so a normal sentence never sets it by accident.
+const AG_NOT_PLAN = '(?! (?:a|an|the|another|2|\\d|watch|tablet|ipad|line|lines|phone|phones|hbo|protection|hotspot|internet|directv))';
+const AG_LEGACY = [
+  ['msa18', /\b(?:mobile share advantage|msa)\b/], ['msp20', /\bmobile share plus\b/], ['msf18', /\bmobile share flex\b/], ['msv16', /\bmobile share value\b/],
+  ['ump19', /\bunlimited (?:&|and) ?more premium\b/], ['um19', /\bunlimited (?:&|and) ?more\b/],
+  ['uce18', /\bunlimited choice enhanced\b/], ['upe18', /\bunlimited plus enhanced\b/],
+  ['uc2', /\bunlimited choice (?:ii|2)\b/],
+  ['uc18', new RegExp('\\bunlimited choice' + AG_NOT_PLAN)], ['up18', new RegExp('\\bunlimited plus' + AG_NOT_PLAN)],
+  ['eli22', /\bunlimited elite\b/],
+  ['pl24', /\b(?:unlimited )?premium pl\b/], ['el24', /\b(?:unlimited )?extra el\b/], ['sl24', /\b(?:unlimited )?starter sl\b/], ['vl24', /\bvalue plus vl\b/],
+  ['fn_val', /\bfirst ?net value 2(?:\.0)?\b/], ['fn_ext', /\bfirst ?net extra 2(?:\.0)?\b/], ['fn_pre', /\bfirst ?net premium 2(?:\.0)?\b/], ['fn_eli', /\bfirst ?net elite 2(?:\.0)?\b/]
+];
+function agApplyPlan(t) {
+  if (S.segment === 'business') return '';
+  const sel = $('curr-legacy');
+  const hit = sel && AG_LEGACY.find((x) => x[1].test(t));
+  const p = hit && PLAN_BY_ID[hit[0]];
+  if (!p) return '';
+  const was = sel.value;
+  setSelect('curr-legacy', p.id); syncLegacyNote(); requestCalc(); agFlash(sel);
+  return 'Current plan: ' + p.n + (p.ret ? ' (retired ' + p.ret + ')' : '') + (was === p.id ? ' (already set)' : '');
+}
 function agHelp() {
-  agSay('bot', 'Type the account in one line, like "4 lines, $240 on debit, military discount, wants an iPhone 17". Or answer one question at a time. Type "skip" to pass a question and "start over" to begin again.');
+  agSay('bot', 'Type the account in one line, like "4 lines, $240 on debit, military discount, wants an iPhone 17". Name a retired plan ("on Mobile Share Advantage") to note it, or ask about any plan, like "what was Mobile Share Advantage 10GB" or "how much are 3 lines on Unlimited Extra". Or answer one question at a time. Type "skip" to pass a question and "start over" to begin again.');
   if (AG.finished) agDrawChips(AG.finishChips); else if (AG.cur) agAsk(SLOT_BY_ID[AG.cur]); else agDrawChips([AG_START_CHIP]);
 }
 function agCommand(t) {
@@ -2552,6 +3148,8 @@ function agTextRun(text) {
   if (!t) { if (text.indexOf('?') >= 0) agHelp(); else agSay('bot', "I couldn't read that. Type the account details, like 3 lines, $240 a month, or tap an answer."); return; }
   if (!AG.started) agStart(true);
   if (agCommand(t)) return;
+  if (agPlanTalk(t, text)) return;
+  const planMsg = agApplyPlan(t);
   const cur = AG.cur, curSlot = SLOT_BY_ID[cur], done = [], vals = {};
   let ask = null;
   const claim = (s, v, note) => {
@@ -2592,6 +3190,7 @@ function agTextRun(text) {
         { t: n + ' lines', cmd: () => agPick(SLOT_BY_ID.lines, n, n + ' lines') }, { t: '$' + n + ' a month', cmd: () => agPick(SLOT_BY_ID.bill, n, '$' + n + ' a month') }] } };
     }
   }
+  if (planMsg) done.unshift(planMsg);
   if (done.length) {
     const same = done.every((d) => /\(already set\)$/.test(d));
     agSay('bot', same ? 'Already in the quote:' : 'Filled in:', done, agQuoteLine());
@@ -2679,6 +3278,7 @@ const boot = (name, fn, onFail) => {
     if (onFail) { try { onFail(); } catch (e) { /* nothing more to do */ } }
   }
 };
+boot('legacy', buildLegacyPicker);        // 0. plan-history picker (before restore, which may select a plan)
 boot('segment', syncSegmentUI);          // 1. populate discount options first
 boot('restore', restoreState, () => { localStorage.removeItem(STORAGE_KEY); }); // 2. restore saved / shared quote (validated); drop it if it is unreadable
 boot('hardware', syncHardwareLedger);    // 3. render attached hardware
