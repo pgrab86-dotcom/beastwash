@@ -120,6 +120,7 @@ button { cursor: pointer; }
 .addr-title { font-size: 12.5px; font-weight: 800; color: var(--att-blue); text-transform: uppercase; }
 .addr-inputs { display: flex; gap: 10px; flex: 1; min-width: 260px; }
 .addr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cust-name-bar { padding: 10px 24px; border-bottom: 1px solid var(--line); }
 .addr-input { width: 100%; padding: 10px 14px; border: 2px solid var(--line-2); border-radius: 10px; background: #fff; font-size: var(--fs-input); font-weight: 600; }
 
 /* ---------- Cards / sections ---------- */
@@ -355,7 +356,7 @@ body.seg-business .cons-only { display: none !important; }
 .due-title { font-size: 12px; font-weight: 800; color: #92400E; text-transform: uppercase; }
 .due-amt { font-size: 20px; font-weight: 900; margin-bottom: 3px; }
 .due-note { font-size: 11px; color: #B45309; line-height: 1.4; }
-.sms-box { width: 100%; height: 100px; background: var(--sky-50); border: 2px solid var(--sky-200); border-radius: 12px; padding: 12px; font-size: var(--fs-input); resize: none; }
+.sms-box { width: 100%; min-height: 100px; background: var(--sky-50); border: 2px solid var(--sky-200); border-radius: 12px; padding: 12px; font-size: var(--fs-input); resize: none; overflow: hidden; display: block; }
 .sms-wrap { margin-top: 16px; }
 .sms-wrap label { font-size: 12px; }
 
@@ -367,7 +368,7 @@ body.seg-business .cons-only { display: none !important; }
   opacity: 0; transition: opacity 0.2s, transform 0.2s;
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
-.sr-copy { position: fixed; top: 0; left: 0; opacity: 0; }
+.sr-copy { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; font-size: 16px; }
 
 /* ---------- Live savings tracker ----------
    The new bill drops inside the gauge while the savings stack up above it.
@@ -549,7 +550,7 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
 
   <!-- CUSTOMER SUMMARY (Customer View only) -->
   <section class="section-card cust-only" id="cust-summary" aria-label="Your quote summary">
-    <div class="sec-header"><h2 class="sec-title">Your savings summary</h2></div>
+    <div class="sec-header"><h2 class="sec-title" id="cs-title">Your savings summary</h2></div>
     <div class="cs-hero">
       <div class="cs-col"><span class="cs-label">Today you pay</span><span class="cs-old" id="cs-old">–</span></div>
       <span class="cs-arrow" aria-hidden="true">➔</span>
@@ -565,6 +566,16 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
     </div>
     <p class="cs-close">Ready when you are. Your consultant will finish everything at the register.</p>
   </section>
+
+  <!-- CUSTOMER NAME -->
+  <div class="address-precheck-bar cust-name-bar rep-only">
+    <div class="addr-row-top">
+      <label class="addr-title" for="cust-name">&#128100; Customer name</label>
+      <div class="addr-inputs">
+        <input type="text" id="cust-name" class="addr-input" placeholder="First name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-input="calc">
+      </div>
+    </div>
+  </div>
 
   <!-- BROADBAND PRE-CHECK -->
   <div class="address-precheck-bar rep-only">
@@ -1402,15 +1413,46 @@ function toast(msg) {
 
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (_) { /* fall through */ }
+  let ta = null;
+  const prev = document.activeElement;
   try {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.readOnly = true; ta.className = 'sr-copy';
+    ta = document.createElement('textarea');
+    ta.value = text; ta.className = 'sr-copy';
+    // iPad and iPhone ignore select() on a read-only or hidden box, so the box is editable (with no keyboard) and selected through a range as well.
+    ta.contentEditable = 'true'; ta.readOnly = false; ta.setAttribute('inputmode', 'none');
     document.body.appendChild(ta);
-    ta.select();
+    const sel = window.getSelection(), range = document.createRange();
+    range.selectNodeContents(ta); sel.removeAllRanges(); sel.addRange(range);
+    ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, text.length);
     const ok = document.execCommand('copy');
-    ta.remove();
+    sel.removeAllRanges();
     return ok;
   } catch (_) { return false; }
+  finally {
+    if (ta) ta.remove();
+    if (prev && prev.focus) { try { prev.focus({ preventScroll: true }); } catch (_) { /* focus unavailable */ } }
+  }
+}
+// Select the whole quote in its box, so one tap on Copy in the phone's own menu copies all of it.
+function smsSelectAll() {
+  const ta = $('sms-text');
+  if (!ta) return;
+  try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (_) { /* selection unavailable */ }
+}
+// Grow the quote box to fit its text, so the whole quote and its last line are always visible.
+function fitSms() {
+  const ta = $('sms-text');
+  if (!ta) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(100, ta.scrollHeight + (ta.offsetHeight - ta.clientHeight)) + 'px';
+}
+function initSms() {
+  const ta = $('sms-text');
+  if (!ta) return;
+  ta.addEventListener('focus', smsSelectAll);
+  ta.addEventListener('click', smsSelectAll);
+  if (window.ResizeObserver) new ResizeObserver(fitSms).observe(ta.parentNode); else window.addEventListener('resize', fitSms);
+  fitSms();
 }
 
 /* ============================== TRADE-INS ============================== */
@@ -1746,7 +1788,7 @@ function syncSegmentUI() {
     : `<option value="none">Standard Consumer (No FAN)</option>
        <option value="fan_corp">Corporate Employer FAN ($10/L off)</option>
        <option value="apprec_mil">Military / Veteran / First Responder (20/15/10% Off)</option>
-       <option value="fiber">AT&amp;T Fiber Convergence (20% Off)</option>`;
+       <option value="fiber">Has AT&amp;T Fiber / Internet Air (20% Off)</option>`;
   setSelect('curr-discount', curDisc);
 
   const ap = $('curr-autopay');
@@ -1896,6 +1938,7 @@ function updateTracker(c) {
 
 function updateCustomerSummary(c) {
   const hasBill = c.bill > 0;
+  { const nm = custName(); $('cs-title').textContent = nm ? nm + ", here's your savings summary" : 'Your savings summary'; }
   $('cs-old').textContent = hasBill ? `$${money(c.bill)}` : '–';
   $('cs-new').textContent = `$${money(c.newTotal)}`;
   const box = $('cs-save-box');
@@ -2027,7 +2070,9 @@ function runCalc() {
   marginBadge.hidden = !hasBill || margin < 0;
   const opps = [];
   const bbPromoCost = 35.00;
-  if ($('scope-bb').classList.contains('active') || margin >= bbPromoCost || showAll) {
+  // Already has Fiber / Internet Air: that idea is spent, so the list leads with the voice line.
+  const hasBB = !isBiz && disc === 'fiber';
+  if (!hasBB && ($('scope-bb').classList.contains('active') || margin >= bbPromoCost || showAll)) {
     opps.push(isBiz
       ? oppCard({ cls: 'badge-platinum', title: '💎 PLATINUM: AT&amp;T Business Fiber / Internet Air', price: `+$${money(bbPromoCost)}/mo`, desc: 'Business broadband: plan savings can absorb a Business Fiber or Internet Air line. Confirm service and pricing at the address.', btn: '🌐 Attach Broadband (Platinum)', attach: 'broadband' })
       : oppCard({ cls: 'badge-platinum', title: '💎 PLATINUM: AT&amp;T Fiber / Internet Air', price: `+$${money(bbPromoCost)}/mo (w/ All-In 20% Off)`, desc: 'Broadband Convergence: Plan savings absorb Gigabit Home Fiber or 5G Home Air, unlocking 20% off wireless!', btn: '🌐 Attach Broadband (Platinum)', attach: 'broadband' }));
@@ -2050,11 +2095,11 @@ function runCalc() {
   if (margin >= watchPromoRate || showAll) {
     opps.push(oppCard({ cls: 'badge-bronze', title: '🥉 BRONZE: Smartwatch Line', price: watchPromoRate === 0 ? 'Included ($0.00)' : `+$${money(watchPromoRate)}/mo`, desc: isBiz ? 'Wearable line: included with Ultimate 3.0, 50% off with Premium 3.0, otherwise $10/mo.' : 'Connect Apple Watch Series 12 at $0 net bill change!', btn: '➕ Add Watch', attach: 'watch' }));
   }
-  if (margin >= 16.00 || showAll) {
-    opps.push(oppCard({ cls: 'badge-phone', title: '📱 NEW PHONE: Flagship Upgrade', price: '+$16-$25/mo', desc: 'iPhone 17 or Galaxy S26 absorbed by plan savings!', btn: '➕ Add Phone', attach: 'phone' }));
-  }
   if (margin >= 12.50 || showAll) {
     opps.push(oppCard({ cls: 'badge-aip', title: '🛍️ AIP: Ray-Ban Meta / Gear', price: '+$12.50-$24.92/mo', desc: '12-Mo financing for Smart Glasses &amp; power gear.', btn: '➕ Add Ray-Bans ($24.92/mo)', attach: 'aip', amount: 299 }));
+  }
+  if (margin >= 16.00 || showAll) {
+    opps.push(oppCard({ cls: 'badge-phone', title: '📱 NEW PHONE: Flagship Upgrade', price: '+$16-$25/mo', desc: 'iPhone 17 or Galaxy S26 absorbed by plan savings!', btn: '➕ Add Phone', attach: 'phone' }));
   }
   // Lead with the top two ideas; the rest sit behind a toggle so nobody is buried in options.
   const OPP_PREVIEW = 2;
@@ -2066,6 +2111,7 @@ function runCalc() {
   if (!hasBill) oppNote = 'No current bill entered, so every add-on is listed. Enter the bill to see what the savings can cover.';
   else if (margin < 0) oppNote = `This plan is $${money(Math.abs(margin))}/mo over the current bill, so there's no room to add yet. Try a lower plan.`;
   else if (opps.length === 0) oppNote = "The savings don't cover any add-ons yet.";
+  if (hasBB) oppNote = (oppNote ? oppNote + ' ' : '') + 'They already have Fiber / Internet Air, so that idea is skipped.';
   const noteEl = $('reinvest-note');
   noteEl.textContent = oppNote;
   noteEl.hidden = !oppNote;
@@ -2117,14 +2163,15 @@ function runCalc() {
     : `Includes 7% IN sales tax on equipment ($${money(equipmentTax)})` + (posFees > 0 ? ` + $${posFees} network fees` : '');
 
   // SMS text
-  let sms = isBiz
+  let sms = (custName() ? `Hi ${custName()}! ` : '') + (isBiz
     ? `AT&T Business Quote: ${BIZ_PLANS.filter((p) => counts[p.key] > 0).map((p) => `${counts[p.key]}x ${p.short}`).join(', ')}. Total Monthly: $${money(totalHousehold)}/mo (w/ AutoPay).\n`
-    : `AT&T Quote: ${totalLines} Voice Line(s). Total Monthly: $${money(totalHousehold)}/mo (w/ AutoPay).\n`;
+    : `AT&T Quote: ${totalLines} Voice Line(s). Total Monthly: $${money(totalHousehold)}/mo (w/ AutoPay).\n`);
   if (ongoingSavings > 0) sms += `• Ongoing Savings: $${money(ongoingSavings)}/mo vs prior bill!\n`;
   if (tradeCredits > 0) sms += `• Trade-In Credits: -$${money(tradeCredits)}/mo in bill credits applied.\n`;
   sms += `• First Bill Estimate: ~${usd(firstBill)} (includes ${daysRemaining} days proration), then stabilizes to $${money(totalHousehold)}/mo.\n`;
   sms += `• Due Today at Register: $${isBiz ? '0.00 (Billed to Account)' : money(totalDuePOS)}.\nQuestions? Stop in-store to finalize!`;
   $('sms-text').value = sms;
+  fitSms();
   $('sms-link').href = 'sms:?&body=' + encodeURIComponent(sms);
 
   const items = [];
@@ -2153,6 +2200,15 @@ function runCalc() {
 /* ============================== SAVE / RESTORE ============================== */
 let saveTimer, resetting = false;
 
+// The customer's name: letters, spaces, apostrophes, hyphens and periods only, so it is safe in text, in a link and on the page.
+function cleanName(v) {
+  return String(v == null ? '' : v).replace(/[^\p{L}\p{M}' .\-\u2019]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+}
+// First name only, for greetings.
+function custName() {
+  const el = $('cust-name');
+  return el ? cleanName(el.value).split(' ')[0].replace(/^[-'.\u2019]+|[-'.\u2019]+$/g, '').slice(0, 24) : '';
+}
 function snapshot() {
   return {
     seg: S.segment,
@@ -2182,7 +2238,8 @@ function snapshot() {
     watch: S.watch,
     aip: S.aip,
     prot: S.prot,
-    cp: $('curr-legacy') ? $('curr-legacy').value : ''
+    cp: $('curr-legacy') ? $('curr-legacy').value : '',
+    nm: $('cust-name') ? cleanName($('cust-name').value) : ''
   };
 }
 function saveNow() {
@@ -2226,6 +2283,7 @@ function restoreState() {
   // No usable per-tier counts (e.g. a Business link from before the 3.0 plans): rebuild them from the line count so the two never disagree.
   if (!countsRestored) putCounts(defaultCounts(parseInt($('curr-lines').value, 10) || 1));
   setSelect('curr-discount', s.d);
+  if (typeof s.nm === 'string' && $('cust-name')) $('cust-name').value = cleanName(s.nm);
   setSelect('curr-autopay', AP_LEGACY[s.ap] || s.ap);
   $('check-commit').checked = bool(s.cm);
   $('audit-watch-unused').checked = bool(s.awu);
@@ -2308,7 +2366,7 @@ const actions = {
   'toggle-opps': () => { S.showAllOpps = !S.showAllOpps; runCalc(); },
   'scroll-steppers': () => scrollTo($('cnt-prem'), 'center'),
   'run-numbers': () => { runCalc(); scrollTo($('sec-wireless-config'), 'start'); },
-  'copy-sms': () => copyText($('sms-text').value).then((ok) => toast(ok ? 'Quote copied' : 'Copy failed. Select the text and copy it manually.'))
+  'copy-sms': () => copyText($('sms-text').value).then((ok) => { if (ok) toast('Quote copied'); else { $('sms-text').scrollIntoView({ block: 'center' }); smsSelectAll(); toast('This browser blocked the copy. The quote is selected: tap Copy.'); } })
 };
 const changes = {
   calc: requestCalc,
@@ -2577,6 +2635,10 @@ const DEVICE_OPTS = DEVICES.map((d) => ({ v: d[1], t: d[1], g: d[2] === 'apple' 
 const TRADE_OPTS = TRADES.map((t, i) => ({ v: String(i), t: t[3] }));
 
 /* ---- the questions, in the order they are asked ---- */
+// "Has Fiber", "already has Internet Air": the customer owns broadband, so the 20% convergence discount applies and the Fiber / Air idea is skipped.
+const AG_BB_WORD = '(?:fiber air|fiber|internet air|home air)';
+const AG_HAS_BB = new RegExp('\\b(?:has|have|already|existing)\\b[^.,;]{0,12}\\b' + AG_BB_WORD + '\\b|\\b' + AG_BB_WORD + ' (?:discount|convergence)\\b');
+const agHasBB = () => S.segment !== 'business' && $('curr-discount').value === 'fiber';
 const SLOTS = [
   { id: 'seg', label: 'Account type', applies: () => true,
     ask: () => ({ q: 'Is this a personal or a business account?', chips: [{ t: 'Personal', v: 'consumer' }, { t: 'Business', v: 'business' }] }),
@@ -2646,7 +2708,7 @@ const SLOTS = [
         if (cur && agYes(t)) return { say: 'Which discount?', options: Array.prototype.map.call($('curr-discount').options, (o) => ({ t: o.textContent, v: o.value })) };
       } else {
         if (/\b(military|veteran|vet|firstnet|first net|first responder|responder)\b/.test(t)) return 'apprec_mil';
-        if (/\b(has|have|already|existing)\b[^.,;]{0,12}\bfiber\b|\bfiber (discount|convergence)\b/.test(t) || (cur && /^fiber$/.test(t))) return 'fiber';
+        if (AG_HAS_BB.test(t) || (cur && /^(?:fiber|internet air|home air|fiber air)$/.test(t))) return 'fiber';
         if (/\b(employer|fan|company discount|work discount|corporate discount)\b/.test(t)) return 'fan_corp';
         if (/\bno discount\b/.test(t) || (cur && (agNo(t) || /\b(standard|regular)\b/.test(t)))) return 'none';
         if (cur && agYes(t)) return { say: 'Which discount?', options: Array.prototype.map.call($('curr-discount').options, (o) => ({ t: o.textContent, v: o.value })) };
@@ -2718,9 +2780,9 @@ const SLOTS = [
     apply: (v) => { $('check-hbo').checked = !!v; runCalc(); agFlash($('check-hbo').closest('label')); return 'Legacy HBO / Max: ' + (v ? 'yes' : 'no'); } },
   { id: 'interest', label: 'Add-ons', applies: () => true,
     ask: () => ({ q: 'What are they looking to add or change?', multi: true,
-      chips: [{ t: 'New phone', v: 'phone', multi: true }, { t: 'Tablet', v: 'tablet', multi: true }, { t: 'Watch', v: 'watch', multi: true }, { t: 'Add a line', v: 'line', multi: true },
-              { t: 'Fiber / Air', v: 'bb', multi: true }, { t: 'DIRECTV', v: 'tv', multi: true }, { t: 'Protection', v: 'prot', multi: true },
-              { t: 'Done', done: true, primary: true }, { t: 'Nothing else', v: [], none: true }] }),
+      chips: [{ t: 'Fiber / Air', v: 'bb', multi: true }, { t: 'Add a line', v: 'line', multi: true }, { t: 'Tablet', v: 'tablet', multi: true }, { t: 'Watch', v: 'watch', multi: true },
+              { t: 'New phone', v: 'phone', multi: true }, { t: 'DIRECTV', v: 'tv', multi: true }, { t: 'Protection', v: 'prot', multi: true },
+              { t: 'Done', done: true, primary: true }, { t: 'Nothing else', v: [], none: true }].filter((c) => c.v !== 'bb' || !agHasBB()) }),
     hint: 'Say what they want (new phone, tablet, watch, another line, Fiber, DIRECTV, protection) or "nothing else".',
     parse: (t, cur) => {
       const x = t.replace(AG_DROP, ' '), out = [];
@@ -2728,7 +2790,7 @@ const SLOTS = [
       if (/\b(tablet|ipad)\b/.test(x)) out.push('tablet');
       if (/\b(watch|smartwatch)\b/.test(x)) out.push('watch');
       if (x.match(AG_ADDLINE)) { out.push('line'); AG.pendingAdd = agAddCount(x); }
-      const hasFiber = /\b(has|have|already|existing)\b[^.,;]{0,12}\bfiber\b|\bfiber (discount|convergence)\b/.test(x);
+      const hasFiber = AG_HAS_BB.test(x);
       if (!hasFiber && /\b(fiber|broadband|internet|home air|wifi|wi-fi)\b/.test(x)) out.push('bb');
       if (/\b(directv|tv|stream)\b/.test(x)) out.push('tv');
       if (/\b(protect\w*|insurance|pa1|pa4|htp|hometech|home tech)\b/.test(x)) out.push('prot');
@@ -2814,6 +2876,99 @@ for (let i = 1; i <= 4; i++) {
     apply: (v) => { $('trade-damage-' + i).checked = !!v; updateTradeBadge(i); runCalc(); return 'Trade-in ' + i + ': ' + (v ? 'damaged (-50%)' : 'working'); } });
 }
 SLOTS.splice(SLOTS.findIndex((x) => x.id === 'trade') + 1, 0, ...TRADE_SLOTS);
+/* ---- the front of the visit: name, address, current plan ---- */
+// Words that mean the reply is an answer to some other question, not a name.
+const AG_NAME_NOT = /\b(?:lines?|phones?|dollars?|autopay|auto pay|debit|credit|checking|bank|card|discount|military|veteran|firstnet|first net|responder|fiber|air|internet|tablet|watch|ipad|iphone|galaxy|pixel|hotspot|hbo|directv|protection|upgrade|trade|trades|business|personal|consumer|biz|plan|unlimited|premium|extra|starter|value|elite|skip|help|start|restart|begin|yes|no|none|nope|nah|nothing|ok|okay|sure|hello|hi|hey|customer|client|walk ?in|new|name|unknown|idk|what|how|why|when|which|who|where|on|the|is|of|at|for|an|a|and|to|in|my|their|his|her)\b/;
+const AG_NAME_WORD = "\\p{L}[\\p{L}'’.\\-]*";
+const agTitleCase = (s) => (s === s.toLowerCase() || s === s.toUpperCase()) ? s.toLowerCase().replace(/(^|[ \-'’.])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : s;
+const agRawText = () => String(AG.raw || '').replace(/\s+/g, ' ').trim();
+function agName(cur) {
+  const raw = agRawText();
+  const ok = (s) => { const c = cleanName(s); return c.length >= 2 && c.split(' ').length <= 3 && !AG_NAME_NOT.test(c.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()) ? agTitleCase(c) : null; };
+  // Said outright: "name is Maria", "customer is Maria".
+  const m = raw.match(new RegExp('\\b(?:name(?: is|:)?|named|customer(?: is|:)|client(?: is|:))\\s+(' + AG_NAME_WORD + ')', 'iu'));
+  if (m) { const n = ok(m[1]); if (n) return n; }
+  if (cur) {
+    // The name is the question on screen: a short reply is the name ("Maria", "it's Maria Lopez"), or it leads the message ("Maria, 4 lines, $240").
+    const w = new RegExp('^(?:(?:hi|hey|hello|it\'?s|it’s|it is|i\'?m|i’m|i am|this is|my name is|name is|the name is|customer is) )?(' + AG_NAME_WORD + '(?: ' + AG_NAME_WORD + '){0,2})$', 'iu');
+    const s = raw.match(w);
+    if (s) { const n = ok(s[1]); if (n) return n; }
+    const lead = raw.match(new RegExp('^(' + AG_NAME_WORD + '),\\s', 'u'));
+    if (lead) { const n = ok(lead[1]); if (n) return n; }
+  }
+  return null;
+}
+const AG_ADDR_SUFFIX = /\b(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|blvd|boulevard|ct|court|way|pl|place|pkwy|parkway|hwy|highway|cir|circle|ter|terrace|trl|trail|loop|sq|square|po box)\b/i;
+const AG_ADDR_NOT = /\b(?:lines?|phones?|devices?|bill|gb|dollars?|per month|a month|mo)\b|\$/i;
+const agAddrClean = (s) => String(s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+function agAddr(cur) {
+  const raw = agRawText();
+  // Said outright: "address is 123 Main St, Fort Wayne IN 46805".
+  const m = raw.match(/\b(?:service address|address|lives at|living at)(?: is|:)?\s+(\d{1,6}\s+[^;]{3,100})/i);
+  if (m) {
+    const a = agAddrClean(m[1].replace(/,?\s+(?:\d+|one|two|three|four|five|six)\s+(?:phone |voice )?(?:lines?|phones?)\b.*$/i, '').replace(/,?\s*\$.*$/, ''));
+    if (a.length >= 5) return a;
+  }
+  if (cur) {
+    const words = raw.split(' ');
+    if (raw.length >= 5 && words.length >= 2 && !AG_ADDR_NOT.test(raw) && (AG_ADDR_SUFFIX.test(raw) || /\d/.test(raw))) return agAddrClean(raw);
+  }
+  return null;
+}
+const agPlanOpts = () => {
+  const out = [];
+  Object.keys(PLAN_GROUPS).forEach((g) => {
+    PLAN_HISTORY.filter((p) => p.g === g).forEach((p) => out.push({ v: p.id, t: p.n + (p.ret ? ' (retired ' + p.ret + ')' : (g === 'moving' ? ' (moving to 2.0)' : '')), g: PLAN_GROUPS[g].label }));
+  });
+  return out;
+};
+const AG_CUR_20 = { premium: 'cur_pre', extra: 'cur_ext', value: 'cur_val' };
+const FRONT_SLOTS = [
+  { id: 'name', label: 'Name', applies: () => true,
+    ask: () => ({ q: "What's the customer's name?", chips: [{ t: 'Skip', v: '' }] }),
+    hint: 'Type their first name, or tap Skip.',
+    parse: (t, cur) => agName(cur),
+    apply: (v) => {
+      if (!v) return null;
+      const el = $('cust-name'); el.value = cleanName(v); runCalc(); agFlash(el);
+      return custName() ? 'Customer: ' + custName() : 'No name';
+    } },
+  { id: 'addr', label: 'Address', applies: () => true, free: true,
+    ask: () => ({ q: "What's the service address? I will put it in the check bar, then you can run the Fiber / Air check.", chips: [{ t: 'Skip', v: '' }] }),
+    hint: 'Type the street address, like 123 Main St, Fort Wayne IN 46805, or tap Skip.',
+    parse: (t, cur) => agAddr(cur),
+    apply: (v) => {
+      if (!v) return null;
+      const el = $('addr-field'); el.value = agAddrClean(v); agFlash(el);
+      return 'Address: ' + el.value;
+    } },
+  { id: 'plan', label: 'Current plan', applies: () => S.segment === 'consumer',
+    ask: () => ({ q: 'What plan are they on today? Retired plans are in the list.', select: { label: 'Current plan', options: agPlanOpts(), skip: true } }),
+    hint: 'Pick the plan from the list, or type its name, like Mobile Share Advantage or Premium 2.0.',
+    parse: (t, cur) => {
+      if (!cur) return null;
+      const ids = agPlanFind(t);
+      if (ids.length === 1) return ids[0];
+      if (ids.length > 1) return { say: 'Which plan is it?', options: ids.map((id) => ({ v: id, t: PLAN_BY_ID[id].n })) };
+      const c = t.match(/\b(premium|extra|value) 2(?:\.0)?\b/);
+      if (c) return AG_CUR_20[c[1]];
+      const fam = AG_PLAN_FAM.find((f) => f[0].test(t));
+      if (fam) return { say: fam[2], options: fam[1].map((id) => ({ v: id, t: PLAN_BY_ID[id].n })) };
+      return null;
+    },
+    apply: (id) => {
+      const p = PLAN_BY_ID[id], sel = $('curr-legacy');
+      if (!p || !sel) return null;
+      const was = sel.value;
+      setSelect('curr-legacy', p.id); syncLegacyNote(); requestCalc(); agFlash(sel);
+      return 'Current plan: ' + p.n + (p.ret ? ' (retired ' + p.ret + ')' : '') + (was === p.id ? ' (already set)' : '');
+    } }
+];
+// Visit order: name, account type, address, current plan, then lines and bill.
+SLOTS.unshift(FRONT_SLOTS[0]);
+SLOTS.splice(SLOTS.findIndex((x) => x.id === 'seg') + 1, 0, FRONT_SLOTS[1], FRONT_SLOTS[2]);
+// While one of these is on screen a bare number is not an answer to it.
+const AG_EARLY = new Set(['name', 'seg', 'addr', 'plan']);
 const SLOT_BY_ID = {}; SLOTS.forEach((s) => { SLOT_BY_ID[s.id] = s; });
 
 /* ---- conversation plumbing ---- */
@@ -2878,8 +3033,15 @@ function agAsk(slot) {
   }
   const q = slot.ask();
   agSay('bot', q.q);
-  if (q.select) agSelect(q.select.label, q.select.options, (v, t) => agPick(slot, v, t));
-  else agDrawChips(q.chips);
+  if (q.select) {
+    agSelect(q.select.label, q.select.options, (v, t) => agPick(slot, v, t));
+    if (q.select.skip) {
+      const sk = document.createElement('button');
+      sk.type = 'button'; sk.className = 'agent-chip'; sk.textContent = 'Skip';
+      sk.addEventListener('click', () => agSafe(() => { agSay('me', 'Skip'); AG.got[slot.id] = true; agSay('bot', 'Skipped ' + slot.label.toLowerCase() + '.'); agNext(); }));
+      $('agent-chips').appendChild(sk);
+    }
+  } else agDrawChips(q.chips);
 }
 function agNext() {
   const s = SLOTS.find((x) => x.applies() && !AG.got[x.id]);
@@ -2892,6 +3054,12 @@ function agStart(quiet) {
     AG.got.bill = true;
     if (!quiet) agSay('bot', 'The quote already has a current bill of ' + usd(b) + ', so I am skipping that question. Tell me a different amount any time.');
   }
+  // Anything already filled in on the page is not asked again.
+  const have = [];
+  if (cleanName($('cust-name').value)) { AG.got.name = true; have.push('the name'); }
+  if ($('addr-field').value.trim()) { AG.got.addr = true; have.push('the address'); }
+  if ($('curr-legacy') && $('curr-legacy').value) { AG.got.plan = true; have.push('the current plan'); }
+  if (have.length && !quiet) agSay('bot', 'The quote already has ' + have.join(', ') + ', so I am skipping ' + (have.length > 1 ? 'those questions' : 'that question') + '.');
   if (!quiet) agNext();
 }
 function agRestart() {
@@ -3092,12 +3260,10 @@ function agApplyPlan(t) {
   const hit = sel && AG_LEGACY.find((x) => x[1].test(t));
   const p = hit && PLAN_BY_ID[hit[0]];
   if (!p) return '';
-  const was = sel.value;
-  setSelect('curr-legacy', p.id); syncLegacyNote(); requestCalc(); agFlash(sel);
-  return 'Current plan: ' + p.n + (p.ret ? ' (retired ' + p.ret + ')' : '') + (was === p.id ? ' (already set)' : '');
+  return SLOT_BY_ID.plan.apply(p.id) || '';
 }
 function agHelp() {
-  agSay('bot', 'Type the account in one line, like "4 lines, $240 on debit, military discount, wants an iPhone 17". Name a retired plan ("on Mobile Share Advantage") to note it, or ask about any plan, like "what was Mobile Share Advantage 10GB" or "how much are 3 lines on Unlimited Extra". Or answer one question at a time. Type "skip" to pass a question and "start over" to begin again.');
+  agSay('bot', 'Type the account in one line, like "4 lines, $240 on debit, military discount, wants an iPhone 17". Name a retired plan ("on Mobile Share Advantage") to note it, or ask about any plan, like "what was Mobile Share Advantage 10GB" or "how much are 3 lines on Unlimited Extra". Or answer one question at a time: name, account type, address, current plan, then lines and bill. Type "skip" to pass a question and "start over" to begin again.');
   if (AG.finished) agDrawChips(AG.finishChips); else if (AG.cur) agAsk(SLOT_BY_ID[AG.cur]); else agDrawChips([AG_START_CHIP]);
 }
 function agCommand(t) {
@@ -3145,6 +3311,7 @@ function agTextRun(text) {
   if (!text) return;
   const t = agNorm(text);
   agSay('me', text);
+  AG.raw = text;
   if (!t) { if (text.indexOf('?') >= 0) agHelp(); else agSay('bot', "I couldn't read that. Type the account details, like 3 lines, $240 a month, or tap an answer."); return; }
   if (!AG.started) agStart(true);
   if (agCommand(t)) return;
@@ -3153,13 +3320,14 @@ function agTextRun(text) {
   const cur = AG.cur, curSlot = SLOT_BY_ID[cur], done = [], vals = {};
   let ask = null;
   const claim = (s, v, note) => {
+    if (s.id === 'plan' && planMsg) return; // a retired plan named in the message was already applied above
     if (agIsAsk(v)) { if (!ask) ask = { slot: s, r: v }; return; }
     const msg = s.apply(v);
     AG.got[s.id] = true; vals[s.id] = v;
     if (msg) done.push(msg + (note ? ' (' + note + ')' : ''));
   };
   // 1. A short reply goes to the question on screen and nothing else ("fiber" answers the discount question).
-  if (curSlot && curSlot.applies() && t.split(' ').length <= 3 && (t.match(/\d+/g) || []).length <= 1) {
+  if (curSlot && curSlot.applies() && (curSlot.free || (t.split(' ').length <= 3 && (t.match(/\d+/g) || []).length <= 1))) {
     const v = curSlot.parse(t, true);
     if (v !== null && v !== undefined) claim(curSlot, v);
   }
@@ -3178,7 +3346,7 @@ function agTextRun(text) {
     }
   }
   // 3. A bare number with no question waiting for it: big numbers are a bill, small ones are lines, in between we ask.
-  if (!done.length && !ask && (!cur || cur === 'seg')) {
+  if (!done.length && !ask && (!cur || AG_EARLY.has(cur))) {
     const m = t.match(/^\$?\s*(\d[\d,]*(?:\.\d{1,2})?)$/), n = m ? parseFloat(m[1].replace(/,/g, '')) : null;
     const s = agStrip(t), w = s.match(new RegExp('^(\\d{1,2}|' + AG_NW + ') (?:phones?|people|devices?)$'));
     if (s === 'couple') claim(SLOT_BY_ID.lines, 2, 'taken as the number of lines');
@@ -3190,7 +3358,7 @@ function agTextRun(text) {
         { t: n + ' lines', cmd: () => agPick(SLOT_BY_ID.lines, n, n + ' lines') }, { t: '$' + n + ' a month', cmd: () => agPick(SLOT_BY_ID.bill, n, '$' + n + ' a month') }] } };
     }
   }
-  if (planMsg) done.unshift(planMsg);
+  if (planMsg) { done.unshift(planMsg); AG.got.plan = true; }
   if (done.length) {
     const same = done.every((d) => /\(already set\)$/.test(d));
     agSay('bot', same ? 'Already in the quote:' : 'Filled in:', done, agQuoteLine());
@@ -3218,6 +3386,7 @@ function agText(raw) {
     try { console.error('Quote assistant:', err); } catch (e) { /* console unavailable */ }
     agSay('bot', 'I hit a problem applying that, so the quote may not have changed. Use the form below, or try different words. (' + String((err && err.message) || err).slice(0, 80) + ')');
   }
+  AG.raw = '';
   if (!Array.prototype.slice.call(log.children, n).some((el) => el.classList.contains('bot'))) agSay('bot', 'Type the account details, or tap an answer.');
 }
 function agSafe(fn) {
@@ -3264,7 +3433,7 @@ function agInit() {
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; agText(v); try { input.focus({ preventScroll: true }); } catch (err) { /* focus unavailable */ } });
   $('agent-chips').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) agSafe(() => agChipClick(parseInt(b.dataset.i, 10))); });
   $('agent-restart').addEventListener('click', () => agSafe(agRestart));
-  agSay('bot', 'Describe the account in your own words, like "4 lines, $240 on debit, wants an iPhone 17". Or I can ask the questions one at a time. The quote re-rates after every answer.');
+  agSay('bot', 'Tap "Ask me the questions" and I will go name, account type, address, current plan, then lines and bill. Or describe the account in your own words, like "4 lines, $240 on debit, wants an iPhone 17". The quote re-rates after every answer.');
   agDrawChips([AG_START_CHIP]);
   window.__agentReady = true;
 }
@@ -3282,6 +3451,7 @@ boot('legacy', buildLegacyPicker);        // 0. plan-history picker (before rest
 boot('segment', syncSegmentUI);          // 1. populate discount options first
 boot('restore', restoreState, () => { localStorage.removeItem(STORAGE_KEY); }); // 2. restore saved / shared quote (validated); drop it if it is unreadable
 boot('hardware', syncHardwareLedger);    // 3. render attached hardware
+boot('sms', initSms);                    // 3b. quote box: show all of the text, select it on tap
 boot('calc', runCalc);                   // 4. compute everything
 boot('assistant', agInit);               // 5. quote assistant greeting
 })();
