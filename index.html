@@ -195,8 +195,38 @@ button { cursor: pointer; }
 .trade-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .trade-card-title { font-size: 11.5px; font-weight: 800; color: var(--att-blue); }
 .trade-badge { background: var(--blue-50); border: 1px solid var(--line); color: var(--att-blue); padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 800; }
-.trade-badge.is-damaged { color: var(--red); }
-.trade-damage { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.trade-badge.is-ok { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+.trade-badge.is-none { color: var(--red); }
+.trade-damage { display: flex; align-items: center; gap: 12px; }
+.trade-note { font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); }
+.trade-opts { margin-bottom: 12px; }
+.trade-rules { margin: 0 0 12px; font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); background: var(--sky-50); border: 1.5px solid var(--sky-200); border-radius: 12px; padding: 10px 14px; }
+.trade-rules summary { cursor: pointer; font-weight: 800; color: var(--att-blue); }
+.trade-rules h4 { margin: 10px 0 2px; font-size: 11.5px; color: var(--att-blue); }
+.trade-rules ul { margin: 0; padding-left: 18px; }
+.trade-rules p { margin: 8px 0 0; }
+.up-opts { margin-bottom: 12px; align-items: end; }
+.up-h { margin: 16px 0 2px; font-size: 13px; font-weight: 800; color: var(--att-blue); }
+.up-scroll { overflow-x: auto; }
+.up-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0 4px; }
+.up-table th { text-align: left; font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 8px; }
+.up-table td { padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.up-table th { white-space: normal; }
+.up-table th:nth-child(n+2), .up-table td:nth-child(n+2) { text-align: right; }
+.up-table td:nth-child(n+2) { white-space: nowrap; }
+.up-table td:first-child { min-width: 128px; }
+.up-nua-row { margin: 0 0 12px; }
+.up-nua-row small { display: block; margin: 4px 0 0 28px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
+.up-check { display: flex; align-items: center; min-height: 44px; }
+@media (max-width: 560px) { .up-table { font-size: 12px; } .up-table td, .up-table th { padding: 6px 5px; } .up-table td:first-child { min-width: 100px; } }
+.up-table small { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); white-space: normal; }
+.up-table tr.on td { background: var(--sky-50); }
+.up-table tr.best td { font-weight: 800; color: var(--att-blue); }
+.up-verdict { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--sky-50); border: 1.5px solid var(--sky-200); font-size: 13px; font-weight: 700; line-height: 1.5; }
+.up-fine { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--text-muted); }
+.up-wait { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.cs-roll-p { margin: 6px 0 4px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.cs-roll-fine { margin: 6px 0 0; font-size: 11.5px; color: var(--text-muted); }
 
 /* ---------- Baseline / leak audit ---------- */
 .leak-audit-tray { margin-top: 14px; background: var(--slate-50); border: 1.5px solid var(--slate-300); border-radius: 14px; padding: 12px 14px; }
@@ -235,12 +265,16 @@ button { cursor: pointer; }
 .legacy-src a, .legacy-srcs a { color: var(--att-blue); }
 .legacy-srcs { font-size: 11px; color: var(--text-muted); }
 @media (max-width: 480px) { .legacy-tl li { grid-template-columns: 70px 1fr; gap: 8px; } }
-.audit-item { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
-.audit-left { display: flex; align-items: center; gap: 6px; }
-.audit-left input { width: 15px; height: 15px; accent-color: var(--red); }
-.audit-name { font-size: 11px; font-weight: 700; }
-.audit-amt { font-size: 10.5px; font-weight: 800; color: var(--red); }
-.audit-amt.amber { color: #D97706; }
+.audit-group { margin: 12px 0 6px; font-size: 11px; font-weight: 800; color: var(--text-muted); }
+.audit-group:first-child { margin-top: 0; }
+.audit-note { margin: -2px 0 8px; font-size: 11px; font-weight: 600; line-height: 1.4; color: var(--text-muted); }
+.audit-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 8px 10px; }
+.audit-item.on { border-color: var(--red); background: #FEF2F2; }
+.audit-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.audit-name { font-size: 11.5px; font-weight: 700; }
+.audit-amt { min-height: 13px; font-size: 10.5px; font-weight: 800; color: var(--red); }
+.audit-qty { flex: none; width: 58px; padding: 6px 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; background: #fff; font-size: var(--fs-input); font-weight: 800; }
+.audit-item.on .audit-qty { border-color: var(--red); }
 
 /* ---------- Wireless config ---------- */
 .needs-bar { margin-bottom: 12px; background: var(--slate-50); border: 1.5px solid var(--slate-300); border-radius: 14px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
@@ -254,7 +288,7 @@ button { cursor: pointer; }
 
 .recommendations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }
 .rec-card {
-  display: flex; flex-direction: column; justify-content: space-between; width: 100%; text-align: left;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; width: 100%; text-align: left;
   border-radius: 16px; padding: 16px;
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
@@ -275,6 +309,16 @@ body.seg-business .cons-only { display: none !important; }
 .rc-price { display: block; font-size: 22px; font-weight: 900; color: var(--emerald); }
 .rc-save { display: block; font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 8px; }
 .rc-desc { display: block; font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+.rc-mix { display: block; margin: 0 0 8px; padding: 6px 8px; background: rgba(255, 255, 255, 0.75); border: 1px solid var(--slate-300); border-radius: 8px; }
+.rc-mix-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; font-size: 11.5px; font-weight: 800; color: var(--text-primary); }
+.rc-mix-row + .rc-mix-row { margin-top: 3px; }
+.rc-mix-row small { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+.rc-pitch { font-size: 11.5px; font-weight: 600; line-height: 1.45; margin-top: 2px; }
+.counter-price { font-size: 12px; font-weight: 800; color: var(--emerald); margin-top: 2px; }
+.bb-pick { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: end; }
+.bb-note { margin: 10px 0 0; font-size: 12px; font-weight: 700; color: var(--text-secondary); line-height: 1.5; }
+.bb-fine { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+@media (max-width: 560px) { .bb-pick { grid-template-columns: 1fr; } }
 .plan-badge-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; text-transform: uppercase; background: #fff; border: 1px solid var(--slate-300); }
 
 /* ---------- Reinvestment basket ---------- */
@@ -560,6 +604,12 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
     <div class="cs-note" id="cs-note" hidden></div>
     <h3 class="cs-sub">What you're getting</h3>
     <ul class="cs-list" id="cs-lines"></ul>
+    <div class="cs-roll" id="cs-roll" hidden>
+      <h3 class="cs-sub">Staying ahead of your phone's value</h3>
+      <p class="cs-roll-p" id="cs-roll-wait"></p>
+      <div class="up-scroll"><table class="up-table" id="cs-roll-table"></table></div>
+      <p class="cs-roll-fine" id="cs-roll-fine"></p>
+    </div>
     <div class="cs-bills">
       <div class="cs-bill"><span class="cs-label">Due today</span><span class="cs-bill-num" id="cs-due">$0.00</span><span class="cs-bill-sub" id="cs-due-sub"></span></div>
       <div class="cs-bill"><span class="cs-label">Your first bill</span><span class="cs-bill-num" id="cs-first">$0.00</span><span class="cs-bill-sub" id="cs-first-sub"></span></div>
@@ -666,6 +716,15 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
         <label for="curr-discount">Discount Profile</label>
         <select id="curr-discount" data-change="calc"></select>
       </div>
+      <div class="control-group">
+        <label for="bb-status">Fiber / Internet Air today</label>
+        <select id="bb-status" data-change="bb-status">
+          <option value="">Not asked yet</option>
+          <option value="no">No: lead with Fiber</option>
+          <option value="fiber">Has AT&amp;T Fiber</option>
+          <option value="air">Has AT&amp;T Internet Air</option>
+        </select>
+      </div>
     </div>
 
     <p class="disc-note rep-only cons-only" id="disc-note" hidden></p>
@@ -688,22 +747,9 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
     <div class="leak-audit-tray rep-only">
       <div class="leak-head">
         <span>🔍 Account Leak Audit (Harvest Inactive Features)</span>
-        <small>Drop &amp; add to savings</small>
+        <small>Pick how many of each to drop. The total adds to savings.</small>
       </div>
-      <div class="grid-3 grid-tight">
-        <label class="audit-item">
-          <span class="audit-left"><input type="checkbox" id="audit-watch-unused" data-change="calc"><span class="audit-name">⌚ Drop Watch</span></span>
-          <span class="audit-amt">+$10.99</span>
-        </label>
-        <label class="audit-item">
-          <span class="audit-left"><input type="checkbox" id="audit-tab-unused" data-change="calc"><span class="audit-name">📱 Drop Tablet</span></span>
-          <span class="audit-amt">+$20.99</span>
-        </label>
-        <label class="audit-item">
-          <span class="audit-left"><input type="checkbox" id="audit-nua-drop" data-change="calc"><span class="audit-name">🔄 Drop Next Up</span></span>
-          <span class="audit-amt amber">+$10.00</span>
-        </label>
-      </div>
+      <div id="audit-grid"></div>
     </div>
 
     <button type="button" class="btn-run-numbers rep-only" data-action="run-numbers">
@@ -776,7 +822,20 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
       <h2 class="sec-title">🌐 Broadband Drawdown</h2>
       <div class="pool-pill" id="pool-badge-broadband">Drawdown: $0/mo</div>
     </div>
-    <div class="grid-4" id="bb-tiles-container"></div>
+    <div class="bb-pick">
+      <div class="control-group">
+        <label for="bb-plan">Internet service to add</label>
+        <select id="bb-plan" data-change="bb-plan"></select>
+      </div>
+      <div class="control-group">
+        <label for="bb-price">Monthly price <small>(edit to match the address)</small></label>
+        <div class="money-field">
+          <span class="money-sym" aria-hidden="true">$</span>
+          <input type="number" id="bb-price" class="input-money" placeholder="0.00" step="0.01" min="0" max="1000" inputmode="decimal" data-input="calc">
+        </div>
+      </div>
+    </div>
+    <p class="bb-note" id="bb-note" aria-live="polite"></p>
   </section>
 
   <!-- PROTECTION & HARDWARE -->
@@ -811,7 +870,7 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
   <!-- DEVICE TRADE-IN INTAKE -->
   <section class="section-card" id="sec-tradeins">
     <div class="sec-header">
-      <h2 class="sec-title">🏷️ Device Trade-In Intake (Oct 9th Grid)</h2>
+      <h2 class="sec-title">🏷️ Device Trade-In Intake (Offer effective 11/20/2026)</h2>
       <div class="pool-pill" id="trade-pool-badge">Total Trade Credits: $0.00/mo</div>
     </div>
 
@@ -833,15 +892,104 @@ body.presentation-mode :is(.rep-only, #sec-tradeins, #sec-scope, #sec-baseline, 
     </div>
 
     <div id="wrap-trade-inner" hidden>
-      <div class="trade-inner-head">
-        <span class="lbl-muted">Configure trade-in details per line:</span>
-        <label class="check-label blue rep-only">
-          <input type="checkbox" id="check-ayac-promo" data-change="trade-ayac">
-          <span>🛡️ Active "Any Year, Any Condition" (AYAC) Promo Active</span>
-        </label>
+      <div class="grid-2 trade-opts">
+        <div class="control-group">
+          <label for="trade-path">How is the customer upgrading?</label>
+          <select id="trade-path" data-change="trade-opt">
+            <option value="trade" selected>Trade-in: phone paid off (iPhones: any condition)</option>
+            <option value="nua">Next Up Anytime turn-in (+$10/mo)</option>
+            <option value="nu">Next Up turn-in (old $6 plan, flat credit)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="trade-plan">Plan for the credit</label>
+          <select id="trade-plan" data-change="trade-opt">
+            <option value="auto" selected>Auto (from the plan cards)</option>
+            <option value="P">Premium 2.0 / Elite 2.0 / qualifying legacy unlimited</option>
+            <option value="X">Extra 2.0 / legacy Extra</option>
+            <option value="S">Starter / Starter SL</option>
+            <option value="V">Value 2.0</option>
+            <option value="none">Not eligible (55+, Value Plus, Mobile Share, $45 Data Unlimited)</option>
+          </select>
+        </div>
       </div>
+      <div class="up-nua-row rep-only" id="up-nua-wrap">
+        <label class="check-label blue"><input type="checkbox" id="up-nua" class="check-lg" data-change="trade-opt"><span>Add Next Up Anytime to the new phone (+$10/mo)</span></label>
+        <small>The old $6 Next Up is retired once the upgrade is done. Next Up Anytime can go on the new phone after it.</small>
+      </div>
+      <div class="banner banner-warn rep-only" id="trade-path-note" hidden></div>
+      <details class="trade-rules rep-only">
+        <summary>Offer rules (effective 11/20/2026, limited time)</summary>
+        <h4>Trade-in</h4>
+        <ul>
+          <li>New phone: iPhone 18 Pro, 18 Pro Max, Duo or 17, on a 36-month installment. Trade in within 30 days.</li>
+          <li>iPhones count in any condition: 15 Pro Max or newer counts as $230+, 14 Pro or newer as $130 to $229, any other iPhone as $35 to $129 (16e and 17e are left out of the top two).</li>
+          <li>Not eligible: phones with no installment plan, CPO, ToBR, and Next Up / Next Up Anytime turn-ins. The customer has to pay that phone off and own it first.</li>
+          <li>Credits stop if the line leaves a qualifying plan (30 days to change back) or is upgraded after payoff.</li>
+          <li>Plans that don't qualify: AT&amp;T 55+, legacy Value Plus (VL), 4GB Mobile Share, legacy Mobile Share, $45 Data Unlimited.</li>
+          <li>Doesn't stack with the other tiered offers, Next Up Anytime premium / tiered offers, the Next Up upgrade offer, 50% off smartphones or the BYOD switcher. It does stack with military, nurse, first responder and teacher appreciation, Signature, IHX and converged offers.</li>
+        </ul>
+        <h4>Next Up Anytime turn-in</h4>
+        <ul>
+          <li>The line is early-upgrade eligible and at least 33% of the old phone is paid off (the customer can pay up to it).</li>
+          <li>New phone on an installment plan with Next Up Anytime ($10/mo per line), on a qualifying unlimited plan. For iPhone 17, each plan tier has to qualify.</li>
+          <li>Turn in the prior Next Up Anytime phone. Its remaining balance is waived once it arrives. It must be worth $35 or more, and OPUS shows the value during the upgrade.</li>
+          <li>New lines are not eligible. Postpaid Consumer and Signature (IRU) are. The sheet lists business (CRU) plans on each tier, so confirm business lines in ACC.</li>
+        </ul>
+        <h4>Next Up turn-in (old $6 Next Up, 10/16/2026)</h4>
+        <ul>
+          <li>Flat credit by phone, no plan tiers and no turn-in value. $500 ($13.89/mo): iPhone 18 Pro, 18 Pro Max, Duo, Pixel 11 Pro and Pro XL. $350 ($9.73/mo): iPhone 17, Galaxy S26 Ultra, S26+, S26, Z Flip8, Z Fold8, Z Fold8 Ultra and Razr Ultra 512GB.</li>
+          <li>Only customers on the old $6 Next Up qualify. The line can upgrade, or the customer pays the old phone up to 50%. Next Up Anytime customers, new lines, prepaid or Cricket conversions, upgrades without Next Up, CPO and winbacks inside 59 days are not eligible.</li>
+          <li>New phone on a 36-month installment plan and a qualifying unlimited plan (business CRU and FirstNet need no unlimited plan; CRU can use a 24, 30 or 36 month EIP, and this tool quotes 36). A down payment is fine if it doesn't pay off the phone. Installments can be paid off once credits begin.</li>
+          <li>Turn-ins are final and can't go back to the customer. A damaged phone doesn't qualify: a Protect claim for a replacement, or pay it off and use the trade-in program. Free-shipping turn-ins have 30 days, and if the phone isn't received within 60 days the customer is billed the remaining installments and loses the credit.</li>
+          <li>Credits start within 1 to 3 bill cycles and the first one catches up the missed months. The customer pays the full installment until then, and the last installment of the old phone can still bill if the turn-in lands between its anniversary and the bill date.</li>
+          <li>The phone has to stay on a qualifying plan with credits running: 30 days to change back, and credits stop if the line upgrades after payoff.</li>
+          <li>The old $6 Next Up is retired once the upgrade is done and does not carry to the new phone. The customer can add Next Up Anytime ($10/mo) to the new phone afterward.</li>
+          <li>Doesn't stack with the Tiered Offer, Premium Device Trade-in or Android Premium Device Trade-in, and no other promo discount can sit on the line. A Next Up customer can pick this turn-in or pay the phone off and use a trade-in offer. AT&amp;T says Next Up fits better under 60 to 70% paid off, and a trade-in fits better over it.</li>
+        </ul>
+        <p>Credits are monthly over 36 months and never exceed the phone's price. Type the OPUS turn-in value on each line for the exact tier.</p>
+      </details>
       <div id="trade-devices-container"></div>
     </div>
+  </section>
+
+  <!-- UPGRADE MATH -->
+  <section class="section-card rep-only" id="sec-upgrade" hidden>
+    <div class="sec-header">
+      <h2 class="sec-title">📈 Upgrade Math: Keep It or Roll It</h2>
+    </div>
+    <div class="grid-3 up-opts">
+      <div class="control-group">
+        <label for="up-paid">Current phone paid off</label>
+        <select id="up-paid" data-change="up-opt">
+          <option value="100" selected>All of it (owned)</option>
+          <option value="80">About 80%</option>
+          <option value="70">About 70%</option>
+          <option value="60">About 60%</option>
+          <option value="50">About half</option>
+          <option value="33">About a third</option>
+          <option value="20">Under a third</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="up-keep">They usually keep a phone</label>
+        <select id="up-keep" data-change="up-opt">
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+          <option value="5">5 years</option>
+          <option value="6" selected>6 years</option>
+          <option value="7">7 years or more</option>
+        </select>
+      </div>
+      <div class="up-check">
+        <label class="check-label blue"><input type="checkbox" id="roll-show" class="check-lg" data-change="up-opt"><span>Show this in Customer View</span></label>
+      </div>
+    </div>
+    <div id="up-fit"></div>
+    <div id="up-wait"></div>
+    <div id="up-roll"></div>
+    <p class="up-verdict" id="up-verdict"></p>
+    <p class="up-fine" id="up-fine"></p>
   </section>
 
   <!-- EXECUTIVE SUMMARY -->
@@ -978,50 +1126,57 @@ const DEVICES = [
   [1299.00, "iPhone 18 Pro Max", "apple"],
   [1199.00, "iPhone 18 Pro", "apple"],
   [1049.00, "iPhone Air", "apple"],
-  [899.00, "iPhone 17", "apple"],
+  [929.99, "iPhone 17", "apple"],
   [599.00, "iPhone 16e", "apple"],
   [2099.99, "Galaxy Z Fold8 Ultra", "android"],
   [1899.99, "Galaxy Z Fold8", "android"],
   [1799.00, "Pixel 10 Pro Fold", "android"],
-  [1299.00, "Galaxy S26 Ultra", "android"],
+  [1399.99, "Galaxy S26 Ultra", "android"],
+  [1349.99, "Pixel 11 Pro XL", "android"],
+  [1319.99, "Razr Ultra", "android"],
+  [1199.99, "Galaxy Z Flip8", "android"],
+  [1199.99, "Galaxy S26+", "android"],
   [1199.00, "Pixel 10 Pro XL", "android"],
+  [1149.99, "Pixel 11 Pro", "android"],
   [1099.00, "Galaxy Z Flip7", "android"],
-  [999.00, "Galaxy S26+", "android"],
-  [799.00, "Galaxy S26 Base", "android"],
+  [999.99, "Galaxy S26 Base", "android"],
   [799.00, "Pixel 10 Base", "android"]
 ];
 
-// [book value, total credit, monthly credit, model]
+// [estimated turn-in value, model, iPhone any-condition tier (1 = counts as $230+, 2 = $130 to $229, 3 = $35 to $129, 0 = not an iPhone)]
+// The turn-in value is an estimate: OPUS shows the real one during the upgrade, and each trade-in line takes it as an override.
+// Keep the order: saved quotes and share links store the position in this list.
 const TRADES = [
-  [230, 1000, 27.78, "iPhone 14 Pro Max"],
-  [230, 1000, 27.78, "iPhone 15 / 15 Plus"],
-  [260, 1000, 27.78, "iPhone 15 Pro"],
-  [300, 1000, 27.78, "iPhone 15 Pro Max"],
-  [320, 1000, 27.78, "iPhone 16 / 16 Plus"],
-  [380, 1000, 27.78, "iPhone 16 Pro / Pro Max"],
-  [230, 1000, 27.78, "Galaxy S24+ / S25 FE"],
-  [300, 1000, 27.78, "Galaxy S24 Ultra"],
-  [290, 1000, 27.78, "Galaxy S25 / S25+"],
-  [455, 1000, 27.78, "Galaxy S25 Ultra / S26"],
-  [230, 1000, 27.78, "Galaxy Z Flip7 / FE"],
-  [300, 1000, 27.78, "Galaxy Z Fold6 / Fold7"],
-  [350, 1000, 27.78, "Pixel 9 Pro Fold"],
-  [290, 1000, 27.78, "Pixel 10 / Pro / XL"],
-  [180, 830, 23.06, "iPhone 14 / 14 Plus"],
-  [195, 830, 23.06, "iPhone 14 Pro"],
-  [130, 830, 23.06, "Galaxy S22 Ultra / S23"],
-  [150, 830, 23.06, "Galaxy S23+ / S24 FE"],
-  [160, 830, 23.06, "Galaxy S24"],
-  [190, 830, 23.06, "Galaxy Z Flip6"],
-  [210, 830, 23.06, "Galaxy Z Fold5"],
-  [35, 350, 9.72, "iPhone XR / XS / Max"],
-  [55, 350, 9.72, "iPhone 11"],
-  [95, 350, 9.72, "iPhone 11 Pro / 12 / Mini"],
-  [115, 350, 9.72, "iPhone 12 Pro Max / 13"],
-  [125, 350, 9.72, "iPhone 13 Pro / Max / 16e"],
-  [35, 350, 9.72, "Galaxy S10 / S20 / S21"],
-  [95, 350, 9.72, "Galaxy Z Fold3 / 4"],
-  [0, 0, 0, "Legacy / Under $35 ($0 Promo)"]
+  [215, "iPhone 14 Pro Max", 2],
+  [200, "iPhone 15 / 15 Plus", 2],
+  [225, "iPhone 15 Pro", 2],
+  [300, "iPhone 15 Pro Max", 1],
+  [320, "iPhone 16 / 16 Plus", 1],
+  [380, "iPhone 16 Pro / Pro Max", 1],
+  [230, "Galaxy S24+ / S25 FE", 0],
+  [300, "Galaxy S24 Ultra", 0],
+  [290, "Galaxy S25 / S25+", 0],
+  [455, "Galaxy S25 Ultra / S26", 0],
+  [230, "Galaxy Z Flip7 / FE", 0],
+  [300, "Galaxy Z Fold6 / Fold7", 0],
+  [350, "Pixel 9 Pro Fold", 0],
+  [290, "Pixel 10 / Pro / XL", 0],
+  [120, "iPhone 14 / 14 Plus", 3],
+  [195, "iPhone 14 Pro", 2],
+  [130, "Galaxy S22 Ultra / S23", 0],
+  [150, "Galaxy S23+ / S24 FE", 0],
+  [160, "Galaxy S24", 0],
+  [190, "Galaxy Z Flip6", 0],
+  [210, "Galaxy Z Fold5", 0],
+  [35, "iPhone XR / XS / Max", 3],
+  [55, "iPhone 11", 3],
+  [95, "iPhone 11 Pro / 12 / Mini", 3],
+  [115, "iPhone 12 Pro Max / 13", 3],
+  [125, "iPhone 13 Pro / Max / 16e", 3],
+  [35, "Galaxy S10 / S20 / S21", 0],
+  [95, "Galaxy Z Fold3 / 4", 0],
+  [0, "Legacy / Under $35 ($0 Promo)", 0],
+  [450, "iPhone 17 / Air / 17 Pro / Pro Max", 1]
 ];
 
 const CONSUMER_RATES = {
@@ -1346,12 +1501,30 @@ const CONSUMER_TIERS = [
 // Older saved quotes / share links used these AutoPay values.
 const AP_LEGACY = { debit: 'ap10', credit: 'ap5', none: 'ap0' };
 
+// Internet services for the Broadband Drawdown dropdown. Prices are what att.com showed in Nov 2026 (promo = first 12 months, list = after);
+// they vary by address and offer, so the price box stays editable. p: null = type the price.
+const BB_OPTS = {
+  consumer: [
+    { k: 'air', n: 'Internet Air', p: 55, note: 'Internet Air is shown as "starting at" this price; the real price depends on the address.' },
+    { k: 'f300', n: 'Fiber 300', p: 35, list: 60 },
+    { k: 'f500', n: 'Fiber 500', p: 50, list: 75 },
+    { k: 'f1000', n: 'Fiber 1 Gig', p: 60, list: 90 },
+    { k: 'f2000', n: 'Fiber 2 Gig (type the price)', p: null },
+    { k: 'f5000', n: 'Fiber 5 Gig', p: 100, list: 135 },
+    { k: 'other', n: 'Other (type the price)', p: null }
+  ],
+  business: [
+    { k: 'air_b', n: 'Business Internet Air', p: 35, note: 'Business Internet Air is shown as "as low as" this price; confirm the price at the address.' },
+    { k: 'fiber_b', n: 'Business Fiber (type the price)', p: null },
+    { k: 'other', n: 'Other (type the price)', p: null }
+  ]
+};
 const TABLET_LABEL = "iPad 10th Gen ($349.00)";
 const WATCH_LABEL = "Apple Watch Series 12 ($429.00)";
 const DEFAULT_PHONE = DEVICES[4][1]; // iPhone 17
 const SCOPE_IDS = ['scope-upg', 'scope-add', 'scope-bb', 'scope-tv'];
 const STORAGE_KEY = 'att_quote_state';
-const TRADE_OPTIONS = TRADES.map((t, i) => `<option value="${i}">${t[3]} ($${t[0]} base book)</option>`).join('');
+const TRADE_OPTIONS = TRADES.map((t, i) => `<option value="${i}">${t[0] ? `${t[1]} (est. $${t[0]})` : t[1]}</option>`).join('');
 
 /* ============================== STATE & HELPERS ============================== */
 const S = {
@@ -1456,46 +1629,180 @@ function initSms() {
 }
 
 /* ============================== TRADE-INS ============================== */
-function tradeTier(book, ayac) {
-  if (ayac || book >= 230) return { name: 'Tier 1: $1,000 Off', credit: 27.78 };
-  if (book >= 130) return { name: 'Tier 2: $830 Off', credit: 23.06 };
-  if (book >= 35) return { name: 'Tier 3: $350 Off', credit: 9.72 };
-  return { name: 'No Promo ($0)', credit: 0 };
-}
-const isAyac = () => $('check-ayac-promo').checked;
+/* Offer effective 11/20/2026 (limited time; AT&T changes it often, so re-check the sheet).
+   Credits are monthly bill credits over 36 months and never exceed the phone's price.
+   Plan tiers: P Premium 2.0 / Elite 2.0 / qualifying legacy unlimited, X Extra 2.0 / legacy Extra / Extra EL,
+   S Starter / Starter SL (retired), V Value 2.0. Each row is [minimum turn-in value, credit], best first.
+   any: true = the standard trade-in offer covers this phone (iPhones); every phone here is on the Next Up Anytime turn-in offer.
+   The sheet prints $35.50/mo against the Pixel 11 Pro XL's $1,350 (att.com shows $37.50) and $9.73/mo against the Razr Ultra's $500 on Value
+   (that would be $13.89). The amounts are used and the monthly figure is always credit / 36. */
+const OFFER = [
+  { phones: ['iPhone 18 Pro', 'iPhone 18 Pro Max', 'iPhone Duo (Foldable)'], any: true,
+    P: [[230, 1200], [130, 930], [35, 350]], X: [[130, 930], [35, 350]], S: [[130, 930], [35, 350]], V: [[130, 500], [35, 350]] },
+  { phones: ['iPhone 17'], any: true,
+    P: [[130, 930], [35, 350]], X: [[130, 930], [35, 350]], S: [[130, 930], [35, 350]], V: [[130, 500], [35, 350]] },
+  { phones: ['Galaxy Z Fold8 Ultra', 'Galaxy Z Fold8', 'Galaxy Z Flip8'],
+    P: [[290, 1900], [95, 1200], [35, 1000]], X: [[95, 1000], [35, 800]], S: [[35, 800]], V: [[35, 500]] },
+  { phones: ['Galaxy S26 Ultra', 'Galaxy S26+'],
+    P: [[95, 1200], [35, 1000]], X: [[95, 1000], [35, 800]], S: [[35, 800]], V: [[35, 500]] },
+  { phones: ['Galaxy S26 Base'],
+    P: [[35, 1000]], X: [[95, 1000], [35, 800]], S: [[35, 800]], V: [[35, 500]] },
+  { phones: ['Pixel 11 Pro XL'],
+    P: [[95, 1350], [35, 1150]], X: [[95, 1350], [35, 1150]], S: [[35, 1150]], V: [[35, 500]] },
+  { phones: ['Pixel 11 Pro'],
+    P: [[35, 1150]], X: [[35, 1150]], S: [[35, 1150]], V: [[35, 500]] },
+  { phones: ['Razr Ultra'],
+    P: [[95, 1320], [35, 1000]], X: [[95, 1320], [35, 1000]], S: [[35, 1000]], V: [[35, 500]] }
+];
+/* Next Up upgrade offer (old $6 Next Up, 10/16/2026): a flat credit by phone. No plan tiers and no turn-in value.
+   Any qualifying unlimited plan works (business CRU and FirstNet need no unlimited plan). Razr Ultra is the 512GB model.
+   $500 is $13.89/mo and $350 is $9.73/mo over 36 months. Eligible when the customer can upgrade or pays the old phone up to 50%. */
+const NU_OFFER = {
+  'iPhone 18 Pro': 500, 'iPhone 18 Pro Max': 500, 'iPhone Duo (Foldable)': 500, 'Pixel 11 Pro': 500, 'Pixel 11 Pro XL': 500,
+  'iPhone 17': 350, 'Galaxy S26 Ultra': 350, 'Galaxy S26+': 350, 'Galaxy S26 Base': 350,
+  'Galaxy Z Flip8': 350, 'Galaxy Z Fold8': 350, 'Galaxy Z Fold8 Ultra': 350, 'Razr Ultra': 350
+};
+const PLAN_TIER_LABEL = { P: 'Premium 2.0 / Elite 2.0', X: 'Extra 2.0', S: 'Starter', V: 'Value 2.0' };
+const TIER_RANK = { V: 0, S: 1, X: 2, P: 3 };
+const ANY_COND_FLOOR = [0, 230, 130, 35]; // an iPhone's any-condition tier -> the turn-in value it counts as
+const NUA_FEE = 10;                       // Next Up Anytime, per line per month
+const credMonthly = (c) => Math.ceil(c * 100 / 36 - 1e-9) / 100; // the offer sheet rounds up to the cent
+const dollars = (n) => '$' + n.toLocaleString('en-US', Math.round(n) === n ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const offerGroup = (phone) => OFFER.find((g) => g.phones.indexOf(phone) !== -1) || null;
+const phonePrice = (name) => ((DEVICES.find((d) => d[1] === name) || [])[0] || 0);
+const tradePath = () => { const v = $('trade-path') ? $('trade-path').value : ''; return (v === 'nua' || v === 'nu') ? v : 'trade'; };
+const tradeCount = () => ($('toggle-has-tradeins') && $('toggle-has-tradeins').checked) ? (parseInt($('trade-lines-count').value, 10) || 0) : 0;
+// One new phone per trade-in line (same model), or a single phone when nothing is traded in.
+const upgradePhones = () => S.phone ? Math.max(1, tradeCount()) : 0;
+let lastUp = null;
 
-function tradeLine(i, ayac) {
-  const sel = $('trade-select-' + i), dmg = $('trade-damage-' + i);
+// Credit for one upgraded line. tier is P / X / S / V, or null when the plan does not qualify.
+function creditFor(phone, tier, tiv, path) {
+  if (!phone) return { why: 'nophone' };
+  const g = offerGroup(phone), retail = phonePrice(phone);
+  if (!g) return { why: 'notoffer' };
+  if (path === 'nu') {
+    if (!NU_OFFER[phone]) return { why: 'notoffer' };
+    if (!tier) return { why: 'plan' };
+    const flat = Math.min(NU_OFFER[phone], retail);
+    return { why: '', credit: flat, mo: flat >= retail ? retail / 36 : credMonthly(flat), floor: 0, flat: true };
+  }
+  if (path === 'trade' && !g.any) return { why: 'android-trade' };
+  if (!tier) return { why: 'plan' };
+  const row = g[tier].find((r) => tiv >= r[0]);
+  if (!row) return { why: 'low' };
+  const credit = Math.min(row[1], retail);
+  return { why: '', credit, mo: credit >= retail ? retail / 36 : credMonthly(credit), floor: row[0] };
+}
+
+// What the turn-in counts as. iPhones count at their model's tier in any condition on the standard trade-in;
+// everything else (and every Next Up Anytime turn-in) goes by turn-in value, which a rep can type in from OPUS.
+function tradeLine(i, pathOverride) {
+  const sel = $('trade-select-' + i), dmg = $('trade-damage-' + i), inp = $('trade-tiv-' + i);
   if (!sel || !dmg) return null;
-  const raw = (TRADES[parseInt(sel.value, 10)] || [0])[0];
+  const row = TRADES[parseInt(sel.value, 10)] || [0, '', 0];
+  const anyCond = row[2] > 0 && (pathOverride || tradePath()) === 'trade';
+  const raw = inp && inp.value !== '' ? parseFloat(inp.value) : NaN;
+  const typed = Number.isFinite(raw) && raw >= 0;
   const damaged = dmg.checked;
-  const book = (damaged && !ayac) ? Math.floor(raw * 0.5) : raw;
-  return { book, damaged, tier: tradeTier(book, ayac) };
+  let tiv = typed ? raw : ((damaged && !anyCond) ? Math.floor(row[0] * 0.5) : row[0]);
+  if (anyCond) tiv = Math.max(tiv, ANY_COND_FLOOR[row[2]]);
+  return { model: row[1], est: row[0], anyCond, damaged, typed, tiv };
 }
 
-function updateTradeBadge(i) {
-  const badge = $('t-badge-' + i);
-  const t = tradeLine(i, isAyac());
-  if (!badge || !t) return;
-  badge.textContent = `Book: $${t.book} • ${t.tier.name}`;
-  badge.classList.toggle('is-damaged', t.damaged);
+// The plan tier of each account line, best first: upgrades go to the best lines first.
+function planTierList(counts, isBiz) {
+  const map = isBiz ? { ult: 'P', prem: 'P', adv: 'X', std: 'V' } : { prem: 'P', extra: 'X', val: 'V' };
+  const order = isBiz ? ['ult', 'prem', 'adv', 'std'] : ['prem', 'extra', 'val'];
+  const out = [];
+  order.forEach((k) => { for (let n = 0; n < (counts[k] || 0); n++) out.push(map[k]); });
+  return out;
 }
-function syncAllTradeLines() {
-  const n = parseInt($('trade-lines-count').value, 10) || 0;
-  for (let i = 1; i <= n; i++) updateTradeBadge(i);
+
+function computeUpgrade(counts, isBiz) {
+  const n = upgradePhones(), tN = tradeCount(), path = tradePath();
+  const retail = S.phone ? phonePrice(S.phone) : 0;
+  const mode = $('trade-plan') ? $('trade-plan').value : 'auto';
+  const addNua = !!($('up-nua') && $('up-nua').checked) && path !== 'nua'; // optional on a Next Up turn-in or a paid-off trade-in
+  const tiers = planTierList(counts, isBiz);
+  const lines = [];
+  let creditMo = 0, phoneMo = 0;
+  for (let i = 1; i <= Math.max(n, tN); i++) {
+    const tl = i <= tN ? tradeLine(i) : null;
+    let tier = null;
+    if (mode === 'auto') tier = tiers[Math.min(i, tiers.length) - 1] || 'V';
+    else if (mode !== 'none') tier = mode;
+    // A damaged Next Up turn-in does not earn the flat credit (it needs a Protect claim or a pay-off and trade-in).
+    const res = tl ? ((path === 'nu' && tl.damaged) ? { why: 'damaged' } : creditFor(S.phone, tier, tl.tiv, path)) : null;
+    const mo = (res && !res.why) ? res.mo : 0;
+    if (i <= n) { creditMo += mo; phoneMo += Math.max(0, retail / 36 - mo); }
+    lines.push({ i, tl, tier, res, mo, net: Math.max(0, retail / 36 - mo) });
+  }
+  return { path, n, tN, retail, mode, lines, addNua, creditMo: round2(creditMo), phoneMo: round2(phoneMo), nuaMo: ((path === 'nua' || addNua) && tN > 0) ? NUA_FEE * n : 0 };
 }
+
+function tradeNote(L) {
+  const phone = S.phone, r = L.res;
+  if (!phone) return { ok: false, text: 'Pick the new phone in the Hardware cart (or tap Add Phone) to apply a credit.' };
+  if (r.why === 'notoffer') return { ok: false, text: `${phone} isn't on the 11/20/2026 offer sheet, so there is no credit. The sheet covers iPhone 18 Pro, 18 Pro Max, Duo and 17, the Galaxy S26 family, Z Fold8 and Flip8, Pixel 11 Pro and Pro XL, and Razr Ultra.` };
+  if (r.why === 'android-trade') return { ok: false, text: 'The Android credits on the 11/20/2026 sheet are for Next Up Anytime upgrades, and the old Next Up offer pays a flat credit on Android too. Switch "How is the customer upgrading?" to use one.' };
+  if (r.why === 'damaged') return { ok: false, text: "A damaged phone doesn't earn the Next Up upgrade credit. The customer can file a Protect claim for a replacement turn-in phone, or pay the phone off and use the trade-in program." };
+  if (r.why === 'plan') return { ok: false, text: "This plan doesn't qualify for the credit (AT&T 55+, Value Plus, Mobile Share, $45 Data Unlimited)." };
+  if (r.why === 'low') return { ok: false, text: `Turn-in value is about ${dollars(L.tl.tiv)}, under the $35 minimum, so there is no credit.` };
+  if (r.flat) return { ok: true, text: `${dollars(r.credit)} over 36 months (${dollars(r.mo)}/mo), a flat credit for this phone on a qualifying unlimited plan. ${phone} after the credit: ${dollars(round2(L.net))}/mo. The customer pays the full installment until the credits start (1 to 3 bill cycles). The turn-in is final.` + (lastUp && lastUp.addNua ? ' Next Up Anytime is on the new phone: +$10/mo.' : ' The old Next Up is retired after this; Next Up Anytime ($10/mo) can be added to the new phone.') };
+  let t = `${dollars(r.credit)} over 36 months (${dollars(r.mo)}/mo) on ${PLAN_TIER_LABEL[L.tier]}. ${phone} after the credit: ${dollars(round2(L.net))}/mo.`;
+  const g = offerGroup(phone);
+  ['P', 'X'].some((k) => {
+    if (TIER_RANK[k] <= TIER_RANK[L.tier]) return false;
+    const up = creditFor(phone, k, L.tl.tiv, tradePath());
+    if (up.why || up.credit <= r.credit) return false;
+    t += ` ${PLAN_TIER_LABEL[k]} would credit ${dollars(up.credit)} (${dollars(up.mo)}/mo).`;
+    return true;
+  });
+  if (L.tl.damaged && !L.tl.typed && !L.tl.anyCond) t += ' Damaged: the estimate is cut in half, so enter the OPUS value for the exact tier.';
+  else if (L.tl.damaged && L.tl.anyCond) t += " Damage doesn't lower an iPhone's tier on this offer.";
+  return { ok: !!g, text: t };
+}
+
+function paintTradeCards(up) {
+  lastUp = up;
+  up.lines.forEach((L) => {
+    if (!L.tl) return;
+    const badge = $('t-badge-' + L.i), note = $('t-note-' + L.i), inp = $('trade-tiv-' + L.i);
+    if (inp) { inp.disabled = up.path === 'nu'; inp.placeholder = up.path === 'nu' ? 'not used on this offer' : (L.tl.est ? 'est. $' + L.tl.est : 'est. $0'); }
+    const nt = tradeNote(L);
+    if (note) note.textContent = nt.text;
+    if (badge) {
+      const ok = L.res && !L.res.why;
+      badge.textContent = ok ? `${dollars(L.res.credit)} credit • ${dollars(L.res.mo)}/mo` : 'No credit';
+      badge.classList.toggle('is-ok', !!ok);
+      badge.classList.toggle('is-none', !ok);
+    }
+  });
+  const nw = $('up-nua-wrap');
+  if (nw) nw.hidden = up.path === 'nua';
+  const warn = $('trade-path-note');
+  if (warn) {
+    const clash = up.nuaMo > 0 && auditCount('nua') > 0;
+    warn.hidden = !clash;
+    if (clash) warn.textContent = "'Drop Next Up' is set in the savings audit, but Next Up Anytime stays on the upgraded line at $10/mo. Set it back to 0 so the quote isn't counted twice.";
+  }
+}
+function updateTradeBadge() { if (lastUp) paintTradeCards(lastUp); }
+function syncAllTradeLines() { requestCalc(); }
 
 function readTradeSelections() {
   const out = [];
-  for (let i = 1; $('trade-select-' + i); i++) out.push({ m: $('trade-select-' + i).value, d: $('trade-damage-' + i).checked });
+  for (let i = 1; $('trade-select-' + i); i++) out.push({ m: $('trade-select-' + i).value, d: $('trade-damage-' + i).checked, v: $('trade-tiv-' + i) ? $('trade-tiv-' + i).value : '' });
   return out;
 }
 function applyTradeSelections(list) {
   list.forEach((p, k) => {
-    const sel = $('trade-select-' + (k + 1)), dmg = $('trade-damage-' + (k + 1));
+    const sel = $('trade-select-' + (k + 1)), dmg = $('trade-damage-' + (k + 1)), inp = $('trade-tiv-' + (k + 1));
     if (!sel || !dmg) return;
     setSelect('trade-select-' + (k + 1), p.m);
     dmg.checked = !!p.d;
+    if (inp) inp.value = p.v || '';
   });
 }
 
@@ -1503,17 +1810,22 @@ function tradeCardHTML(i) {
   return `<div class="trade-card">
     <div class="trade-card-head">
       <span class="trade-card-title">Line ${i} Trade-In Intake</span>
-      <span class="trade-badge" id="t-badge-${i}">Tier 1 ($1,000 Off)</span>
+      <span class="trade-badge" id="t-badge-${i}">No credit</span>
     </div>
     <div class="grid-2">
       <div class="control-group">
         <label for="trade-select-${i}">Select Current Model</label>
         <select id="trade-select-${i}" data-change="trade-line" data-line="${i}">${TRADE_OPTIONS}</select>
       </div>
-      <div class="trade-damage">
-        <label class="check-label danger"><input type="checkbox" id="trade-damage-${i}" data-change="trade-line" data-line="${i}"><span>🔨 Cracked / Damaged (-50%)</span></label>
+      <div class="control-group">
+        <label for="trade-tiv-${i}">Turn-in value from OPUS (optional)</label>
+        <input type="number" id="trade-tiv-${i}" min="0" max="5000" step="1" inputmode="decimal" placeholder="est." data-input="trade-line" data-line="${i}">
       </div>
     </div>
+    <div class="trade-damage">
+      <label class="check-label danger"><input type="checkbox" id="trade-damage-${i}" data-change="trade-line" data-line="${i}"><span>🔨 Cracked / Damaged</span></label>
+    </div>
+    <div class="trade-note" id="t-note-${i}" role="status"></div>
   </div>`;
 }
 
@@ -1523,7 +1835,8 @@ function buildTradeCards() {
   const prev = readTradeSelections();
   $('trade-devices-container').innerHTML = Array.from({ length: n }, (_, k) => tradeCardHTML(k + 1)).join('');
   applyTradeSelections(prev.slice(0, n));
-  syncAllTradeLines();
+  lastUp = null;
+  syncHardwareLedger();
 }
 function toggleTradeMaster() {
   const on = $('toggle-has-tradeins').checked;
@@ -1532,6 +1845,166 @@ function toggleTradeMaster() {
   $('trade-lines-count').value = on ? '1' : '0';
   buildTradeCards();
   requestCalc();
+}
+
+/* ============================== UPGRADE MATH ============================== */
+/* Keep it or roll it. "Roll" is Next Up Anytime on the new phone and a new phone every 1, 2 or 3 years, with the 11/20/2026
+   Next Up Anytime sheet's credits. "Keep" is one phone on the 36-month installment for several years, then the next phone's credit.
+   Monthly cost = installments after the credit + Next Up Anytime ($10) + the 7% sales tax paid at the register, spread over the cycle.
+   ROLL_TIV is an assumption, not an OPUS quote: about what a phone is worth at 1, 2 and 3 years, one iPhone bracket per year. */
+const ROLL_TIV = { 1: 300, 2: 180, 3: 80 };
+const SALES_TAX = 0.07;
+const WHY_SHORT = { 'android-trade': 'Not on the sheet for Android', low: 'Under the $35 minimum', plan: "Plan doesn't qualify", notoffer: 'Phone is not on the sheet', damaged: 'Damaged phone', nophone: 'Pick a phone' };
+const PATH_LABEL = { trade: 'Pay it off and trade it in', nua: 'Next Up Anytime turn-in', nu: 'Next Up turn-in (old $6 plan)' };
+const PATH_NEED = { trade: 'Old phone paid off', nua: 'About a third paid off, +$10/mo', nu: 'About half paid off' };
+const intOf = (id, def) => { const el = $(id), n = el ? parseInt(el.value, 10) : NaN; return Number.isFinite(n) ? n : def; };
+const paidPct = () => intOf('up-paid', 100);
+const keepYears = () => intOf('up-keep', 6);
+let lastRoll = null;
+
+// The plan tier that earns the credit on the first upgraded line (best plan first), or null when the plan doesn't qualify.
+function mathTier(counts, isBiz) {
+  const mode = $('trade-plan') ? $('trade-plan').value : 'auto';
+  if (mode === 'none') return null;
+  if (mode !== 'auto') return mode;
+  return planTierList(counts, isBiz)[0] || 'V';
+}
+
+// A new phone every `years` years on Next Up Anytime. The old phone is worth ROLL_TIV[years] when it is turned in.
+function rollCost(phone, tier, years, withCredit) {
+  const retail = phonePrice(phone), months = years * 12;
+  let credit = 0;
+  if (withCredit && tier) { const r = creditFor(phone, tier, ROLL_TIV[years], 'nua'); if (!r.why) credit = r.credit; }
+  const net = Math.max(0, retail - credit) / 36;
+  const total = net * months + NUA_FEE * months + retail * SALES_TAX;
+  return { years, credit, total, mo: total / months };
+}
+// One phone kept `years` years on the installment. The next phone's credit comes from this old phone's low bracket, as a paid-off trade-in.
+function keepCost(phone, tier, years, withCredit) {
+  const retail = phonePrice(phone), months = years * 12;
+  let credit = 0;
+  if (withCredit && tier) { const r = creditFor(phone, tier, ROLL_TIV[3], 'trade'); if (!r.why) credit = r.credit; }
+  const total = retail * (1 + SALES_TAX) - credit;
+  return { years, credit, total, mo: total / months };
+}
+
+// What waiting cost: the credit one bracket up and at the top for the same phone and plan. null when the credit does not move with value.
+function nextTierCredit(phone, tier, tiv, path) {
+  const g = offerGroup(phone);
+  if (!g || !tier || path === 'nu' || (path === 'trade' && !g.any)) return null;
+  const rows = g[tier], retail = phonePrice(phone), cap = (c) => Math.min(c, retail);
+  const i = rows.findIndex((r) => tiv >= r[0]);
+  const now = i === -1 ? 0 : cap(rows[i][1]);
+  if (i === 0) return { top: true, now, floor: rows[0][0] };
+  const up1 = rows[(i === -1 ? rows.length : i) - 1];
+  return { top: false, now, next: { floor: up1[0], credit: cap(up1[1]) }, best: { floor: rows[0][0], credit: cap(rows[0][1]) } };
+}
+
+function upgradeMath(counts, isBiz) {
+  const phone = S.phone;
+  if (!phone || !phonePrice(phone)) return null;
+  const tier = mathTier(counts, isBiz), K = keepYears();
+  const keep = keepCost(phone, tier, K, true), keep0 = keepCost(phone, tier, K, false);
+  const rolls = [1, 2, 3].map((y) => ({ r: rollCost(phone, tier, y, true), r0: rollCost(phone, tier, y, false) }));
+  let best = rolls[0];
+  rolls.forEach((x) => { if (x.r.mo < best.r.mo - 1e-9) best = x; });
+  return { phone, tier, K, keep, keep0, rolls, best, creditsOn: !!tier && !!offerGroup(phone) };
+}
+
+// The 60 to 70% rule from the Next Up page, with what each path needs.
+function fitAdvice(path, paid) {
+  if (path === 'trade') return paid < 100 ? 'A trade-in needs the old phone paid off. A Next Up turn-in needs Next Up on the old phone.' : '';
+  const need = path === 'nu' ? 50 : 33;
+  let t = paid < need ? `The old phone needs about ${need}% paid off for this upgrade, so the customer pays it up to that first. ` : '';
+  if (paid >= 100) t += 'It is paid off, so a trade-in is also on the table: compare the credits.';
+  else if (paid > 70) t += `At about ${paid}% paid off, paying off the rest and trading in usually fits better (AT&T: over 60 to 70% paid favors a trade-in).`;
+  else if (paid < 60) t += `At about ${paid}% paid off, the turn-in usually fits better (AT&T: under 60 to 70% paid favors Next Up).`;
+  else t += `At about ${paid}% paid off it sits on the 60 to 70% line, so compare the credits.`;
+  return t;
+}
+
+function fitRows(up) {
+  if (!S.phone || up.tN < 1 || !up.lines[0]) return [];
+  const tier = up.lines[0].tier;
+  return (up.path === 'trade' ? ['trade'] : [up.path, 'trade']).map((p) => {
+    const tl = tradeLine(1, p);
+    const res = !tl ? { why: 'nophone' } : ((p === 'nu' && tl.damaged) ? { why: 'damaged' } : creditFor(S.phone, tier, tl.tiv, p));
+    const mo = res.why ? 0 : res.mo;
+    return { p, tl, res, mo, fee: (p === 'nua' || up.addNua) ? NUA_FEE : 0, net: Math.max(0, up.retail / 36 - mo), on: p === up.path, tier };
+  });
+}
+
+function waitText(row, forCustomer) {
+  if (!row || !row.tl) return '';
+  const model = row.tl.model, nt = nextTierCredit(S.phone, row.tier, row.tl.tiv, row.p);
+  if (!nt) return (row.p === 'nu' && !forCustomer) ? 'This credit is flat, so it does not change with the phone\'s value.' : '';
+  if (nt.top) return forCustomer
+    ? `Your ${model} is in the top bracket today, so your credit is ${dollars(nt.now)}, as high as this plan pays. The credit drops as a phone ages.`
+    : `${model} is already in the top bracket (${dollars(nt.floor)}+ turn-in): ${dollars(nt.now)} is as much as this plan pays. The credit only drops as the phone ages.`;
+  const gap = nt.best.credit - nt.now;
+  if (gap <= 0) return '';
+  if (forCustomer) return `Your ${model} is worth about ${dollars(row.tl.tiv)} today, so your credit is ${nt.now ? dollars(nt.now) : 'nothing'}. A phone in the top bracket earns ${dollars(nt.best.credit)} on your plan. The credit is set by the phone's value, and that value falls every year.`;
+  const one = nt.next.credit !== nt.best.credit ? ` One bracket up (${dollars(nt.next.floor)}+) pays ${dollars(nt.next.credit)}.` : '';
+  return `${model} is worth about ${dollars(row.tl.tiv)} on the turn-in, so the credit is ${nt.now ? dollars(nt.now) : 'nothing'}.${one} The top bracket (${dollars(nt.best.floor)}+) pays ${dollars(nt.best.credit)} on this plan: ${dollars(gap)} more, or ${usd(gap / 36)}/mo over 36 months. That is what waiting cost.`;
+}
+
+function rollVerdict(m) {
+  const b = m.best, d = b.r.mo - m.keep.mo, yr = (n) => n + (n === 1 ? ' year' : ' years');
+  if (!m.creditsOn) return `No credits apply here (the phone or plan isn't on the sheet), so rolling every ${yr(b.r.years)} costs ${usd(b.r.mo)}/mo against ${usd(m.keep.mo)}/mo for keeping a phone ${yr(m.K)}. Keeping it is cheaper.`;
+  let t = `Rolling every ${yr(b.r.years)} is the cheapest way to roll at ${usd(b.r.mo)}/mo, ` + (d > 0.005 ? `${usd(d)} more than keeping one phone ${yr(m.K)} (${usd(m.keep.mo)}/mo)` : `${usd(-d)} less than keeping one phone ${yr(m.K)} (${usd(m.keep.mo)}/mo)`) + `, and the phone is never more than ${yr(b.r.years)} old.`;
+  const late = m.rolls[2];
+  if (b.r.years < 3 && late.r.mo > b.r.mo * 1.15) t += ` Wait until year 3 and the credit drops to ${dollars(late.r.credit)}, so the cost jumps to ${usd(late.r.mo)}/mo.` + (b.r.credit - late.r.credit > NUA_FEE * 12 ? ` Next Up Anytime costs ${dollars(NUA_FEE * 12)} a year, and waiting to year 3 costs ${dollars(b.r.credit - late.r.credit)} of credit.` : '');
+  const gone = b.r0.mo - m.keep0.mo;
+  if (gone > 0.005) t += ` With no credits it would be ${usd(b.r0.mo)}/mo against ${usd(m.keep0.mo)}/mo, so the credits are what make rolling work.`;
+  return t;
+}
+
+function paintUpgrade(up, counts, isBiz) {
+  const sec = $('sec-upgrade');
+  if (!sec) return;
+  const m = upgradeMath(counts, isBiz);
+  lastRoll = m;
+  sec.hidden = !m;
+  const cs = $('cs-roll');
+  if (!m) { if (cs) cs.hidden = true; return; }
+  const yr = (n) => n + (n === 1 ? ' year' : ' years');
+
+  // 1. which offer fits
+  const rows = fitRows(up);
+  let fit = '';
+  if (rows.length) {
+    const cell = (r) => r.res.why ? `<td><small>${esc(WHY_SHORT[r.res.why] || 'No credit')}</small></td><td>–</td>` : `<td>${dollars(r.res.credit)}</td><td>${usd(r.mo)}</td>`;
+    fit = `<h3 class="up-h">Which offer fits ${esc(rows[0].tl.model)}</h3><div class="up-scroll"><table class="up-table"><thead><tr><th>Offer</th><th>Credit</th><th>Credit per month</th><th>New phone per month</th></tr></thead><tbody>`
+      + rows.map((r) => `<tr class="${r.on ? 'on' : ''}"><td>${esc(PATH_LABEL[r.p])}<small>${esc(PATH_NEED[r.p])}</small></td>${cell(r)}<td>${usd(r.net + r.fee)}${r.fee ? '<small>includes $' + r.fee + ' Next Up Anytime</small>' : ''}</td></tr>`).join('')
+      + '</tbody></table></div>';
+    const adv = fitAdvice(up.path, paidPct());
+    if (adv) fit += `<p class="up-fine">${esc(adv)}</p>`;
+  }
+  setHTML($('up-fit'), fit);
+  const on = rows.find((r) => r.on), wt = waitText(on, false);
+  setHTML($('up-wait'), wt ? `<p class="up-wait">${esc(wt)}</p>` : '');
+
+  // 2. keep it or roll it
+  const cr = (c) => c ? dollars(c) : 'None';
+  let roll = `<h3 class="up-h">Keep it or roll it: monthly cost of the phone</h3><div class="up-scroll"><table class="up-table"><thead><tr><th>Plan</th><th>Next credit</th><th>Per month</th><th>No credits</th></tr></thead><tbody>`
+    + `<tr><td>Keep one phone ${yr(m.K)}<small>Paid over 36 months, then no payment.</small></td><td>${cr(m.keep.credit)}</td><td>${usd(m.keep.mo)}</td><td>${usd(m.keep0.mo)}</td></tr>`
+    + m.rolls.map((x) => `<tr class="${x === m.best ? 'best' : ''}"><td>New phone every ${yr(x.r.years)}<small>Next Up Anytime, +$${NUA_FEE}/mo${x === m.best ? '. Cheapest roll.' : ''}</small></td><td>${cr(x.r.credit)}</td><td>${usd(x.r.mo)}</td><td>${usd(x.r0.mo)}</td></tr>`).join('')
+    + '</tbody></table></div>';
+  setHTML($('up-roll'), roll);
+  $('up-verdict').textContent = rollVerdict(m);
+  $('up-fine').textContent = `${m.phone} at ${usd(phonePrice(m.phone))}. Monthly cost includes the Next Up Anytime fee and the 7% sales tax paid at the register, spread over the cycle. Assumes the old phone is worth about $${ROLL_TIV[1]}, $${ROLL_TIV[2]} and $${ROLL_TIV[3]} at 1, 2 and 3 years (one iPhone bracket per year), so check OPUS for the real value. Credits are the 11/20/2026 sheet and change often. Next Up Anytime needs at least a third of the new phone paid before the first upgrade.`;
+
+  // 3. Customer View: only when the rep turns it on
+  if (cs) {
+    const show = $('roll-show') && $('roll-show').checked;
+    cs.hidden = !show;
+    if (show) {
+      const wc = waitText(on, true);
+      $('cs-roll-wait').textContent = wc || "A phone's trade-in credit is set by its value when you turn it in, and that value falls as the phone ages.";
+      setHTML($('cs-roll-table'), `<thead><tr><th>Plan</th><th>About per month</th></tr></thead><tbody><tr><td>Keep a phone ${yr(m.K)}</td><td>${usd(m.keep.mo)}</td></tr><tr class="best"><td>New phone every ${yr(m.best.r.years)} with Next Up Anytime<small>$${NUA_FEE}/mo per phone</small></td><td>${usd(m.best.r.mo)}</td></tr></tbody>`);
+      $('cs-roll-fine').textContent = 'Monthly figures include sales tax. Credits come from the current offer and can change.';
+    }
+  }
 }
 
 /* ============================== SCOPE / PLAN CONTROLS ============================== */
@@ -1657,7 +2130,7 @@ function syncHardwareLedger() {
   const row = (icon, label, value, kind) =>
     `<div class="hw-item"><span>${icon} <b>${label}:</b> ${value}</span><button type="button" class="btn hw-remove" data-action="remove-hw" data-hw="${kind}">Remove</button></div>`;
   const rows = [];
-  if (S.phone) rows.push(row('📱', 'Phone', esc(S.phone), 'phone'));
+  if (S.phone) rows.push(row('📱', 'Phone', esc(S.phone) + (upgradePhones() > 1 ? ' × ' + upgradePhones() : ''), 'phone'));
   if (S.tablet) rows.push(row('📱', 'Tablet', esc(S.tablet), 'tablet'));
   if (S.watch) rows.push(row('⌚', 'Smartwatch', esc(S.watch), 'watch'));
   if (S.aip > 0) rows.push(row('🛍️', '12-Mo Accessory Plan', `$${money(S.aip)} ($${money(S.aip / 12)}/mo)`, 'aip'));
@@ -1682,6 +2155,7 @@ function renderSteppers() {
       <div>
         <div class="counter-title">${t.icon} ${t.name}</div>
         <div class="counter-desc">${t.step}</div>
+        <div class="counter-price" id="cprice-${t.key}"></div>
       </div>
       <div class="counter-controls">
         <button type="button" class="btn-circle" data-action="change-count" data-type="${t.key}" data-delta="-1" aria-label="Remove a ${noun} line">-</button>
@@ -1801,6 +2275,7 @@ function syncSegmentUI() {
        <option value="ap5">Credit Card ($5/L off)</option>
        <option value="ap0">No AutoPay ($0 off)</option>`;
   setSelect('curr-autopay', curAp);
+  buildBBOptions();
 
   // The plan tiers differ by segment, so rebuild the line-count list and the steppers.
   const n = setLineOptions(maxLines(), $('curr-lines').value);
@@ -1831,6 +2306,57 @@ function togglePres() {
   btn.textContent = on ? '👁️ Customer View: ON' : '👁️ Customer View: OFF';
   btn.classList.toggle('active', on);
   btn.setAttribute('aria-pressed', String(on));
+}
+
+/* ============================== ACCOUNT LEAK AUDIT ============================== */
+// Add-ons the customer pays for and does not use. Each has a dropdown for how many are being dropped, and the monthly total is
+// added to "today" (Audit Harvest). price is per item per month; biz is the Business price when it differs.
+const AUDIT_MAX = 10;
+const AUDIT_GROUPS = { dev: 'Lines and devices', prot: 'Protection', oth: 'Other add-ons' };
+const AUDIT_ITEMS = [
+  { k: 'watch', id: 'audit-watch-unused', icon: '⌚', name: 'Watch line', price: 10.99, biz: 10.00, g: 'dev' },
+  { k: 'watchp', id: 'audit-watchp', icon: '⌚', name: 'Watch on Premium 2.0 (50% off)', nameBiz: 'Watch on Premium 3.0 (50% off)', price: 5.50, biz: 5.00, g: 'dev' },
+  { k: 'tab', id: 'audit-tab-unused', icon: '📱', name: 'Tablet line', price: 20.99, biz: 20.00, g: 'dev' },
+  { k: 'tabp', id: 'audit-tabp', icon: '📱', name: 'Tablet on Premium 2.0 (50% off)', nameBiz: 'Tablet on Premium 3.0 (50% off)', price: 10.50, biz: 10.00, g: 'dev' },
+  { k: 'nua', id: 'audit-nua-drop', icon: '🔄', name: 'Next Up', price: 10.00, g: 'dev' },
+  { k: 'p899', id: 'audit-p899', icon: '🛡️', name: 'Protection', price: 8.99, g: 'prot' },
+  { k: 'p16', id: 'audit-p16', icon: '🛡️', name: 'Protection', price: 16.00, g: 'prot' },
+  { k: 'p19', id: 'audit-p19', icon: '🛡️', name: 'Protection', price: 19.00, g: 'prot' },
+  { k: 'p25', id: 'audit-p25', icon: '🛡️', name: 'Protection', price: 25.00, g: 'prot' },
+  { k: 'g50', id: 'audit-g50', icon: '🛡️', name: 'Group protection', price: 50.00, g: 'prot' },
+  { k: 'g55', id: 'audit-g55', icon: '🛡️', name: 'Group protection', price: 55.00, g: 'prot' },
+  { k: 'htp', id: 'audit-htp', icon: '🏠', name: 'HomeTech (HTP)', price: 25.00, g: 'oth' },
+  { k: 'road', id: 'audit-road', icon: '🚗', name: 'Roadside assist', price: 2.99, g: 'oth' },
+  { k: 'intl', id: 'audit-intl', icon: '🌍', name: 'International calling', price: 15.00, g: 'oth' },
+  { k: 'cloudu', id: 'audit-cloudu', icon: '☁️', name: 'AT&T Cloud, unlimited', price: 9.99, g: 'oth' },
+  { k: 'cloud5', id: 'audit-cloud5', icon: '☁️', name: 'AT&T Cloud, 500GB', price: 4.99, g: 'oth' }
+];
+const auditUnit = (it, isBiz) => (isBiz && it.biz != null ? it.biz : it.price);
+const auditLabel = (it, isBiz) => (isBiz && it.nameBiz ? it.nameBiz : it.name);
+function auditCount(k) {
+  const it = AUDIT_ITEMS.find((x) => x.k === k), el = it && $(it.id), n = el ? parseInt(el.value, 10) : 0;
+  return n > 0 ? Math.min(n, AUDIT_MAX) : 0;
+}
+const auditHarvest = (isBiz) => round2(AUDIT_ITEMS.reduce((a, it) => a + auditCount(it.k) * auditUnit(it, isBiz), 0));
+const auditSnapshot = () => { const o = {}; AUDIT_ITEMS.forEach((it) => { const n = auditCount(it.k); if (n) o[it.k] = n; }); return o; };
+function buildAuditTray() {
+  const box = $('audit-grid');
+  if (!box) return;
+  const opts = Array.from({ length: AUDIT_MAX + 1 }, (_, n) => `<option value="${n}">${n}</option>`).join('');
+  const devNote = '<div class="audit-note"><span class="cons-only">A watch or tablet on Premium 2.0 is 50% off, so dropping one saves half. Use the Premium rows for those lines.</span><span class="biz-only">Premium 3.0 takes 50% off one tablet or wearable per line, and Ultimate 3.0 includes them (nothing to drop). Use the Premium rows for those lines.</span></div>';
+  box.innerHTML = Object.keys(AUDIT_GROUPS).map((g) => `<div class="audit-group">${AUDIT_GROUPS[g]}</div>${g === 'dev' ? devNote : ''}<div class="grid-3 grid-tight">`
+    + AUDIT_ITEMS.filter((it) => it.g === g).map((it) => `<div class="audit-item" id="audit-tile-${it.k}"><span class="audit-left"><span class="audit-name" id="audit-name-${it.k}">${it.icon} ${esc(it.name)}, $${money(it.price)}</span><span class="audit-amt" id="audit-amt-${it.k}"></span></span><select id="${it.id}" class="audit-qty" data-change="calc" aria-label="Number of ${esc(it.name)} at $${money(it.price)} to drop">${opts}</select></div>`).join('')
+    + '</div>').join('');
+}
+function paintAudit(isBiz) {
+  AUDIT_ITEMS.forEach((it) => {
+    const n = auditCount(it.k), u = auditUnit(it, isBiz), nm = $('audit-name-' + it.k), amt = $('audit-amt-' + it.k), tile = $('audit-tile-' + it.k);
+    if (nm) nm.textContent = `${it.icon} ${auditLabel(it, isBiz)}, $${money(u)}`;
+    const sel = $(it.id);
+    if (sel) sel.setAttribute('aria-label', `Number of ${auditLabel(it, isBiz)} at $${money(u)} to drop`);
+    if (amt) amt.textContent = n > 0 ? `+$${money(round2(n * u))}/mo` : '';
+    if (tile) tile.classList.toggle('on', n > 0);
+  });
 }
 
 /* ============================== CALCULATION ENGINE ============================== */
@@ -1963,6 +2489,26 @@ function updateCustomerSummary(c) {
   $('cs-first-sub').textContent = (c.firstBill < 0 ? 'A credit applies to this bill. ' : '') + `Then $${money(c.newTotal)} a month.`;
 }
 
+// One short "why this plan" line written from this customer's answers: lines, hotspot need, bill, name, military discount.
+function planPitch(k, x) {
+  const n = x.n, forLines = n === 1 ? 'this line' : `all ${n} lines`;
+  const rest = n - 1, restTxt = `${rest} other line${rest === 1 ? '' : 's'}`;
+  const fits = {
+    val: x.hs ? 'Lowest price, but only 3GB of hotspot, so it will not cover the hotspot need.' : `Lowest price for ${forLines}, with 3GB of hotspot.`,
+    ext: x.hs ? 'Covers the hotspot need with 50GB, a step up from Value.' : 'Priority data and 50GB of hotspot, a step up from Value.',
+    mix: x.hs ? `Premium goes on the lead line for the hotspot; the ${restTxt} stay${rest === 1 ? 's' : ''} on Value.` : `Premium (100GB hotspot, 4K video) on the busiest line; the ${restTxt} stay${rest === 1 ? 's' : ''} on Value.`,
+    prem: `Priority data, 100GB of hotspot and 4K video on ${n === 1 ? 'the line' : `all ${n} lines`}.`,
+    std: x.hs ? 'Lowest price, but only 5GB of hotspot, so it will not cover the hotspot need.' : `Lowest price for ${forLines}: 5GB of premium data and 5GB of hotspot each.`,
+    adv: x.hs ? 'Covers the hotspot need with 100GB of hotspot and unlimited premium data.' : 'Unlimited premium data and 100GB of hotspot, a step up from Standard.',
+    bprem: x.hs ? 'Turbo for Business and 300GB of hotspot cover the hotspot need.' : 'Turbo for Business, 300GB of hotspot and half off a tablet or watch per line.',
+    ult: 'Unlimited hotspot, plus a tablet and a wearable plan included on every line.'
+  };
+  let t = (x.sugg && x.name ? `For ${x.name}: ` : '') + (fits[k] || '');
+  if (n > 1) t += x.bill > 0 ? ` $${money(round2(x.cost / n))} a line, against $${money(round2(x.bill / n))} a line on today's bill.` : ` $${money(round2(x.cost / n))} a line on average.`;
+  if (x.mil) t += ' Military discount included.';
+  return t;
+}
+
 function runCalc() {
   calcQueued = false;
   const isBiz = S.segment === 'business';
@@ -1971,9 +2517,8 @@ function runCalc() {
   const totalLines = Math.max(1, sum(counts));
 
   // Leak audit harvest
-  const harvest = ($('audit-watch-unused').checked ? (isBiz ? 10.00 : 10.99) : 0)
-                + ($('audit-tab-unused').checked ? (isBiz ? 20.00 : 20.99) : 0)
-                + ($('audit-nua-drop').checked ? 10.00 : 0);
+  const harvest = auditHarvest(isBiz);
+  paintAudit(isBiz);
   const harvestBadge = $('baseline-harvest-badge');
   harvestBadge.hidden = !(harvest > 0);
   harvestBadge.textContent = `Audit Harvest: +$${money(harvest)}/mo`;
@@ -1988,52 +2533,64 @@ function runCalc() {
   const wirelessBase = round2(tierKeys().reduce((a, k) => a + counts[k] * rate[k], 0));
   const margin = round2(baseline - wirelessBase);
 
-  // Trade credits
-  const tCount = $('toggle-has-tradeins').checked ? (parseInt($('trade-lines-count').value, 10) || 0) : 0;
-  const ayac = isAyac();
-  let tradeCredits = 0;
-  for (let t = 1; t <= tCount; t++) {
-    const line = tradeLine(t, ayac);
-    if (line) tradeCredits += line.tier.credit;
-  }
+  // Trade-in / turn-in credits: by new phone, plan tier and turn-in value
+  const up = computeUpgrade(counts, isBiz);
+  const tradeCredits = up.creditMo;
   $('trade-pool-badge').textContent = `Total Trade Credits: -$${money(tradeCredits)}/mo`;
+  paintTradeCards(up);
+  paintUpgrade(up, counts, isBiz);
 
   // Plan recommendation cards
   const premRate = rate.prem, extRate = rate.extra, valRate = rate.val; // consumer tiers (undefined for business)
+  // Each card carries its per-plan numbers (mix: how many lines on which plan, at what price) and a pitch key.
+  const mixRow = (key, n, r) => { const t = tiersFor(S.segment).find((x) => x.key === key); return { icon: t.icon, label: t.noun || t.short, n, rate: r }; };
   const planOptions = isBiz ? BIZ_PLANS.map((p) => ({
-    title: `${p.icon} ${p.name}`, cost: round2(totalLines * rate[p.key]), desc: p.desc, tag: p.tag, cls: p.cls,
+    k: p.key === 'prem' ? 'bprem' : p.key, mix: [mixRow(p.key, totalLines, rate[p.key])],
+    title: `${p.icon} ${p.name}`, cost: round2(totalLines * rate[p.key]), tag: p.tag, cls: p.cls,
     on: counts[p.key] === totalLines
   })) : (totalLines === 1) ? [
-    { title: '🐢 Value Plus 2.0', cost: valRate, desc: 'Essential unlimited data at our lowest single-line price point.', tag: '💰 Max Savings', cls: 'rec-card-val' },
-    { title: '🐇 Unlimited Extra 2.0', cost: extRate, desc: '100GB priority data &amp; 50GB hotspot tethering.', tag: '⚡ Most Popular', cls: 'rec-card-ext' },
-    { title: '🐆 Unlimited Premium 2.0', cost: premRate, desc: 'Fast-track QCI-8 data • 100GB hotspot • 4K UHD video.', tag: '👑 Peak Tier', cls: 'rec-card-prem' }
+    { k: 'val', mix: [mixRow('val', 1, valRate)], title: '🐢 Value Plus 2.0', cost: valRate, tag: '💰 Max Savings', cls: 'rec-card-val' },
+    { k: 'ext', mix: [mixRow('extra', 1, extRate)], title: '🐇 Unlimited Extra 2.0', cost: extRate, tag: '⚡ Most Popular', cls: 'rec-card-ext' },
+    { k: 'prem', mix: [mixRow('prem', 1, premRate)], title: '🐆 Unlimited Premium 2.0', cost: premRate, tag: '👑 Peak Tier', cls: 'rec-card-prem' }
   ] : [
-    { title: '🐢 All Value Plus 2.0', cost: round2(totalLines * valRate), desc: 'Core unlimited access across all lines.', tag: '💰 Max Budget', cls: 'rec-card-val' },
-    { title: '🐆 1x Prem + 🐢 Crew Mix', cost: round2(premRate + (totalLines - 1) * valRate), desc: 'Lead line priority, crew on value.', tag: '⚡ High Value', cls: 'rec-card-ext' },
-    { title: '🐆 All-Cheetah Premium', cost: round2(totalLines * premRate), desc: 'Unlimited fast-track QCI-8 data on all devices.', tag: '👑 Zero Slowdown', cls: 'rec-card-prem' }
+    { k: 'val', mix: [mixRow('val', totalLines, valRate)], title: '🐢 All Value Plus 2.0', cost: round2(totalLines * valRate), tag: '💰 Max Budget', cls: 'rec-card-val' },
+    { k: 'mix', mix: [mixRow('prem', 1, premRate), mixRow('val', totalLines - 1, valRate)], title: '🐆 1x Prem + 🐢 Crew Mix', cost: round2(premRate + (totalLines - 1) * valRate), tag: '⚡ High Value', cls: 'rec-card-ext' },
+    { k: 'prem', mix: [mixRow('prem', totalLines, premRate)], title: '🐆 All-Cheetah Premium', cost: round2(totalLines * premRate), tag: '👑 Zero Slowdown', cls: 'rec-card-prem' }
   ];
+  // Live price on each stepper row (rep view): per line, and the line total for the lines on that plan.
+  tierKeys().forEach((k) => {
+    const el = $('cprice-' + k);
+    if (!el) return;
+    const c = counts[k] || 0;
+    const txt = c > 0 ? `${c} × $${money(rate[k])} = $${money(round2(c * rate[k]))}/mo` : `$${money(rate[k])} a line`;
+    if (el.textContent !== txt) el.textContent = txt;
+  });
   // "Suggested" = the best plan that still saves money vs. the current bill; the middle option until a bill is entered.
   let recIdx = 1;
   if (bill > 0) { recIdx = 0; planOptions.forEach((o, i) => { if (o.cost <= baseline) recIdx = i; }); }
+  const pitchCtx = { isBiz, n: totalLines, bill, name: custName(), hs: $('check-hotspot').checked, mil: !isBiz && disc === 'apprec_mil' };
   setHTML($('plan-cards-container'), planOptions.map((opt, c) => {
     const saves = round2(baseline - opt.cost);
     const selected = isBiz ? opt.on : c === S.planIndex;
     const saveText = bill > 0 ? (saves >= 0 ? `Saves $${money(saves)}/mo` : `+$${money(Math.abs(saves))}/mo`) : 'Select to configure';
+    const mix = opt.mix.filter((m) => m.n > 0).map((m) => `<span class="rc-mix-row"><span>${m.n} × ${m.icon} ${esc(m.label)}</span><span><small>$${money(m.rate)} each</small> $${money(round2(m.n * m.rate))}</span></span>`).join('');
+    const pitch = planPitch(opt.k, Object.assign({ cost: opt.cost, sugg: c === recIdx }, pitchCtx));
     return `<button type="button" class="rec-card ${opt.cls}${selected ? ' selected-plan' : ''}" data-action="select-plan" data-idx="${c}" aria-pressed="${selected}">
       ${c === recIdx ? '<span class="rc-flag" title="Best plan that still saves money vs. the current bill">⭐ Suggested</span>' : ''}
       <span>
         <span class="rc-head"><span class="rc-title">${opt.title}</span><span class="plan-badge-pill">${opt.tag}</span></span>
         <span class="rc-price">$${money(opt.cost)}/mo</span>
         <span class="rc-save">${saveText}</span>
+        <span class="rc-mix">${mix}</span>
       </span>
-      <span class="rc-desc">${opt.desc}</span>
+      <span class="rc-desc rc-pitch">${esc(pitch)}</span>
     </button>`;
   }).join(''));
 
   // Hardware, protection, add-ons
-  const phoneRetail = S.phone ? ((DEVICES.find((d) => d[1] === S.phone) || [])[0] || 899.00) : 0;
-  const netPhoneInstallment = S.phone ? Math.max(0, (phoneRetail / 36) - (tradeCredits > 0 ? 27.78 : 0)) : 0;
-  const phoneTaxPOS = phoneRetail * 0.07;
+  const phoneRetail = S.phone ? ((DEVICES.find((d) => d[1] === S.phone) || [])[0] || 929.99) : 0;
+  const netPhoneInstallment = up.phoneMo;
+  const phoneTaxPOS = phoneRetail * 0.07 * up.n;
   const conn = connectedMonthly(counts, !!S.tablet, !!S.watch);
   const tabletMonthly = conn.tablet;
   const tabletTaxPOS = S.tablet ? (349.00 * 0.07) : 0;
@@ -2043,9 +2600,13 @@ function runCalc() {
   const aipTaxPOS = S.aip * 0.07;
   const protMonthly = (S.prot.pa1 ? 17.00 : 0) + (S.prot.pa4 ? 50.00 : 0) + (S.prot.htp ? 25.00 : 0);
   const dtvMonthly = $('scope-tv').classList.contains('active') ? 79.99 : 0;
+  const bb = bbState();
+  const bbMonthly = bb.monthly;
 
-  const totalHousehold = round2(wirelessBase + netPhoneInstallment + tabletMonthly + watchMonthly + aipMonthly + protMonthly + dtvMonthly);
+  const totalHousehold = round2(wirelessBase + netPhoneInstallment + up.nuaMo + tabletMonthly + watchMonthly + aipMonthly + protMonthly + dtvMonthly + bbMonthly);
   const ongoingSavings = round2(baseline - totalHousehold);
+  paintBroadband(bb, bill > 0, ongoingSavings);
+  $('pool-badge-devices').textContent = `Drawdown: $${money(protMonthly)}/mo`;
   $('sum-new-total').textContent = `$${money(totalHousehold)}/mo`;
   $('wireless-pool').textContent = `Base Plan: $${money(wirelessBase)}/mo`;
 
@@ -2071,8 +2632,8 @@ function runCalc() {
   const opps = [];
   const bbPromoCost = 35.00;
   // Already has Fiber / Internet Air: that idea is spent, so the list leads with the voice line.
-  const hasBB = !isBiz && disc === 'fiber';
-  if (!hasBB && ($('scope-bb').classList.contains('active') || margin >= bbPromoCost || showAll)) {
+  const hasBB = hasBroadband(), noBB = $('bb-status').value === 'no';
+  if (!hasBB && bbMonthly === 0 && ($('scope-bb').classList.contains('active') || margin >= bbPromoCost || showAll || (noBB && margin >= 0))) {
     opps.push(isBiz
       ? oppCard({ cls: 'badge-platinum', title: '💎 PLATINUM: AT&amp;T Business Fiber / Internet Air', price: `+$${money(bbPromoCost)}/mo`, desc: 'Business broadband: plan savings can absorb a Business Fiber or Internet Air line. Confirm service and pricing at the address.', btn: '🌐 Attach Broadband (Platinum)', attach: 'broadband' })
       : oppCard({ cls: 'badge-platinum', title: '💎 PLATINUM: AT&amp;T Fiber / Internet Air', price: `+$${money(bbPromoCost)}/mo (w/ All-In 20% Off)`, desc: 'Broadband Convergence: Plan savings absorb Gigabit Home Fiber or 5G Home Air, unlocking 20% off wireless!', btn: '🌐 Attach Broadband (Platinum)', attach: 'broadband' }));
@@ -2112,6 +2673,7 @@ function runCalc() {
   else if (margin < 0) oppNote = `This plan is $${money(Math.abs(margin))}/mo over the current bill, so there's no room to add yet. Try a lower plan.`;
   else if (opps.length === 0) oppNote = "The savings don't cover any add-ons yet.";
   if (hasBB) oppNote = (oppNote ? oppNote + ' ' : '') + 'They already have Fiber / Internet Air, so that idea is skipped.';
+  else if (noBB) oppNote = (oppNote ? oppNote + ' ' : '') + 'No Fiber / Internet Air yet, so lead with it' + (isBiz ? '.' : ': it unlocks 20% off wireless.');
   const noteEl = $('reinvest-note');
   noteEl.textContent = oppNote;
   noteEl.hidden = !oppNote;
@@ -2139,7 +2701,7 @@ function runCalc() {
   const prorationRatio = round2(daysRemaining / 30);
   const proratedAdj = round2((totalHousehold - bill) * prorationRatio);
   const feesWaived = $('check-waived-fees').checked;
-  const phoneCount = S.phone ? 1 : 0;
+  const phoneCount = up.n;
   const feesOnBill = (!feesWaived && feeHandling === 'bill') ? phoneCount * 35.00 : 0;
   const firstBill = round2(totalHousehold + proratedAdj + feesOnBill);
 
@@ -2167,7 +2729,9 @@ function runCalc() {
     ? `AT&T Business Quote: ${BIZ_PLANS.filter((p) => counts[p.key] > 0).map((p) => `${counts[p.key]}x ${p.short}`).join(', ')}. Total Monthly: $${money(totalHousehold)}/mo (w/ AutoPay).\n`
     : `AT&T Quote: ${totalLines} Voice Line(s). Total Monthly: $${money(totalHousehold)}/mo (w/ AutoPay).\n`);
   if (ongoingSavings > 0) sms += `• Ongoing Savings: $${money(ongoingSavings)}/mo vs prior bill!\n`;
-  if (tradeCredits > 0) sms += `• Trade-In Credits: -$${money(tradeCredits)}/mo in bill credits applied.\n`;
+  if (tradeCredits > 0) sms += `• ${up.path === 'nu' ? 'Next Up Upgrade' : 'Trade-In'} Credits: -$${money(tradeCredits)}/mo in bill credits applied.\n`;
+  if (up.nuaMo > 0) sms += `• Next Up Anytime: $${money(up.nuaMo)}/mo (included in your total).\n`;
+  if (bbMonthly > 0) sms += `• ${bb.opt.n.replace(' (type the price)', '')}: $${money(bbMonthly)}/mo (included in your total).\n`;
   sms += `• First Bill Estimate: ~${usd(firstBill)} (includes ${daysRemaining} days proration), then stabilizes to $${money(totalHousehold)}/mo.\n`;
   sms += `• Due Today at Register: $${isBiz ? '0.00 (Billed to Account)' : money(totalDuePOS)}.\nQuestions? Stop in-store to finalize!`;
   $('sms-text').value = sms;
@@ -2176,7 +2740,8 @@ function runCalc() {
 
   const items = [];
   tiersFor(S.segment).forEach((t) => { const n = counts[t.key]; if (n > 0) items.push({ t: `${n} × ${esc(t.name)}`, s: esc(t.step), p: round2(n * rate[t.key]) }); });
-  if (S.phone) items.push({ t: `📱 ${esc(S.phone)}`, s: tradeCredits > 0 ? 'With your trade-in credit' : '36-month installment', p: round2(netPhoneInstallment) });
+  if (S.phone) items.push({ t: `📱 ${up.n > 1 ? up.n + ' × ' : ''}${esc(S.phone)}`, s: tradeCredits > 0 ? (up.path === 'nu' ? 'With your Next Up upgrade credit' : 'With your trade-in credit') : '36-month installment', p: round2(netPhoneInstallment) });
+  if (up.nuaMo > 0) items.push({ t: '🔁 Next Up Anytime', s: `$${money(NUA_FEE)}/mo on each upgraded phone`, p: up.nuaMo });
   if (S.tablet) items.push({ t: '📱 Connected tablet', s: esc(S.tablet), p: tabletMonthly });
   if (S.watch) items.push({ t: '⌚ Connected watch', s: esc(S.watch), p: watchMonthly });
   if (S.aip > 0) items.push({ t: '🛍️ 12-month accessory plan', s: `$${money(S.aip)} total`, p: round2(aipMonthly) });
@@ -2184,6 +2749,7 @@ function runCalc() {
   if (S.prot.pa4) items.push({ t: '🛡️ Multi-device protection (PA4)', s: 'Up to 4 devices covered', p: 50 });
   if (S.prot.htp) items.push({ t: '🏠 HomeTech protection', s: 'Whole-home electronics', p: 25 });
   if (dtvMonthly > 0) items.push({ t: '📺 DIRECTV Stream', s: '', p: round2(dtvMonthly) });
+  if (bbMonthly > 0) items.push({ t: `🌐 AT&amp;T ${esc(bb.opt.n.replace(' (type the price)', ''))}`, s: bb.opt.list && round2(bb.price) === bb.opt.p ? `Promo price for 12 months, then $${money(bb.opt.list)}/mo` : 'Internet service', p: bbMonthly });
   const ctx = { bill, baseline, harvest, newTotal: totalHousehold, saveMo: ongoingSavings, firstBill, due: totalDuePOS, isBiz, items };
   updateTracker(ctx);
   updateCustomerSummary(ctx);
@@ -2200,6 +2766,54 @@ function runCalc() {
 /* ============================== SAVE / RESTORE ============================== */
 let saveTimer, resetting = false;
 
+// Fiber / Internet Air today: '' not asked, 'no', 'fiber' or 'air'. Consumer accounts that picked the Fiber discount count as having it.
+function hasBroadband() {
+  const el = $('bb-status'), st = el ? el.value : '';
+  return st === 'fiber' || st === 'air' || (st === '' && S.segment !== 'business' && $('curr-discount').value === 'fiber');
+}
+// Having Fiber / Air is what the 20% convergence discount is for, so keep the two in step.
+function syncBBStatus() {
+  const st = $('bb-status').value, d = $('curr-discount');
+  if (S.segment === 'business') return;
+  if ((st === 'fiber' || st === 'air') && d.value === 'none') setSelect('curr-discount', 'fiber');
+  else if (st === 'no' && d.value === 'fiber') setSelect('curr-discount', 'none');
+}
+// ---- Internet drawdown: the dropdown, its price box and what it adds to the quote
+const bbOpts = () => BB_OPTS[S.segment === 'business' ? 'business' : 'consumer'];
+const bbOpt = (k) => bbOpts().find((o) => o.k === k) || null;
+const bbDefaultPrice = (o) => (o && o.p != null ? money(o.p) : '');
+function buildBBOptions() {
+  const sel = $('bb-plan');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Not adding internet yet</option>' + bbOpts().map((o) => `<option value="${o.k}">${esc(o.n)}${o.p != null ? ` ($${money(o.p)}/mo)` : ''}</option>`).join('');
+  setSelect('bb-plan', cur);
+  if (!sel.value) $('bb-price').value = '';
+}
+// The chosen service and what it adds each month. It only counts while the internet box is open (the Fiber / Air scope is on).
+function bbState() {
+  const o = bbOpt($('bb-plan').value);
+  const raw = parseFloat($('bb-price').value);
+  const price = o && Number.isFinite(raw) ? round2(Math.min(1000, Math.max(0, raw))) : 0;
+  const on = !!o && $('scope-bb').classList.contains('active');
+  return { opt: o, price, monthly: on ? price : 0, on };
+}
+function paintBroadband(bb, hasBill, saveMo) {
+  $('pool-badge-broadband').textContent = `Drawdown: $${money(bb.monthly)}/mo`;
+  const o = bb.opt;
+  let txt = '', fine = '';
+  if (!o) txt = 'Pick the internet service the customer would add. Its price is counted in the new total.';
+  else if (!(bb.price > 0)) txt = 'Type the monthly price to count it in the quote.';
+  else {
+    txt = `${o.n.replace(' (type the price)', '')} adds $${money(bb.price)}/mo to the new total.`;
+    if (hasBill) txt += saveMo >= 0 ? ` With it, the quote still saves $${money(saveMo)}/mo against today's bill.` : ` With it, the quote is $${money(-saveMo)}/mo more than today's bill.`;
+    if (o.list && round2(bb.price) === o.p) fine = `Promo price for the first 12 months, then $${money(o.list)}/mo.`;
+    else if (o.note) fine = o.note;
+    fine += (fine ? ' ' : '') + 'Prices change by address and offer: confirm before quoting.';
+  }
+  const el = $('bb-note');
+  setHTML(el, esc(txt) + (fine ? `<span class="bb-fine">${esc(fine)}</span>` : ''));
+}
 // The customer's name: letters, spaces, apostrophes, hyphens and periods only, so it is safe in text, in a link and on the page.
 function cleanName(v) {
   return String(v == null ? '' : v).replace(/[^\p{L}\p{M}' .\-\u2019]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
@@ -2218,12 +2832,15 @@ function snapshot() {
     cm: $('check-commit').checked,
     d: $('curr-discount').value,
     ap: $('curr-autopay').value,
-    awu: $('audit-watch-unused').checked,
-    atu: $('audit-tab-unused').checked,
-    nuad: $('audit-nua-drop').checked,
+    au: auditSnapshot(),
     tht: $('toggle-has-tradeins').checked,
     tlc: $('trade-lines-count').value,
-    ay: $('check-ayac-promo').checked,
+    tp: $('trade-path').value,
+    tl: $('trade-plan').value,
+    upp: $('up-paid').value,
+    upk: $('up-keep').value,
+    ups: $('roll-show').checked,
+    una: $('up-nua').checked,
     tr: readTradeSelections(),
     bcd: $('bill-cut-day').value,
     fbt: $('fee-billing-target').value,
@@ -2239,7 +2856,10 @@ function snapshot() {
     aip: S.aip,
     prot: S.prot,
     cp: $('curr-legacy') ? $('curr-legacy').value : '',
-    nm: $('cust-name') ? cleanName($('cust-name').value) : ''
+    nm: $('cust-name') ? cleanName($('cust-name').value) : '',
+    bb: $('bb-status') ? $('bb-status').value : '',
+    bp: $('bb-plan').value,
+    bq: $('bb-price').value
   };
 }
 function saveNow() {
@@ -2284,21 +2904,35 @@ function restoreState() {
   if (!countsRestored) putCounts(defaultCounts(parseInt($('curr-lines').value, 10) || 1));
   setSelect('curr-discount', s.d);
   if (typeof s.nm === 'string' && $('cust-name')) $('cust-name').value = cleanName(s.nm);
+  setSelect('bb-status', s.bb);
+  setSelect('bb-plan', s.bp);
+  if ($('bb-plan').value) $('bb-price').value = (typeof s.bq === 'string' && /^\d{1,4}(\.\d{1,2})?$/.test(s.bq)) ? s.bq : bbDefaultPrice(bbOpt($('bb-plan').value));
   setSelect('curr-autopay', AP_LEGACY[s.ap] || s.ap);
   $('check-commit').checked = bool(s.cm);
-  $('audit-watch-unused').checked = bool(s.awu);
-  $('audit-tab-unused').checked = bool(s.atu);
-  $('audit-nua-drop').checked = bool(s.nuad);
+  // Add-ons being dropped: a count for each. Older links carried yes/no flags for the watch, the tablet and Next Up.
+  {
+    const au = (s.au && typeof s.au === 'object') ? s.au : {}, old = { watch: s.awu, tab: s.atu, nua: s.nuad };
+    AUDIT_ITEMS.forEach((it) => {
+      const n = parseInt(au[it.k] !== undefined ? au[it.k] : (old[it.k] === true ? 1 : undefined), 10);
+      setSelect(it.id, Number.isFinite(n) ? String(n) : undefined);
+    });
+  }
+
+  setSelect('up-paid', s.upp);
+  setSelect('up-keep', s.upk);
+  $('roll-show').checked = bool(s.ups);
+  $('up-nua').checked = bool(s.una);
 
   if (bool(s.tht)) {
     $('toggle-has-tradeins').checked = true;
     $('wrap-trade-inner').hidden = false;
     $('wrap-trade-count').hidden = false;
-    $('check-ayac-promo').checked = bool(s.ay);
+    setSelect('trade-path', s.tp);
+    setSelect('trade-plan', s.tl);
     setSelect('trade-lines-count', s.tlc);
     buildTradeCards();
     if (Array.isArray(s.tr)) {
-      applyTradeSelections(s.tr.slice(0, 4).map((t) => ({ m: (t && TRADES[toInt(t.m)]) ? String(toInt(t.m)) : '0', d: !!(t && t.d) })));
+      applyTradeSelections(s.tr.slice(0, 4).map((t) => ({ m: (t && TRADES[toInt(t.m)]) ? String(toInt(t.m)) : '0', d: !!(t && t.d), v: (t && typeof t.v === 'string' && /^\d{1,4}(\.\d{1,2})?$/.test(t.v)) ? t.v : '' })));
       syncAllTradeLines();
     }
   }
@@ -2372,10 +3006,13 @@ const changes = {
   calc: requestCalc,
   'trade-master': toggleTradeMaster,
   'trade-count': () => { buildTradeCards(); requestCalc(); },
-  'trade-ayac': () => { syncAllTradeLines(); requestCalc(); },
-  'trade-line': (el) => { updateTradeBadge(Number(el.dataset.line)); requestCalc(); },
+  'trade-opt': requestCalc,
+  'up-opt': requestCalc,
+  'trade-line': requestCalc,
   'set-lines': (el) => setLines(el.value),
   'legacy-plan': () => { syncLegacyNote(); requestCalc(); },
+  'bb-status': () => { syncBBStatus(); requestCalc(); },
+  'bb-plan': () => { $('bb-price').value = bbDefaultPrice(bbOpt($('bb-plan').value)); requestCalc(); },
   'hotspot-toggle': toggleHotspot,
   'hotspot-routing': applyHotspotRouting
 };
@@ -2452,7 +3089,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveN
 // A rule-based assistant that lives in the page; nothing is sent anywhere. It asks one question at a time, also understands
 // one typed sentence that answers several at once, and writes every answer into the same fields and buttons a rep would use,
 // so the quote re-rates after each answer exactly as if it had been typed into the form.
-const AG = { got: {}, cur: null, chips: [], sel: new Set(), has: new Set(), addLines: 0, pendingAdd: 0, tradeN: 0, started: false, finished: false, carry: null };
+const AG = { got: {}, cur: null, chips: [], sel: new Set(), has: new Set(), addLines: 0, pendingAdd: 0, tradeN: 0, up: null, started: false, finished: false, carry: null };
 const AG_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
 const AG_NW = Object.keys(AG_NUM).join('|');
 const AG_TENS = { ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
@@ -2544,6 +3181,7 @@ function agTradeCarry(t) {
   return [i >= 0 ? t.slice(i) : t, i > 0 ? t.slice(0, i) : ''].filter((s) => agQueryTokens(s).length);
 }
 function agTrade(t, cur) {
+  t = t.replace(/\bturn(?:s|ed|ing)?[- ]?ins?\b/g, 'trade in'); // a Next Up turn-in answers the same question
   if (/\b(no|not|without|nothing)\b[^.,;]{0,12}\btrad(?:e[ds]?|ing)[- ]?(?:ins?)?\b/.test(t)) { AG.carry = null; return 0; }
   if (/\btrad(?:e[ds]?|ing)\b/.test(t)) {
     const m = t.match(/\b(\d(?!\d)|one|two|three|four)\b\s*(?:phones?|devices?|lines?)?\s*(?:to |for |being |getting )?trad/)
@@ -2584,7 +3222,7 @@ function agPhoneModel(t) {
 // A price-list name such as "iPhone 12 Pro Max / 13" is several phones; each "/" part is read as its own alias,
 // borrowing the brand (and, for a bare "Max" or "FE", the model number) from the part before it.
 const AG_MODIFIER = new Set(['pro', 'max', 'plus', 'ultra', 'mini', 'xl', 'fe', 'air', 'se', 'e', 'xr', 'xs', 'base', '+', 'duo', 'lite']);
-const AG_KEEP = new Set(['iphone', 'galaxy', 'pixel', 'z', 'fold', 'flip', 's'].concat(Array.from(AG_MODIFIER)));
+const AG_KEEP = new Set(['iphone', 'galaxy', 'pixel', 'razr', 'z', 'fold', 'flip', 's'].concat(Array.from(AG_MODIFIER)));
 const AG_BRAND = { samsung: 'galaxy', apple: 'iphone', google: 'pixel' };
 const agModelTokens = (s) => agNorm(s).replace(/\bplus\b/g, '+').replace(/[-/]/g, ' ').replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2').replace(/\+/g, ' + ').split(' ').filter(Boolean);
 const agQueryTokens = (t) => Array.from(new Set(agModelTokens(t).map((w) => AG_BRAND[w] || w).filter((w) => /\d/.test(w) || AG_KEEP.has(w))));
@@ -2600,7 +3238,7 @@ function agAliases(name) {
   return out;
 }
 const AG_DEVLIST = DEVICES.map((d) => ({ v: d[1], t: d[1], sets: agAliases(d[1]) }));
-const AG_TRADELIST = TRADES.map((d, i) => ({ v: String(i), t: d[3], sets: agAliases(d[3]) })).filter((x) => !/legacy/i.test(x.t));
+const AG_TRADELIST = TRADES.map((d, i) => ({ v: String(i), t: d[1], sets: agAliases(d[1]) })).filter((x) => !/legacy/i.test(x.t));
 // Returns null (nothing model-like), a value string (one clear match), { none: true, brand } or { hits: [...] }.
 function agMatchModel(t, list) {
   const q = agQueryTokens(t);
@@ -2628,17 +3266,33 @@ function agModelAsk(r, label, all) {
   const opts = r.hits.map((h) => ({ v: h.v, t: h.t }));
   return opts.length <= 6 ? { say: 'Which one?', options: opts } : { say: 'Which one?', select: { label, options: opts } };
 }
-const agAuditChecked = () => [['watch', 'audit-watch-unused'], ['tab', 'audit-tab-unused'], ['nua', 'audit-nua-drop']].filter((p) => $(p[1]).checked).map((p) => p[0]);
-const AG_AUDIT = { watch: ['audit-watch-unused', 'Watch line'], tab: ['audit-tab-unused', 'Tablet line'], nua: ['audit-nua-drop', 'Next Up'] };
+// The chat asks about the watch, the tablet and Next Up. A watch / tablet may sit on either of its two rows (full price or Premium 50% off).
+const AG_AUDIT = { watch: ['watch', 'watchp', 'Watch line'], tab: ['tab', 'tabp', 'Tablet line'], nua: ['nua', null, 'Next Up'] };
+const auditRowId = (k) => AUDIT_ITEMS.find((it) => it.k === k).id;
+const agAuditChecked = () => Object.keys(AG_AUDIT).filter((k) => AG_AUDIT[k].slice(0, 2).some((x) => x && auditCount(x) > 0));
+const agOnPremium = () => S.segment !== 'business' && !!$('curr-legacy') && $('curr-legacy').value === 'cur_pre';
 const AG_PROT = { pa1: 'Protect 1', pa4: 'Multi-device (PA4)', htp: 'HomeTech' };
 const DEVICE_OPTS = DEVICES.map((d) => ({ v: d[1], t: d[1], g: d[2] === 'apple' ? 'iPhone' : 'Android' }));
-const TRADE_OPTS = TRADES.map((t, i) => ({ v: String(i), t: t[3] }));
+const TRADE_OPTS = TRADES.map((t, i) => ({ v: String(i), t: t[1] }));
 
 /* ---- the questions, in the order they are asked ---- */
 // "Has Fiber", "already has Internet Air": the customer owns broadband, so the 20% convergence discount applies and the Fiber / Air idea is skipped.
 const AG_BB_WORD = '(?:fiber air|fiber|internet air|home air)';
 const AG_HAS_BB = new RegExp('\\b(?:has|have|already|existing)\\b[^.,;]{0,12}\\b' + AG_BB_WORD + '\\b|\\b' + AG_BB_WORD + ' (?:discount|convergence)\\b');
-const agHasBB = () => S.segment !== 'business' && $('curr-discount').value === 'fiber';
+const AG_NO_BB = /\b(?:no|without|doesnt have|dont have|hasnt|havent|never had)\b[^.,;]{0,15}\b(?:fiber|internet|home air|internet air|broadband)\b/;
+const agHasBB = () => hasBroadband();
+// "Do they have Fiber or Internet Air?": has Fiber, has Internet Air, or no.
+function agBB(t, cur) {
+  const kind = (s) => (/\b(?:internet air|home air)\b/.test(s) ? 'air' : 'fiber');
+  if (AG_NO_BB.test(t)) return 'no';
+  if (AG_HAS_BB.test(t)) return kind(t);
+  if (!cur) return null;
+  if (agNo(t)) return 'no';
+  if (/\b(?:internet air|home air)\b/.test(t) || /^air$/.test(t)) return 'air';
+  if (/\bfiber\b/.test(t)) return 'fiber';
+  if (agYes(t) || /^(?:internet|att internet|broadband|wifi|wi-fi)$/.test(t)) return { say: 'Fiber or Internet Air?', options: [{ v: 'fiber', t: 'Fiber' }, { v: 'air', t: 'Internet Air' }] };
+  return null;
+}
 const SLOTS = [
   { id: 'seg', label: 'Account type', applies: () => true,
     ask: () => ({ q: 'Is this a personal or a business account?', chips: [{ t: 'Personal', v: 'consumer' }, { t: 'Business', v: 'business' }] }),
@@ -2708,7 +3362,7 @@ const SLOTS = [
         if (cur && agYes(t)) return { say: 'Which discount?', options: Array.prototype.map.call($('curr-discount').options, (o) => ({ t: o.textContent, v: o.value })) };
       } else {
         if (/\b(military|veteran|vet|firstnet|first net|first responder|responder)\b/.test(t)) return 'apprec_mil';
-        if (AG_HAS_BB.test(t) || (cur && /^(?:fiber|internet air|home air|fiber air)$/.test(t))) return 'fiber';
+        if (cur && ((AG_HAS_BB.test(t) && !AG_NO_BB.test(t)) || /^(?:fiber|internet air|home air|fiber air)$/.test(t))) return 'fiber';
         if (/\b(employer|fan|company discount|work discount|corporate discount)\b/.test(t)) return 'fan_corp';
         if (/\bno discount\b/.test(t) || (cur && (agNo(t) || /\b(standard|regular)\b/.test(t)))) return 'none';
         if (cur && agYes(t)) return { say: 'Which discount?', options: Array.prototype.map.call($('curr-discount').options, (o) => ({ t: o.textContent, v: o.value })) };
@@ -2751,9 +3405,18 @@ const SLOTS = [
     },
     apply: (list) => {
       const set = new Set(list);
-      Object.keys(AG_AUDIT).forEach((k) => { $(AG_AUDIT[k][0]).checked = set.has(k); });
-      runCalc(); agFlash(...list.map((k) => $(AG_AUDIT[k][0]).closest('label')));
-      return set.size ? 'Dropping: ' + list.map((k) => AG_AUDIT[k][1]).join(', ') : 'Nothing to drop';
+      // Chosen: keep what is already set in the tray, else one (on the Premium row when the account is on Premium 2.0). Not chosen: none.
+      const used = [];
+      Object.keys(AG_AUDIT).forEach((k) => {
+        const rows = AG_AUDIT[k].slice(0, 2).filter(Boolean);
+        if (!set.has(k)) { rows.forEach((x) => { $(auditRowId(x)).value = '0'; }); return; }
+        if (!rows.some((x) => auditCount(x) > 0)) $(auditRowId(rows[agOnPremium() && rows[1] ? 1 : 0])).value = '1';
+        used.push(k);
+      });
+      runCalc();
+      agFlash(...used.map((k) => AG_AUDIT[k].slice(0, 2).filter((x) => x && auditCount(x) > 0).map((x) => $(auditRowId(x)).closest('.audit-item'))).reduce((a, b) => a.concat(b), []));
+      const nm = (k) => AG_AUDIT[k][2] + (AG_AUDIT[k][1] && auditCount(AG_AUDIT[k][1]) > 0 && !auditCount(AG_AUDIT[k][0]) ? (S.segment === 'business' ? ' (Premium 3.0, 50% off)' : ' (Premium 2.0, 50% off)') : '');
+      return set.size ? 'Dropping: ' + list.map(nm).join(', ') : 'Nothing to drop';
     } },
   { id: 'hotspot', label: 'Hotspot', applies: () => true,
     ask: () => ({ q: 'Does anyone need dedicated hotspot data?', chips: [{ t: 'No', v: '0' }, { t: '1 line', v: '1' }, { t: '2 lines', v: '2' }, { t: 'All lines', v: 'all' }] }),
@@ -2786,11 +3449,11 @@ const SLOTS = [
     hint: 'Say what they want (new phone, tablet, watch, another line, Fiber, DIRECTV, protection) or "nothing else".',
     parse: (t, cur) => {
       const x = t.replace(AG_DROP, ' '), out = [];
-      if (/\b(new phone|upgrad\w*|iphone|galaxy|pixel)\b/.test(x) || /\btrad(?:e[ds]?|ing)[- ]?ins?\b/.test(x) || (cur && /\b(phones?|devices?)\b/.test(x))) out.push('phone');
+      if (/\b(new phone|upgrad\w*|iphone|galaxy|pixel)\b/.test(x) || /\b(?:trad(?:e[ds]?|ing)|turn(?:s|ed|ing)?)[- ]?ins?\b/.test(x) || (cur && /\b(phones?|devices?)\b/.test(x))) out.push('phone');
       if (/\b(tablet|ipad)\b/.test(x)) out.push('tablet');
       if (/\b(watch|smartwatch)\b/.test(x)) out.push('watch');
       if (x.match(AG_ADDLINE)) { out.push('line'); AG.pendingAdd = agAddCount(x); }
-      const hasFiber = AG_HAS_BB.test(x);
+      const hasFiber = AG_HAS_BB.test(x) && !AG_NO_BB.test(x);
       if (!hasFiber && /\b(fiber|broadband|internet|home air|wifi|wi-fi)\b/.test(x)) out.push('bb');
       if (/\b(directv|tv|stream)\b/.test(x)) out.push('tv');
       if (/\b(protect\w*|insurance|pa1|pa4|htp|hometech|home tech)\b/.test(x)) out.push('prot');
@@ -2826,7 +3489,7 @@ const SLOTS = [
     parse: (t, cur) => agPhoneModel(t) || (cur ? agModelAsk(agMatchModel(t, AG_DEVLIST), 'Phone model', DEVICE_OPTS) : null),
     apply: (name) => { S.phone = name; syncHardwareLedger(); runCalc(); return 'Phone: ' + name; } },
   { id: 'trade', label: 'Trade-ins', applies: () => AG.has.has('phone'),
-    ask: () => ({ q: 'Is a phone being traded in?', chips: [{ t: 'No trade-in', v: 0 }, { t: '1 phone', v: 1 }, { t: '2 phones', v: 2 }, { t: '3 phones', v: 3 }] }),
+    ask: () => ({ q: 'Is a phone being traded in or turned in?', chips: [{ t: 'No trade-in', v: 0 }, { t: '1 phone', v: 1 }, { t: '2 phones', v: 2 }, { t: '3 phones', v: 3 }] }),
     hint: 'Say how many phones are being traded in, or "no".',
     parse: (t, cur) => agTrade(t, cur),
     apply: (n) => {
@@ -2863,7 +3526,7 @@ for (let i = 1; i <= 4; i++) {
     ask: () => ({ q: 'Which phone is trade-in ' + i + '?', select: { label: 'Trade-in model', options: TRADE_OPTS } }),
     hint: 'Type the model (like iPhone 13) or pick it from the list.',
     parse: (t, cur) => (cur ? agModelAsk(agMatchModel(t, AG_TRADELIST), 'Trade-in model', TRADE_OPTS) : null),
-    apply: (v) => { setSelect('trade-select-' + i, v); updateTradeBadge(i); runCalc(); agFlash($('trade-select-' + i)); return 'Trade-in ' + i + ': ' + TRADES[parseInt(v, 10)][3]; } });
+    apply: (v) => { setSelect('trade-select-' + i, v); updateTradeBadge(i); runCalc(); agFlash($('trade-select-' + i)); return 'Trade-in ' + i + ': ' + TRADES[parseInt(v, 10)][1]; } });
   TRADE_SLOTS.push({ id: 'td' + i, label: 'Trade-in ' + i + ' condition', applies: () => AG.tradeN >= i,
     ask: () => ({ q: 'Is trade-in ' + i + ' cracked or damaged?', chips: [{ t: 'No', v: false }, { t: 'Yes, damaged', v: true }] }),
     hint: 'Say yes if it is cracked or damaged, otherwise no.',
@@ -2876,6 +3539,90 @@ for (let i = 1; i <= 4; i++) {
     apply: (v) => { $('trade-damage-' + i).checked = !!v; updateTradeBadge(i); runCalc(); return 'Trade-in ' + i + ': ' + (v ? 'damaged (-50%)' : 'working'); } });
 }
 SLOTS.splice(SLOTS.findIndex((x) => x.id === 'trade') + 1, 0, ...TRADE_SLOTS);
+/* ---- upgrade questions: how the old phone is paid, how much is paid off, how long they keep a phone ---- */
+const AG_PAY_NAME = { owned: 'paid off or owned', nu: 'on Next Up (the old $6 plan)', nua: 'on Next Up Anytime', inst: 'on installments with no Next Up' };
+const AG_NUA_WORD = '(?:next ?up(?: any ?time)?|nua)';
+function agPay(t) {
+  if (AG.cur === 'upNua') return null; // while that question is on screen, Next Up is about the new phone
+  // "adding Next Up Anytime to the new phone" is not how the old phone is paid
+  const x = t.replace(AG_DROP, ' ')
+    .replace(new RegExp('\\b(?:add|adding|wants?|wanting|put|putting|get|getting|include|including)\\b[^.,;]{0,12}\\b' + AG_NUA_WORD + '\\b', 'g'), ' ')
+    .replace(new RegExp('\\b' + AG_NUA_WORD + '\\b[^.,;]{0,12}\\bon (?:the|their) new\\b', 'g'), ' ');
+  if (/\b(?:no|without|doesnt have|not on|isnt on)\b[^.,;]{0,12}\bnext ?up\b/.test(x)) return 'inst';
+  if (/\bnext ?up any ?time\b|\bnua\b/.test(x)) return 'nua';
+  if (/\bnext ?up\b/.test(x)) return 'nu';
+  if (/\bpaid\b/.test(x) && (/\d\s*(?:%|percent)/.test(x) || /\b(?:half|third|quarter|almost|nearly|mostly)\b/.test(x))) return 'inst'; // "70% paid off" is a balance, not owned
+  if (/\b(?:paid off|paid for|owns? it|owned|outright|no balance|no payments left)\b/.test(x)) return 'owned';
+  if (/\b(?:installments?|financed|still paying|making payments|has a balance|owes)\b/.test(x)) return 'inst';
+  return null;
+}
+const AG_PAID_SNAP = [100, 80, 70, 60, 50, 33, 20];
+const agSnapPaid = (n) => AG_PAID_SNAP.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
+function agPaid(t, cur) {
+  if (!cur && !/\bpaid\b|\bpayments?\b/.test(t)) return null;
+  let m = t.match(/\b(\d{1,3})\s*(?:%|percent|pct)/);
+  if (m) return agSnapPaid(Math.min(100, parseInt(m[1], 10)));
+  if (/\bhalf\b|\b50 ?50\b/.test(t)) return 50;
+  if (/\b(?:a|one) third\b|\b1\/3\b/.test(t)) return 33;
+  if (/\b(?:two thirds|2\/3)\b/.test(t)) return 70;
+  if (/\b(?:quarter|barely|just started|hardly|just got)\b/.test(t)) return 20;
+  if (/\b(?:almost|nearly|mostly|most of it|about done|close to)\b/.test(t)) return 80;
+  if (cur) { m = agStrip(t).match(/^(\d{1,3})$/); if (m && parseInt(m[1], 10) <= 100) return agSnapPaid(parseInt(m[1], 10)); }
+  return null;
+}
+function agKeep(t, cur) {
+  const w = '(\\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)';
+  const clamp = (n) => Math.min(7, Math.max(3, n));
+  let m = t.match(new RegExp('\\b(?:keeps?|kept|holds?|holding|keeping|usually|typically)\\b[^.,;]{0,24}?\\b' + w + '\\s*\\+?\\s*(?:years?|yrs?)\\b'));
+  if (m) return clamp(agNum(m[1]) || 6);
+  if (/\b(?:keeps?|holds?|keeping)\b[^.,;]{0,24}\b(?:forever|until (?:it|they) (?:dies?|breaks?)|as long as)\b/.test(t)) return 7;
+  if (cur) {
+    m = t.match(new RegExp('\\b' + w + '\\s*\\+?\\s*(?:years?|yrs?)\\b'));
+    if (m) return clamp(agNum(m[1]) || 6);
+    if (/\b(?:forever|until (?:it|they) (?:dies?|breaks?)|as long as)\b/.test(t)) return 7;
+    m = agStrip(t).match(new RegExp('^' + w + '$'));
+    if (m) return clamp(agNum(m[1]) || 6);
+  }
+  return null;
+}
+function agNuaAdd(t, cur) {
+  const x = t.replace(AG_DROP, ' ');
+  const has = /\bnext ?up any ?time\b|\bnua\b/.test(x);
+  if (has && /\b(?:no|not|without|skip|dont|doesnt|decline)\b[^.,;]{0,14}\b(?:next ?up any ?time|nua)\b/.test(x)) return false;
+  if (has && /\b(?:add|adding|wants?|wanting|put|putting|get|getting|include|including|yes)\b/.test(x)) return true;
+  if (cur) { if (agYes(x)) return true; if (agNo(x)) return false; }
+  return null;
+}
+const UPGRADE_SLOTS = [
+  { id: 'upPay', label: 'Current phone', applies: () => AG.has.has('phone') && AG.tradeN >= 1,
+    ask: () => ({ q: 'How is the current phone paid?', chips: [{ t: 'Paid off or owned', v: 'owned' }, { t: 'Next Up (old $6)', v: 'nu' }, { t: 'Next Up Anytime', v: 'nua' }, { t: 'Installments, no Next Up', v: 'inst' }] }),
+    hint: 'Say paid off, Next Up, Next Up Anytime, or installments.',
+    parse: (t) => agPay(t),
+    apply: (v) => {
+      setSelect('trade-path', v === 'nu' ? 'nu' : (v === 'nua' ? 'nua' : 'trade'));
+      // A guess until the next question: the old phone is not paid off unless they said so.
+      if (v === 'owned') setSelect('up-paid', '100'); else if ($('up-paid').value === '100') setSelect('up-paid', '50');
+      AG.up = v; AG.got.upPaid = false;
+      runCalc(); agFlash($('trade-path'));
+      return 'Current phone: ' + AG_PAY_NAME[v];
+    } },
+  { id: 'upPaid', label: 'Paid off so far', applies: () => AG.has.has('phone') && AG.tradeN >= 1 && ['nu', 'nua', 'inst'].indexOf(AG.up) !== -1,
+    ask: () => ({ q: 'About how much of the current phone is paid off?', chips: [{ t: 'Under a third', v: 20 }, { t: 'About a third', v: 33 }, { t: 'About half', v: 50 }, { t: 'About 60%', v: 60 }, { t: 'About 70%', v: 70 }, { t: '80% or more', v: 80 }] }),
+    hint: 'Say how much is paid off, like 70% or about half.',
+    parse: (t, cur) => agPaid(t, cur),
+    apply: (v) => { setSelect('up-paid', String(v)); runCalc(); agFlash($('up-paid')); return 'Paid off: about ' + v + '%'; } },
+  { id: 'upKeep', label: 'How long they keep a phone', applies: () => AG.has.has('phone') && AG.tradeN >= 1,
+    ask: () => ({ q: 'How long do they usually keep a phone?', chips: [{ t: '3 years', v: 3 }, { t: '4 years', v: 4 }, { t: '5 years', v: 5 }, { t: '6 years', v: 6 }, { t: '7 years or more', v: 7 }] }),
+    hint: 'Say how many years they keep a phone, like 5 years.',
+    parse: (t, cur) => agKeep(t, cur),
+    apply: (v) => { setSelect('up-keep', String(v)); runCalc(); agFlash($('up-keep')); return 'Keeps a phone about ' + v + ' years'; } },
+  { id: 'upNua', label: 'Next Up Anytime on the new phone', applies: () => AG.has.has('phone') && AG.tradeN >= 1 && AG.up !== 'nua' && tradePath() !== 'nua',
+    ask: () => ({ q: 'Add Next Up Anytime to the new phone? It is $10 a month, and the old Next Up is retired.', chips: [{ t: 'Yes, add it', v: true }, { t: 'No', v: false }] }),
+    hint: 'Say yes to add Next Up Anytime to the new phone, or no.',
+    parse: (t, cur) => agNuaAdd(t, cur),
+    apply: (v) => { $('up-nua').checked = !!v; runCalc(); agFlash($('up-nua').closest('label')); return 'Next Up Anytime on the new phone: ' + (v ? 'yes (+$10/mo)' : 'no'); } }
+];
+SLOTS.splice(SLOTS.findIndex((x) => x.id === 'td4') + 1, 0, ...UPGRADE_SLOTS);
 /* ---- the front of the visit: name, address, current plan ---- */
 // Words that mean the reply is an answer to some other question, not a name.
 const AG_NAME_NOT = /\b(?:lines?|phones?|dollars?|autopay|auto pay|debit|credit|checking|bank|card|discount|military|veteran|firstnet|first net|responder|fiber|air|internet|tablet|watch|ipad|iphone|galaxy|pixel|hotspot|hbo|directv|protection|upgrade|trade|trades|business|personal|consumer|biz|plan|unlimited|premium|extra|starter|value|elite|skip|help|start|restart|begin|yes|no|none|nope|nah|nothing|ok|okay|sure|hello|hi|hey|customer|client|walk ?in|new|name|unknown|idk|what|how|why|when|which|who|where|on|the|is|of|at|for|an|a|and|to|in|my|their|his|her)\b/;
@@ -2933,7 +3680,18 @@ const FRONT_SLOTS = [
       const el = $('cust-name'); el.value = cleanName(v); runCalc(); agFlash(el);
       return custName() ? 'Customer: ' + custName() : 'No name';
     } },
-  { id: 'addr', label: 'Address', applies: () => true, free: true,
+  { id: 'hasbb', label: 'Fiber / Air', applies: () => true,
+    ask: () => ({ q: 'Do they already have AT&T Fiber or Internet Air?', chips: [{ t: 'Yes, Fiber', v: 'fiber' }, { t: 'Yes, Internet Air', v: 'air' }, { t: 'No', v: 'no' }] }),
+    hint: 'Say "fiber", "internet air", or "no".',
+    parse: (t, cur) => agBB(t, cur),
+    apply: (v) => {
+      const el = $('bb-status'), was = el.value, d0 = $('curr-discount').value;
+      setSelect('bb-status', v); syncBBStatus(); runCalc(); agFlash(el);
+      const d1 = $('curr-discount').value, setDisc = d1 === 'fiber' && d0 !== 'fiber';
+      if (setDisc) AG.got.discount = true;
+      return 'Fiber / Internet Air: ' + (v === 'fiber' ? 'has Fiber' : (v === 'air' ? 'has Internet Air' : 'none yet, lead with Fiber')) + (setDisc ? ' (20% convergence discount set)' : '') + (was === v ? ' (already set)' : '');
+    } },
+  { id: 'addr', label: 'Address', applies: () => !hasBroadband(), free: true,
     ask: () => ({ q: "What's the service address? I will put it in the check bar, then you can run the Fiber / Air check.", chips: [{ t: 'Skip', v: '' }] }),
     hint: 'Type the street address, like 123 Main St, Fort Wayne IN 46805, or tap Skip.',
     parse: (t, cur) => agAddr(cur),
@@ -2964,11 +3722,11 @@ const FRONT_SLOTS = [
       return 'Current plan: ' + p.n + (p.ret ? ' (retired ' + p.ret + ')' : '') + (was === p.id ? ' (already set)' : '');
     } }
 ];
-// Visit order: name, account type, address, current plan, then lines and bill.
+// Visit order: name, account type, Fiber / Internet Air, address (only when they do not have it), current plan, then lines and bill.
 SLOTS.unshift(FRONT_SLOTS[0]);
-SLOTS.splice(SLOTS.findIndex((x) => x.id === 'seg') + 1, 0, FRONT_SLOTS[1], FRONT_SLOTS[2]);
+SLOTS.splice(SLOTS.findIndex((x) => x.id === 'seg') + 1, 0, FRONT_SLOTS[1], FRONT_SLOTS[2], FRONT_SLOTS[3]);
 // While one of these is on screen a bare number is not an answer to it.
-const AG_EARLY = new Set(['name', 'seg', 'addr', 'plan']);
+const AG_EARLY = new Set(['name', 'seg', 'hasbb', 'addr', 'plan']);
 const SLOT_BY_ID = {}; SLOTS.forEach((s) => { SLOT_BY_ID[s.id] = s; });
 
 /* ---- conversation plumbing ---- */
@@ -3029,7 +3787,7 @@ function agAsk(slot) {
   // The trade-in phone may already have been named in the same message ("iPhone 17, trading in an iPhone 13").
   if (slot.id === 'tm1' && AG.carry) {
     const tries = AG.carry; AG.carry = null;
-    for (const c of tries) { const r = slot.parse(c, true); if (typeof r === 'string') { agPick(slot, r, TRADES[parseInt(r, 10)][3]); return; } }
+    for (const c of tries) { const r = slot.parse(c, true); if (typeof r === 'string') { agPick(slot, r, TRADES[parseInt(r, 10)][1]); return; } }
   }
   const q = slot.ask();
   agSay('bot', q.q);
@@ -3057,6 +3815,7 @@ function agStart(quiet) {
   // Anything already filled in on the page is not asked again.
   const have = [];
   if (cleanName($('cust-name').value)) { AG.got.name = true; have.push('the name'); }
+  if ($('bb-status').value !== '' || hasBroadband()) { AG.got.hasbb = true; have.push('the Fiber / Air answer'); }
   if ($('addr-field').value.trim()) { AG.got.addr = true; have.push('the address'); }
   if ($('curr-legacy') && $('curr-legacy').value) { AG.got.plan = true; have.push('the current plan'); }
   if (have.length && !quiet) agSay('bot', 'The quote already has ' + have.join(', ') + ', so I am skipping ' + (have.length > 1 ? 'those questions' : 'that question') + '.');
@@ -3263,7 +4022,7 @@ function agApplyPlan(t) {
   return SLOT_BY_ID.plan.apply(p.id) || '';
 }
 function agHelp() {
-  agSay('bot', 'Type the account in one line, like "4 lines, $240 on debit, military discount, wants an iPhone 17". Name a retired plan ("on Mobile Share Advantage") to note it, or ask about any plan, like "what was Mobile Share Advantage 10GB" or "how much are 3 lines on Unlimited Extra". Or answer one question at a time: name, account type, address, current plan, then lines and bill. Type "skip" to pass a question and "start over" to begin again.');
+  agSay('bot', 'Type the account in one line, like "4 lines, $240 on debit, military discount, wants an iPhone 17". Name a retired plan ("on Mobile Share Advantage") to note it, or ask about any plan, like "what was Mobile Share Advantage 10GB" or "how much are 3 lines on Unlimited Extra". Or answer one question at a time: name, account type, Fiber or Internet Air, address, current plan, then lines and bill. Type "skip" to pass a question and "start over" to begin again.');
   if (AG.finished) agDrawChips(AG.finishChips); else if (AG.cur) agAsk(SLOT_BY_ID[AG.cur]); else agDrawChips([AG_START_CHIP]);
 }
 function agCommand(t) {
@@ -3433,7 +4192,7 @@ function agInit() {
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; agText(v); try { input.focus({ preventScroll: true }); } catch (err) { /* focus unavailable */ } });
   $('agent-chips').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) agSafe(() => agChipClick(parseInt(b.dataset.i, 10))); });
   $('agent-restart').addEventListener('click', () => agSafe(agRestart));
-  agSay('bot', 'Tap "Ask me the questions" and I will go name, account type, address, current plan, then lines and bill. Or describe the account in your own words, like "4 lines, $240 on debit, wants an iPhone 17". The quote re-rates after every answer.');
+  agSay('bot', 'Tap "Ask me the questions" and I will go name, account type, Fiber or Internet Air, the address if they do not have it, current plan, then lines and bill. Or describe the account in your own words, like "4 lines, $240 on debit, wants an iPhone 17". The quote re-rates after every answer.');
   agDrawChips([AG_START_CHIP]);
   window.__agentReady = true;
 }
@@ -3448,6 +4207,7 @@ const boot = (name, fn, onFail) => {
   }
 };
 boot('legacy', buildLegacyPicker);        // 0. plan-history picker (before restore, which may select a plan)
+boot('audit', buildAuditTray);           // 0b. leak audit tray (before restore, which sets its counts)
 boot('segment', syncSegmentUI);          // 1. populate discount options first
 boot('restore', restoreState, () => { localStorage.removeItem(STORAGE_KEY); }); // 2. restore saved / shared quote (validated); drop it if it is unreadable
 boot('hardware', syncHardwareLedger);    // 3. render attached hardware
