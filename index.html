@@ -72,6 +72,7 @@ button { cursor: pointer; }
   border-radius: 22px;
   box-shadow: 0 20px 50px rgba(0, 87, 184, 0.16);
   overflow: hidden;
+  overflow: clip; /* clip keeps the rounded corners but, unlike hidden, lets the step bar stick to the top */
   position: relative;
   z-index: 2;
 }
@@ -700,11 +701,49 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
   .counter-row > div:first-child { flex: 1 1 100%; }
   .counter-controls { margin-left: auto; }
 }
+
+/* ============ STEPS: the quote in the order the conversation goes ============ */
+.steps { position: sticky; top: 0; z-index: 30; padding: 8px 14px; background: #fff; border-bottom: 2px solid var(--line); box-shadow: 0 10px 18px -14px rgba(var(--ink), 0.5); }
+.steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.step-btn { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 8px; border-radius: 12px; border: 1.5px solid #B9D7F6; background: linear-gradient(180deg, #FFFFFF, #EDF5FE); box-shadow: var(--lift-1); font-size: 12.5px; font-weight: 800; color: var(--text-secondary); }
+.step-n { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--att-blue); font-size: 11.5px; font-weight: 900; color: var(--att-blue); }
+.step-btn:active { transform: translateY(2px); box-shadow: var(--pressed); }
+.step-btn.is-here { background: linear-gradient(180deg, #2E88EA, #0057B8); border-color: #0057B8; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 #003D85, 0 7px 10px -5px rgba(0, 60, 140, 0.65); }
+.step-btn.is-here .step-n { border-color: #fff; }
+.step-btn.is-off { background: transparent; border-style: dashed; box-shadow: none; color: var(--text-muted); }
+.step-btn.is-off .step-n { border-color: var(--text-muted); color: var(--text-muted); }
+@media (max-width: 520px) {
+  .steps { padding: 6px 8px; }
+  .steps ol { gap: 4px; }
+  .step-btn { flex-direction: column; gap: 2px; padding: 5px 2px; font-size: 11px; }
+}
+.step-off { display: none !important; }
+.step-divider { display: flex; align-items: center; gap: 12px; padding: 16px 24px 4px; scroll-margin-top: 64px; }
+.step-divider .step-n { width: 30px; height: 30px; font-size: 14px; background: var(--att-blue); border-color: var(--att-blue); color: #fff; box-shadow: 0 2px 0 #003D85; }
+.step-divider b { display: block; font-size: 15px; font-weight: 900; color: var(--text-primary); }
+.step-divider small { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+[data-step] { scroll-margin-top: 64px; }
+.who-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.who-row .addr-input { flex: 1 1 220px; max-width: 360px; width: auto; }
+.grid-reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .grid-reasons { grid-template-columns: repeat(2, 1fr); gap: 10px; } .grid-reasons .pill-option { padding: 12px 8px; } }
+.step-hint { margin: 12px 2px 0; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.agent-tools { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+
+/* Which plan for the trade-in lines */
+.plan-compare { margin-top: 16px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.plan-compare[hidden] { display: none; }
+.pc-sub { margin: 2px 0 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.pc-verdict { margin: 10px 0 4px; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.pc-fine { margin: 4px 0 0; font-size: 11.5px; font-weight: 600; color: var(--text-muted); line-height: 1.45; }
+.up-table small.pc-best { color: var(--emerald); font-weight: 800; }
+.plan-compare .up-h { margin-top: 0; }
+.pc-table td:first-child { font-weight: 800; }
 @media print { * { box-shadow: none !important; text-shadow: none !important; transform: none !important; } }
 @media print {
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; padding: 0; }
-  #ambient-canvas, .header-actions, #toast, #tracker, #sec-agent { display: none !important; }
+  #ambient-canvas, .header-actions, #toast, #tracker, #sec-agent, #steps, .step-divider { display: none !important; }
   .app-container { box-shadow: none; border-radius: 0; }
   .section-card { break-inside: avoid; }
 }
@@ -743,6 +782,17 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
     </div>
   </header>
 
+  <!-- STEPS -->
+  <nav class="steps rep-only" id="steps" aria-label="Quote steps">
+    <ol>
+      <li><button type="button" class="step-btn" data-action="goto-step" data-goto="1" aria-label="Step 1, who is here and why"><span class="step-n" aria-hidden="true">1</span><span>Who</span></button></li>
+      <li><button type="button" class="step-btn" data-action="goto-step" data-goto="2" aria-label="Step 2, their account"><span class="step-n" aria-hidden="true">2</span><span>Account</span></button></li>
+      <li><button type="button" class="step-btn" data-action="goto-step" data-goto="3" aria-label="Step 3, where we go from here"><span class="step-n" aria-hidden="true">3</span><span>Plan</span></button></li>
+      <li><button type="button" class="step-btn" data-action="goto-step" data-goto="4" aria-label="Step 4, devices and trade-in"><span class="step-n" aria-hidden="true">4</span><span>Devices</span></button></li>
+      <li><button type="button" class="step-btn" data-action="goto-step" data-goto="5" aria-label="Step 5, the bill"><span class="step-n" aria-hidden="true">5</span><span>Bill</span></button></li>
+    </ol>
+  </nav>
+
   <!-- CUSTOMER SUMMARY (Customer View only) -->
   <section class="section-card cust-only" id="cust-summary" aria-label="Your quote summary">
     <div class="sec-header"><h2 class="sec-title" id="cs-title">Your savings summary</h2></div>
@@ -768,37 +818,34 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
     <p class="cs-close">Ready when you are. Your consultant will finish everything at the register.</p>
   </section>
 
-  <!-- CUSTOMER NAME -->
-  <div class="address-precheck-bar cust-name-bar rep-only">
-    <div class="addr-row-top">
+  <div class="step-divider rep-only" id="step-1" data-step="1"><span class="step-n" aria-hidden="true">1</span><div><b>Who's here, and what brings them in?</b><small>Tap everything that applies. The steps below follow.</small></div></div>
+
+  <!-- STEP 1: NAME AND REASON -->
+  <section class="section-card" id="sec-scope" data-step="1" aria-label="Who is here and what brings them in">
+    <div class="who-row rep-only">
       <label class="addr-title" for="cust-name">&#128100; Customer name</label>
-      <div class="addr-inputs">
-        <input type="text" id="cust-name" class="addr-input" placeholder="First name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-input="calc">
-      </div>
+      <input type="text" id="cust-name" class="addr-input" placeholder="First name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" data-input="calc">
     </div>
-  </div>
-
-  <!-- BROADBAND PRE-CHECK -->
-  <div class="address-precheck-bar rep-only">
-    <div class="addr-row-top">
-      <label class="addr-title" for="addr-field">📍 Broadband Pre-Check &amp; Map Jump</label>
-      <div class="addr-inputs">
-        <input type="text" id="addr-field" class="addr-input" placeholder="Enter customer street address, city, state..." autocomplete="off">
-      </div>
-      <div class="addr-actions">
-        <button type="button" class="btn btn-blue" data-action="copy-address">📋 Copy Address</button>
-        <a href="https://www.att.com/internet/availability/" target="_blank" rel="noopener" class="btn btn-green">🌐 Check AT&amp;T Fiber / Air</a>
-        <a href="https://broadbandmap.fcc.gov/home" target="_blank" rel="noopener" class="btn btn-amber">🗺️ FCC Map Jump</a>
-      </div>
+    <div class="grid-reasons">
+      <button type="button" class="pill-option" id="scope-bill" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">💳 Billing</span></button>
+      <button type="button" class="pill-option" id="scope-upg" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">📱 Upgrade</span></button>
+      <button type="button" class="pill-option" id="scope-add" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">➕ Add a Line</span></button>
+      <button type="button" class="pill-option" id="scope-bb" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">🌐 Internet (Fiber / Air)</span></button>
+      <button type="button" class="pill-option" id="scope-acc" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">🛍️ Accessories</span></button>
+      <button type="button" class="pill-option" id="scope-tv" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">📺 DIRECTV Stream</span></button>
     </div>
-  </div>
+    <p class="step-hint rep-only" id="step-hint"></p>
+  </section>
 
-  <!-- QUOTE ASSISTANT -->
-  <section class="section-card rep-only" id="sec-agent" aria-labelledby="agent-title">
-    <div class="sec-header">
+  <div class="step-divider rep-only" id="step-2" data-step="2"><span class="step-n" aria-hidden="true">2</span><div><b>Their account today</b><small>Plan, lines, add-ons and what can come off</small></div></div>
+
+  <!-- QUOTE ASSISTANT: an optional way to type the account in -->
+  <details class="section-card compact-sec rep-only" id="sec-agent" data-step="2" aria-labelledby="agent-title">
+    <summary class="sec-header">
       <h2 class="sec-title" id="agent-title">💬 Quote assistant</h2>
-      <button type="button" class="btn btn-link-sm" id="agent-restart">Restart questions</button>
-    </div>
+      <span class="cm-state" id="cm-state-agent">Type the account instead of tapping</span>
+    </summary>
+    <div class="agent-tools"><button type="button" class="btn btn-link-sm" id="agent-restart">Restart questions</button></div>
     <div class="agent-log" id="agent-log" role="log" aria-live="polite" aria-label="Quote assistant conversation"></div>
     <div class="agent-chips" id="agent-chips"></div>
     <form class="agent-form" id="agent-form" autocomplete="off" novalidate>
@@ -806,24 +853,10 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
       <input type="text" id="agent-input" class="addr-input" placeholder="Type here, like 3 lines, $240" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="400">
       <button type="submit" class="btn agent-send">Send</button>
     </form>
-  </section>
-
-  <!-- CONSULTATION SCOPE -->
-  <section class="section-card" id="sec-scope">
-    <div class="sec-header">
-      <h2 class="sec-title">🎯 Consultation Scope</h2>
-      <span class="hint">Select areas of customer opportunity</span>
-    </div>
-    <div class="grid-4">
-      <button type="button" class="pill-option" id="scope-upg" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">📱 Upgrade</span></button>
-      <button type="button" class="pill-option" id="scope-add" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">➕ Add a Line</span></button>
-      <button type="button" class="pill-option" id="scope-bb" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">🌐 AT&amp;T Fiber / Air</span></button>
-      <button type="button" class="pill-option" id="scope-tv" data-action="toggle-scope" aria-pressed="false"><span class="pill-title">📺 DIRECTV Stream</span></button>
-    </div>
-  </section>
+  </details>
 
   <!-- CURRENT ACCOUNT BASELINE -->
-  <section class="section-card" id="sec-baseline">
+  <section class="section-card" id="sec-baseline" data-step="2">
     <div class="sec-header">
       <h2 class="sec-title">
         <span class="rep-only">📋 Current Account Baseline &amp; Leak Audit</span>
@@ -909,8 +942,25 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
     </button>
   </section>
 
+  <div class="step-divider rep-only" id="step-3" data-step="3"><span class="step-n" aria-hidden="true">3</span><div><b>Where we go from here</b><small>Fiber first, then voice, then data, tablets and TV</small></div></div>
+  <!-- FIBER FIRST: check the address -->
+  <div class="address-precheck-bar rep-only" data-step="3">
+    <div class="addr-row-top">
+      <label class="addr-title" for="addr-field">📍 Broadband Pre-Check &amp; Map Jump</label>
+      <div class="addr-inputs">
+        <input type="text" id="addr-field" class="addr-input" placeholder="Enter customer street address, city, state..." autocomplete="off">
+      </div>
+      <div class="addr-actions">
+        <button type="button" class="btn btn-blue" data-action="copy-address">📋 Copy Address</button>
+        <a href="https://www.att.com/internet/availability/" target="_blank" rel="noopener" class="btn btn-green">🌐 Check AT&amp;T Fiber / Air</a>
+        <a href="https://broadbandmap.fcc.gov/home" target="_blank" rel="noopener" class="btn btn-amber">🗺️ FCC Map Jump</a>
+      </div>
+    </div>
+  </div>
+
+
   <!-- WIRELESS CONFIG -->
-  <section class="section-card" id="sec-wireless-config">
+  <section class="section-card" id="sec-wireless-config" data-step="3">
     <div class="sec-header">
       <h2 class="sec-title">🎯 Recommended Wireless Configuration &amp; Starting Pot</h2>
       <div class="pool-pill" id="wireless-pool">Base Plan: $50.00/mo</div>
@@ -968,7 +1018,7 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
   </section>
 
   <!-- BROADBAND (reveals when scoped) -->
-  <section class="section-card" id="sec-broadband" hidden>
+  <section class="section-card" id="sec-broadband" data-step="3" hidden>
     <div class="sec-header">
       <h2 class="sec-title">🌐 Broadband Drawdown</h2>
       <div class="pool-pill" id="pool-badge-broadband">Drawdown: $0/mo</div>
@@ -989,8 +1039,10 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
     <p class="bb-note" id="bb-note" aria-live="polite"></p>
   </section>
 
+  <div class="step-divider rep-only" id="step-4" data-step="4"><span class="step-n" aria-hidden="true">4</span><div><b>Devices and trade-in</b><small>Phone, protection, accessories and the trade-in credit</small></div></div>
+
   <!-- PROTECTION & HARDWARE -->
-  <details class="section-card compact-sec" id="sec-hardware-cart">
+  <details class="section-card compact-sec" id="sec-hardware-cart" data-step="4">
     <summary class="sec-header">
       <h2 class="sec-title">🛡️ Comprehensive Protection &amp; Hardware Cart</h2>
       <span class="cm-state" id="cm-state-cart">Nothing added</span>
@@ -1020,7 +1072,7 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
   </details>
 
   <!-- DEVICE TRADE-IN INTAKE -->
-  <details class="section-card compact-sec" id="sec-tradeins">
+  <details class="section-card compact-sec" id="sec-tradeins" data-step="4">
     <summary class="sec-header">
       <h2 class="sec-title">🏷️ Device Trade-In Intake (Offer effective 11/20/2026)</h2>
       <span class="cm-state" id="cm-state-trade">No trade-in</span>
@@ -1103,11 +1155,12 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
         <p>Credits are monthly over 36 months and never exceed the phone's price. Type the OPUS turn-in value on each line for the exact tier.</p>
       </details>
       <div id="trade-devices-container"></div>
+      <div class="plan-compare rep-only" id="plan-compare" aria-live="polite" hidden></div>
     </div>
   </details>
 
   <!-- UPGRADE MATH -->
-  <section class="section-card rep-only" id="sec-upgrade" hidden>
+  <section class="section-card rep-only" id="sec-upgrade" data-step="4" hidden>
     <div class="sec-header">
       <h2 class="sec-title">📈 Upgrade Math: Keep It or Roll It</h2>
     </div>
@@ -1145,8 +1198,10 @@ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: va
     <p class="up-fine" id="up-fine"></p>
   </section>
 
+  <div class="step-divider rep-only" id="step-5" data-step="5"><span class="step-n" aria-hidden="true">5</span><div><b>The bill</b><small>Cut date, first bill and what is due today</small></div></div>
+
   <!-- EXECUTIVE SUMMARY -->
-  <section class="section-card summary-card" id="sec-summary">
+  <section class="section-card summary-card" id="sec-summary" data-step="5">
     <div class="sec-header">
       <h2 class="sec-title">📊 Executive Summary &amp; Out-The-Door Quote</h2>
     </div>
@@ -1675,7 +1730,10 @@ const BB_OPTS = {
 const TABLET_LABEL = "iPad 10th Gen ($349.00)";
 const WATCH_LABEL = "Apple Watch Series 12 ($429.00)";
 const DEFAULT_PHONE = DEVICES[4][1]; // iPhone 17
-const SCOPE_IDS = ['scope-upg', 'scope-add', 'scope-bb', 'scope-tv'];
+const SCOPE_IDS = ['scope-bill', 'scope-upg', 'scope-add', 'scope-bb', 'scope-acc', 'scope-tv'];
+// What brought them in decides which steps the page keeps. Step 1 and the bill (5) always stay.
+const REASON_STEPS = { 'scope-bill': [1, 2, 5], 'scope-upg': [1, 2, 3, 4, 5], 'scope-add': [1, 2, 3, 4, 5], 'scope-bb': [1, 2, 3, 5], 'scope-acc': [1, 4, 5], 'scope-tv': [1, 2, 3, 5] };
+const REASON_NAME = { 'scope-bill': 'Billing', 'scope-upg': 'Upgrade', 'scope-add': 'Add a line', 'scope-bb': 'Internet', 'scope-acc': 'Accessories', 'scope-tv': 'TV' };
 const STORAGE_KEY = 'att_quote_state';
 const TRADE_OPTIONS = TRADES.map((t, i) => `<option value="${i}">${t[0] ? `${t[1]} (est. $${t[0]})` : t[1]}</option>`).join('');
 
@@ -2112,6 +2170,111 @@ function rollVerdict(m) {
   return t;
 }
 
+/* ============================== WHICH PLAN FOR THE TRADE-IN LINES ============================== */
+/* Premium is not required for the credit, and it is not always worth it: the credit is looked up by plan tier and
+   several tiers pay the same on a given phone. Each row puts every trade-in line on one plan and adds the plan's price
+   to the new phone after its credit, so the cheapest way to take the credit is on the table. Business 3.0 Premium and
+   Ultimate both count as the top credit tier. */
+const CREDIT_TIER = { prem: 'P', extra: 'X', val: 'V', ult: 'P', adv: 'X', std: 'V' };
+function lineKeysBestFirst(counts, isBiz) {
+  const order = isBiz ? ['ult', 'prem', 'adv', 'std'] : ['prem', 'extra', 'val'];
+  const out = [];
+  order.forEach((k) => { for (let n = 0; n < (counts[k] || 0); n++) out.push(k); });
+  return out;
+}
+
+function planCompare(up, counts, isBiz, rate) {
+  if (!S.phone || up.tN < 1 || up.path === 'nu') return null;
+  const lines = up.lines.filter((L) => L.tl);
+  if (!lines.length) return null;
+  const plans = tiersFor(S.segment).map((t) => ({ key: t.key, icon: t.icon, label: t.noun || t.short, tier: CREDIT_TIER[t.key], rate: rate[t.key] }));
+  const keys = lineKeysBestFirst(counts, isBiz);
+  const planAt = (L) => plans.find((p) => p.key === keys[Math.min(L.i, keys.length) - 1]) || plans[plans.length - 1];
+  const retailMo = up.retail / 36;
+  const hasDev = !!(S.tablet || S.watch);
+  const connSum = (c) => { const m = connectedMonthly(c, !!S.tablet, !!S.watch); return m.tablet + m.watch; };
+  const conn0 = hasDev ? connSum(counts) : 0;
+  const mk = (plan, credit, phone, conn, why) => ({ plan: round2(plan), credit: round2(credit), phone: round2(phone), conn: round2(conn), total: round2(plan + phone + conn), why });
+
+  // As the plan cards and the "Plan for the credit" box have it right now
+  let p0 = 0, c0 = 0, ph0 = 0, w0 = '';
+  lines.forEach((L) => { p0 += planAt(L).rate; c0 += L.mo; ph0 += L.net; if (L.res && L.res.why && !w0) w0 = L.res.why; });
+  const now = Object.assign(mk(p0, c0, ph0, conn0, w0), { label: 'As quoted now', icon: '', key: 'now' });
+
+  const cand = plans.map((p) => {
+    let pl = 0, cr = 0, ph = 0, why = '';
+    lines.forEach((L) => {
+      const r = creditFor(S.phone, p.tier, L.tl.tiv, up.path);
+      const mo = r.why ? 0 : r.mo;
+      if (r.why && !why) why = r.why;
+      pl += p.rate; cr += mo; ph += Math.max(0, retailMo - mo);
+    });
+    let conn = 0;
+    if (hasDev) {
+      const c = Object.assign({}, counts);
+      lines.forEach((L) => { const k = planAt(L).key; if (c[k] > 0) c[k]--; });
+      c[p.key] = (c[p.key] || 0) + lines.length;
+      conn = connSum(c);
+    }
+    return Object.assign(mk(pl, cr, ph, conn, why), { label: p.label, icon: p.icon, key: p.key });
+  });
+
+  const nowKeys = lines.map((L) => planAt(L).key);
+  const uniform = nowKeys.every((k) => k === nowKeys[0]) && $('trade-plan').value === 'auto';
+  cand.forEach((r) => { r.isNow = uniform && r.key === nowKeys[0]; });
+  const list = uniform ? cand : [now].concat(cand);
+  const isNowRow = (r) => !!(r.isNow || r.key === 'now');
+  const base = uniform ? cand.find((r) => r.isNow).total : now.total;
+  list.forEach((r) => { const d = round2(r.total - base); r.vs = Math.abs(d) < 0.005 ? 0 : d; });
+  const best = list.slice().sort((a, b) => (a.total - b.total) || ((isNowRow(b) ? 1 : 0) - (isNowRow(a) ? 1 : 0)) || (a.plan - b.plan))[0];
+  return { lines, list, best, now, cand, conn0, isNowRow, hasDev, n: lines.length };
+}
+
+function planCompareText(m) {
+  const { best, cand, conn0, isNowRow, n } = m;
+  const who = n === 1 ? 'the trade-in line' : `all ${n} trade-in lines`;
+  const out = [];
+  if (isNowRow(best)) out.push(`What is quoted now is already the lowest for ${who}: ${usd(best.total)}/mo.`);
+  else out.push(`${best.label} is the lowest for ${who}: ${usd(best.total)}/mo, ${usd(Math.abs(best.vs))}/mo ${best.vs < 0 ? 'less' : 'more'} than now.`);
+  const prem = cand.find((r) => r.key === 'prem');
+  const alt = cand.filter((r) => r.key !== 'prem').sort((a, b) => a.total - b.total)[0];
+  if (cand.every((r) => r.credit < 0.005)) {
+    const why = (cand.find((r) => r.why) || {}).why;
+    out.push(`No plan earns a credit here${why && WHY_SHORT[why] ? ' (' + WHY_SHORT[why].toLowerCase() + ')' : ''}, so the plan price decides.`);
+  } else if (prem && alt) {
+    const cdiff = round2(prem.credit - alt.credit), pdiff = round2(prem.plan - alt.plan);
+    if (cdiff <= 0.005) out.push(`Premium pays no bigger credit than ${alt.label} on this phone and turn-in value, so it only adds ${usd(Math.max(0, pdiff))}/mo of plan price.`);
+    else {
+      const net = round2(cdiff - pdiff);
+      out.push(`Premium earns ${usd(cdiff)}/mo more credit than ${alt.label} and costs ${usd(pdiff)}/mo more on the plan, ${net > 0.005 ? 'so it comes out ' + usd(net) + '/mo ahead' : (net < -0.005 ? 'so it comes out ' + usd(-net) + '/mo behind' : 'so it breaks even')}.`);
+    }
+    if (m.hasDev && prem.conn < conn0 - 0.005) out.push(`That includes the watch and tablet moving to the Premium price (${usd(round2(prem.conn - conn0))}/mo).`);
+  }
+  return out.join(' ');
+}
+
+function paintPlanCompare(up, counts, isBiz, rate) {
+  const box = $('plan-compare');
+  if (!box) return;
+  const m = planCompare(up, counts, isBiz, rate);
+  if (!m) { if (!box.hidden) { box.hidden = true; box.innerHTML = ''; } return; }
+  box.hidden = false;
+  const sgn = (d) => (d === 0 ? '–' : (d > 0 ? '+' : '') + usd(d));
+  const rows = m.list.map((r) => {
+    const now = m.isNowRow(r), best = m.best === r;
+    const cls = [best ? 'best' : '', now ? 'on' : ''].filter(Boolean).join(' ');
+    const tags = (now && r.key !== 'now' ? '<small>On the plan cards now</small>' : '') + (best ? '<small class="pc-best">Lowest</small>' : '');
+    const detail = `Plan ${usd(r.plan)} + phone ${usd(r.phone)}` + (r.credit > 0.005 ? ` after a ${usd(r.credit)} credit` : ` (no credit${r.why && WHY_SHORT[r.why] ? ': ' + WHY_SHORT[r.why].toLowerCase() : ''})`);
+    return `<tr class="${cls}"><td>${r.icon ? r.icon + ' ' : ''}${esc(r.label)}<small>${esc(detail)}</small>${tags}</td><td>${usd(r.total)}</td><td>${sgn(r.vs)}</td></tr>`;
+  }).join('');
+  const html = `<h3 class="up-h">Which plan for the trade-in ${m.n === 1 ? 'line' : 'lines'}?</h3>`
+    + `<p class="pc-sub">Each row puts ${m.n === 1 ? 'the line' : 'all ' + m.n + ' lines'} on one plan: the plan price plus the new phone after its credit, per month.${m.hasDev ? ' Totals include the watch and tablet.' : ''}</p>`
+    + `<div class="up-scroll"><table class="up-table pc-table"><caption class="sr-only">Cost per month by plan for the trade-in lines</caption><thead><tr><th>Plan</th><th>Per month</th><th>vs now</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    + `<p class="pc-verdict">${esc(planCompareText(m))}</p>`
+    + `<p class="pc-fine">Credits stop if the line leaves a qualifying plan (30 days to change back), so quote the plan they will keep for the 36 months.</p>`;
+  setHTML(box, html);
+}
+
 function paintUpgrade(up, counts, isBiz) {
   const sec = $('sec-upgrade');
   if (!sec) return;
@@ -2534,6 +2697,64 @@ function paintCompact(id, used, txt) {
   if (used) det.dataset.used = '1'; else delete det.dataset.used;
 }
 
+/* ============================== STEPS ============================== */
+/* Picking what brought them in hides the steps that visit does not need. With nothing picked every step shows. A step
+   that already holds data stays visible, and tapping a dimmed step in the bar brings it back. Nothing here changes a number. */
+const stepForced = new Set();
+const cartCount = () => (S.prot.pa1 ? 1 : 0) + (S.prot.pa4 ? 1 : 0) + (S.prot.htp ? 1 : 0) + (S.phone ? 1 : 0) + (S.tablet ? 1 : 0) + (S.watch ? 1 : 0) + (S.aip > 0 ? 1 : 0);
+function stepUsed(n) {
+  if (n === 2) return (parseFloat($('curr-total').value) || 0) > 0 || $('curr-lines').value !== '1';
+  if (n === 4) return cartCount() > 0 || $('toggle-has-tradeins').checked;
+  return false;
+}
+function updateStepHere() {
+  const bar = $('steps');
+  if (!bar) return;
+  const shown = [1, 2, 3, 4, 5].filter((n) => { const a = $('step-' + n); return a && !a.classList.contains('step-off'); });
+  let cur = shown[0] || 1;
+  shown.forEach((n) => { if ($('step-' + n).getBoundingClientRect().top <= 110) cur = n; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6 && shown.length) cur = shown[shown.length - 1];
+  bar.querySelectorAll('.step-btn').forEach((b) => {
+    const here = Number(b.dataset.goto) === cur;
+    b.classList.toggle('is-here', here);
+    if (here) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+}
+function paintSteps() {
+  const on = SCOPE_IDS.filter((id) => $(id).classList.contains('active'));
+  const want = new Set([1]);
+  on.forEach((id) => (REASON_STEPS[id] || []).forEach((n) => want.add(n)));
+  const shown = [];
+  for (let n = 1; n <= 5; n++) {
+    const show = on.length === 0 || want.has(n) || stepUsed(n) || stepForced.has(n);
+    if (show) shown.push(n);
+    document.querySelectorAll('[data-step="' + n + '"]').forEach((el) => el.classList.toggle('step-off', !show));
+    const b = document.querySelector('.step-btn[data-goto="' + n + '"]');
+    if (b) b.classList.toggle('is-off', !show);
+  }
+  const hint = $('step-hint');
+  if (hint) {
+    const txt = on.length === 0
+      ? 'Nothing picked yet, so every step shows. Pick what brought them in and the page keeps only what that visit needs.'
+      : 'For ' + on.map((id) => REASON_NAME[id]).join(' + ') + ': steps ' + shown.join(', ') + '. Tap a dimmed step in the bar to bring it back.';
+    if (hint.textContent !== txt) hint.textContent = txt;
+  }
+  updateStepHere();
+}
+function goStep(n) {
+  const a = $('step-' + n);
+  if (!a) return;
+  if (a.classList.contains('step-off')) { stepForced.add(n); paintSteps(); }
+  scrollTo(a, 'start');
+}
+function initSteps() {
+  let ticking = false;
+  const tick = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; updateStepHere(); }); };
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  paintSteps();
+}
+
 /* ============================== CALCULATION ENGINE ============================== */
 // Coalesces bursts of events (one change can fire several handlers) into a single recalculation.
 // A microtask, not requestAnimationFrame, so it still runs in background tabs and around printing.
@@ -2714,6 +2935,7 @@ function runCalc() {
   $('trade-pool-badge').textContent = `Total Trade Credits: -$${money(tradeCredits)}/mo`;
   paintTradeCards(up);
   paintUpgrade(up, counts, isBiz);
+  paintPlanCompare(up, counts, isBiz, rate);
 
   // Plan recommendation cards
   const premRate = rate.prem, extRate = rate.extra, valRate = rate.val; // consumer tiers (undefined for business)
@@ -2783,11 +3005,12 @@ function runCalc() {
   paintBroadband(bb, bill > 0, ongoingSavings);
   $('pool-badge-devices').textContent = `Drawdown: $${money(protMonthly)}/mo`;
   {
-    const nCart = (S.prot.pa1 ? 1 : 0) + (S.prot.pa4 ? 1 : 0) + (S.prot.htp ? 1 : 0) + (S.phone ? 1 : 0) + (S.tablet ? 1 : 0) + (S.watch ? 1 : 0) + (S.aip > 0 ? 1 : 0);
+    const nCart = cartCount();
     paintCompact('sec-hardware-cart', nCart > 0, nCart > 0 ? `${nCart} added` : 'Nothing added');
     const tOn = $('toggle-has-tradeins').checked, tN = tradeCount();
     paintCompact('sec-tradeins', tOn, tOn ? (tN > 0 ? `${tN} device${tN === 1 ? '' : 's'}` : 'Turned on') : 'No trade-in');
   }
+  paintSteps();
   $('sum-new-total').textContent = `$${money(totalHousehold)}/mo`;
   $('wireless-pool').textContent = `Base Plan: $${money(wirelessBase)}/mo`;
 
@@ -3172,6 +3395,7 @@ const actions = {
     copyText(a).then((ok) => toast(ok ? 'Copied address: ' + a : 'Could not copy the address'));
   },
   'toggle-scope': toggleScope,
+  'goto-step': (el) => goStep(Number(el.dataset.goto)),
   'toggle-prot': (el) => toggleProt(el.dataset.prot),
   attach: (el) => attach(el.dataset.attach, Number(el.dataset.amount) || 0),
   'remove-hw': (el) => removeHardware(el.dataset.hw),
@@ -4394,6 +4618,7 @@ boot('restore', restoreState, () => { localStorage.removeItem(STORAGE_KEY); }); 
 boot('hardware', syncHardwareLedger);    // 3. render attached hardware
 boot('sms', initSms);                    // 3b. quote box: show all of the text, select it on tap
 boot('calc', runCalc);                   // 4. compute everything
+boot('steps', initSteps);                // 4b. step bar: which step is on screen
 boot('assistant', agInit);               // 5. quote assistant greeting
 })();
 </script>
