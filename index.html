@@ -419,6 +419,7 @@ input[type=range] { width:100%; accent-color:var(--accent); }
 .item b { color:var(--ink); font-weight:600; }
 .item small { display:block; color:var(--ink-3); font-size:13px; }
 .clv { display:grid; gap:12px; }
+.clv-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .clv-top { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
 .clv-big { font-family:var(--disp); font-weight:800; font-size:52px; line-height:1; letter-spacing:-.045em; color:var(--ink); }
 .clv-big.pos { color:var(--good-text); } .clv-big.neg { color:var(--bad-text); }
@@ -705,7 +706,7 @@ const BOOK_COLORS = { draftkings:'#53b82a', fanduel:'#1493ff', caesars:'#8a6d3b'
 
 /* ================= state ================= */
 const S = {
-  perfScope:'model', view:'board', filter:'ALL', league:'ALL', closing:{}, hm:null, hmCheck:{}, reprice:{}, stat:null, q:'', top:false, group:true, sort:'edge',
+  perfScope:'model', view:'board', filter:'ALL', league:'ALL', closing:{}, hm:null, hmCheck:{}, reprice:{}, clvFix:{}, stat:null, q:'', top:false, group:true, sort:'edge',
   alerts:[], est:null, qp:null, radar:[], meta:{}, scannedAt:0, serverSkew:0, warming:true, loaded:false,
   open:new Set(), slip:[], slipMode:'straight', parlayStake:12.5, bets:[], bankroll:1000,
   perf:null, perfLoaded:false, perfTable:false,
@@ -1376,15 +1377,27 @@ function bindChart() {
   const leave = () => { ['xh', 'xd'].forEach(id => $(id).style.display = 'none'); $('xt').style.display = 'none'; };
   rect.addEventListener('pointermove', move); rect.addEventListener('pointerleave', leave);
 }
+function clvFixBtn() {
+  const r = S.clvFix || {};
+  if (r.asking) {
+    return '<span class="px" style="margin:0"><input id="cf-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Admin PIN" ' +
+      'aria-label="Admin PIN" style="width:110px"><button class="btn sm" data-act="clvFixGo">Unlock</button>' +
+      '<button class="btn sm" data-act="clvFixCancel">Cancel</button></span>';
+  }
+  return '<button class="btn sm" data-act="clvFix"' + (r.loading ? ' disabled' : '') +
+    ' title="Recompute stored closing line value for every graded play">' +
+    (r.loading ? 'Recomputing<span class="dots"></span>' : 'Recompute') + '</button>';
+}
+
 function clvCard(c) {
-  const head = '<div class="card clv"><h2>Closing line value</h2>';
+  const head = '<div class="card clv"><div class="clv-head"><h2>Closing line value</h2>' + clvFixBtn() + '</div>';
   if (!c || !c.n) return head + '<p>About 5 minutes before tip, we record the price at the book on every tracked play. Beating that closing price over a few hundred plays is the real sign of an edge, because wins and losses over a short stretch are mostly luck. This fills in as tracked plays reach tip-off.</p></div>';
   const v = c.avg_clv, cls = v > 0 ? 'pos' : v < 0 ? 'neg' : '';
   const pct = Math.min(100, Math.round(c.n / c.needed * 100));
   return head + '<div class="clv-top"><div class="clv-big ' + cls + '">' + (v == null ? 'No price data' : (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v).toFixed(1) + '<small>pts</small>') + '</div>' +
     '<div class="clv-stats">' + (c.beat_close_pct != null ? '<div><b>' + c.beat_close_pct + '%</b>beat the close</div>' : '') + '<div><b>' + c.n + '</b>plays measured</div>' + (c.avg_line_move != null ? '<div><b>' + (c.avg_line_move > 0 ? '+' : c.avg_line_move < 0 ? MINUS : '') + Math.abs(c.avg_line_move).toFixed(2) + '</b>avg line move</div>' : '') + '</div></div>' +
     '<div class="meter" role="img" aria-label="' + c.n + ' of ' + c.needed + ' plays"><i style="width:' + pct + '%"></i></div>' +
-    '<p>' + (c.n < c.needed ? 'Too early to read: ' + c.n + ' of about ' + c.needed + ' plays. ' : '') + 'Points are percentage points of win probability between the price flagged and the closing price on the same side, counted only where the line itself did not move. Plays whose line moved are left out of that percentage and show up in the average line move instead.</p></div>';
+    '<p>' + (c.n < c.needed ? 'Too early to read: ' + c.n + ' of about ' + c.needed + ' plays. ' : '') + 'Points are percentage points of win probability between the price flagged and the closing price on the same side, counted only where the line itself did not move. Plays whose line moved are left out of that percentage and show up in the average line move instead.</p>' + (S.clvFix && S.clvFix.note ? '<p class="pnote">' + esc(S.clvFix.note) + '</p>' : '') + '</div>';
 }
 function scopeBar(p) {
   const since = p && p.model_since ? new Date(p.model_since + 'T12:00:00').toLocaleDateString([], { month:'short', day:'numeric' }) : '';
@@ -1563,6 +1576,32 @@ const ACT = {
   slipClear:() => { S.slip = []; slipSave(); renderBoard(); renderSlip(); },
   slipLog:() => logSlip(), slipToggle:() => toggleSlip(),
   estAdd:() => { const e = S.est; if (!e) return; const a = S.alerts.find(x => x.id === e.id); if (a && !S.slip.some(l => l.key === a.id + ':main')) S.slip.push(legFor(model(a), 'main')); slipSave(); renderBoard(); renderSlip(); toggleSlip(true); },
+  clvFixCancel:() => { S.clvFix = {}; renderRecord(); },
+  clvFixGo:() => {
+    const v = (($('cf-pin') || {}).value || '').trim();
+    if (!v) return;
+    S.td.pin = v; try { sessionStorage.setItem('sbw-td-pin', v); } catch (e) {}
+    S.clvFix = {}; renderRecord(); renderTd();
+    ACT.clvFix();
+  },
+  clvFix:async () => {
+    if (!S.td.pin) { S.clvFix = { asking: true }; renderRecord();
+      const f = $('cf-pin'); if (f) f.focus(); return; }
+    S.clvFix = { loading: true }; renderRecord();
+    try {
+      const r = await api('/api/v1/admin/clv-rebuild', { method: 'POST', headers: { 'X-Admin-Pin': S.td.pin } });
+      S.clvFix = { note: 'Checked ' + r.checked + ', rewrote ' + r.rewritten + ', already right ' + r.already_correct + '.' };
+      toast(r.rewritten ? 'Rewrote ' + r.rewritten + ' plays' : 'Nothing to fix');
+      S.perfLoaded = false; await loadPerf();          // pull the numbers back in with the new values
+    } catch (e) {
+      const msg = (e && e.message) || 'Could not recompute';
+      if (/PIN/i.test(msg)) { S.td.pin = ''; try { sessionStorage.removeItem('sbw-td-pin'); } catch (x) {}
+        S.clvFix = { asking: true, note: msg }; renderTd(); }
+      else S.clvFix = { note: msg };
+      toast(msg);
+    }
+    renderRecord();
+  },
   repriceCancel:(el) => { S.reprice[el.dataset.target] = {}; renderTop(); },
   repriceGo:(el) => {
     const target = el.dataset.target, v = (($('rp-' + target) || {}).value || '').trim();
